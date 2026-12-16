@@ -37,7 +37,7 @@ const messages = {
       "Paste this HTML on your confirmation page. Replace hello@gmail.com with the recipient’s address. The widget doesn’t send mail.",
     close: "Close",
     copy: "Copy HTML",
-    docs: "Documentation ↗",
+    download: "Download ZIP ↓",
     copied: "Copied!",
     manual: "Copy the selected text",
   },
@@ -63,7 +63,7 @@ const messages = {
       "Вставьте HTML на страницу подтверждения. Замените hello@gmail.com на адрес получателя. Письмо отправляет ваш сервис.",
     close: "Закрыть",
     copy: "Скопировать HTML",
-    docs: "Документация ↗",
+    download: "Скачать ZIP ↓",
     copied: "Скопировано!",
     manual: "Скопируйте выделенный текст",
   },
@@ -135,9 +135,6 @@ function translate() {
   for (const id of ["prev", "next", "install", "close"])
     $("#" + id).setAttribute("aria-label", text[id]);
   input.setAttribute("aria-label", text.address);
-  $("#docs").href =
-    "https://github.com/Poliklot/OneTapInbox/" +
-    (language === "ru" ? "blob/main/README.ru.md" : "#readme");
 }
 
 $("#language").onclick = () => {
