@@ -19,7 +19,7 @@ npm start
 
 ## Подключить
 
-Установите библиотеку из GitHub командой `npm install github:Poliklot/OneTapInbox#v0.1.0`. Добавьте на страницу `<div id="inbox"></div>`. Если сборщик поддерживает импорт CSS, подключите виджет после отправки письма.
+Установите [библиотеку из npm](https://www.npmjs.com/package/onetapinbox) командой `npm install onetapinbox`. Добавьте на страницу `<div id="inbox"></div>`. Если сборщик поддерживает импорт CSS, подключите виджет после отправки письма.
 
 ```js
 import { createInboxWidget } from 'onetapinbox'

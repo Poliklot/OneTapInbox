@@ -19,7 +19,7 @@ The demo never sends mail. Type an address to preview the button. Click the butt
 
 ## Add it to a site
 
-Install from GitHub with `npm install github:Poliklot/OneTapInbox#v0.1.0`. In a bundler that supports CSS imports, mount the widget after sending your email.
+Install [onetapinbox](https://www.npmjs.com/package/onetapinbox) with `npm install onetapinbox`. In a bundler that supports CSS imports, mount the widget after sending your email.
 
 ```html
 <div id="inbox"></div>
