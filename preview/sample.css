@@ -323,3 +323,42 @@ main {
     font-size: 12px;
   }
 }
+
+#loading {
+  max-width: 460px;
+  margin: 15vh auto 0;
+  background: white;
+  color: #142644;
+  border-radius: 20px;
+  padding: clamp(20px, 5vw, 36px);
+  text-align: center;
+  line-height: 1.5;
+}
+#loading h1 {
+  font-size: 24px;
+}
+#loading [hidden] {
+  display: none;
+}
+#loading input {
+  width: 100%;
+  margin: 8px 0 16px;
+  border: 2px solid #bacbe1;
+  border-radius: 10px;
+  padding: 12px;
+  color: inherit;
+  background: white;
+  font-size: 16px;
+}
+#loading input:focus {
+  border-color: #2555eb;
+  outline: none;
+}
+#loading button:focus-visible {
+  outline: 3px solid #2555eb;
+  outline-offset: 3px;
+}
+#loading small {
+  display: block;
+  margin-top: 12px;
+}

@@ -25,10 +25,33 @@
   />
   <link rel="stylesheet" href="../demo/font-face.css" />
   <link rel="stylesheet" href="../demo/style.css?v=stable2" />
-  <link rel="stylesheet" href="./sample.css?v=4" />
+  <link rel="stylesheet" href="./sample.css?v=5" />
   <link rel="stylesheet" href="./partner.css" />
   <body>
-    <p id="status" role="status">Загружаем пример…</p>
-    <script type="module" src="open.js?v=6"></script>
+    <main id="loading">
+      <h1>OneTapInbox</h1>
+      <p id="status" role="status">Загружаем пример…</p>
+      <div id="recovery" hidden>
+        <label for="link">Полная ссылка из сообщения</label>
+        <input
+          id="link"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="https://…/preview/#…"
+        />
+        <button id="open" class="primary" type="button">Открыть пример</button>
+        <small>Ссылка обрабатывается в этом браузере.</small>
+      </div>
+      <button id="retry" class="primary" hidden type="button">
+        Попробовать ещё раз
+      </button>
+      <noscript
+        >Для просмотра включите JavaScript и откройте ссылку в
+        браузере.</noscript
+      >
+    </main>
+    <script type="module" src="open.js?v=7"></script>
   </body>
 </html>

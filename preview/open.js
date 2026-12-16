@@ -1,27 +1,16 @@
-import { domainOf, getInbox } from "../src/index.js";
-import { post } from "../src/post.js";
+import { parsePreviewLink } from "./link.js";
 const $ = (selector) => document.querySelector(selector);
 // The fragment stays in the browser. Authenticate the entire preview before
 // rendering any markup or making the attached file available for download.
-async function openPreview(fragment) {
-  // Existing one-part links still refer to the original preview.
-  const partner = /^([a-f0-9]{32})\.([\w-]{43})$/.exec(fragment);
-  if (partner) fragment = partner[2];
-  if (!/^[\w-]{43}$/.test(fragment)) {
-    $("#status").textContent =
-      "Для просмотра откройте полную ссылку из сообщения.";
-    return;
-  }
+async function openPreview({ id, key: fragment }) {
   const bytes = Uint8Array.from(
-    atob(fragment.replaceAll("-", "+").replaceAll("_", "/") + "="),
+    atob(fragment.replace(/-/g, "+").replace(/_/g, "/") + "="),
     (c) => c.charCodeAt(0),
   );
   const key = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, [
     "decrypt",
   ]);
-  const response = await fetch(
-    partner ? "./p/" + partner[1] + ".bin" : "./preview.bin?v=4",
-  );
+  const response = await fetch(id ? "./p/" + id + ".bin" : "./preview.bin?v=4");
   if (!response.ok) throw new Error("Missing preview");
   const data = new Uint8Array(await response.arrayBuffer());
   const plain = await crypto.subtle.decrypt(
@@ -30,11 +19,15 @@ async function openPreview(fragment) {
     data.subarray(12),
   );
   const payload = JSON.parse(new TextDecoder().decode(plain));
-  if (partner) {
+  if (id) {
     const { showPartner } = await import("./partner.js");
     showPartner(payload);
     return;
   }
+  const [{ domainOf, getInbox }, { post }] = await Promise.all([
+    import("../src/index.js"),
+    import("../src/post.js"),
+  ]);
   const { title, html, pages, php } = payload;
   document.title = title;
   document.body.innerHTML = html;
@@ -119,7 +112,53 @@ async function openPreview(fragment) {
   };
 }
 window.addEventListener("hashchange", () => location.reload());
-openPreview(location.hash.slice(1)).catch(() => {
-  document.body.textContent =
-    "Не удалось открыть пример. Проверьте, что ссылка скопирована целиком, и обновите страницу.";
-});
+const loading = $("#loading");
+function recover(message, paste) {
+  document.body.replaceChildren(loading);
+  $("#status").textContent = message;
+  $("#recovery").hidden = !paste;
+  $("#retry").hidden = paste;
+}
+$("#retry").onclick = () => location.reload();
+$("#open").onclick = () => {
+  const link = parsePreviewLink($("#link").value);
+  if (!link) {
+    $("#status").textContent =
+      "Скопируйте ссылку целиком, включая часть после #.";
+    $("#link").focus();
+    return;
+  }
+  const hash = "#" + (link.id ? link.id + "." : "") + link.key;
+  if (hash === location.hash) location.reload();
+  else location.replace(hash);
+};
+$("#link").onkeydown = (event) => {
+  if (event.key === "Enter") $("#open").click();
+};
+
+const link = parsePreviewLink(location.hash);
+if (!link) {
+  recover(
+    "Для просмотра откройте полную ссылку из сообщения. Если она обрезалась, вставьте её ниже.",
+    true,
+  );
+} else if (!window.crypto?.subtle) {
+  recover(
+    "Браузер не поддерживает расшифровку. Откройте полную ссылку в Chrome, Safari или Firefox по HTTPS.",
+    false,
+  );
+} else {
+  openPreview(link).catch((error) => {
+    if (error.name === "OperationError" || error.name === "DataError") {
+      recover(
+        "Не удалось расшифровать пример. Проверьте ссылку из сообщения.",
+        true,
+      );
+    } else {
+      recover(
+        "Не удалось загрузить пример. Проверьте соединение или откройте ссылку во внешнем браузере.",
+        false,
+      );
+    }
+  });
+}

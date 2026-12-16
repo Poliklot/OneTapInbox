@@ -21,7 +21,7 @@ export function validDomain(domain) {
     typeof domain === "string" &&
     domain.length <= 253 &&
     domain.includes(".") &&
-    /^[a-z]{2,63}$/i.test(domain.split(".").at(-1)) &&
+    /^[a-z]{2,63}$/i.test(domain.slice(domain.lastIndexOf(".") + 1)) &&
     domain
       .split(".")
       .every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label))
@@ -69,7 +69,7 @@ export function getInbox({
     id,
     name: providerName(provider, lang),
     webUrl,
-    appUrl: Object.hasOwn(apps, target) ? apps[target] : null,
+    appUrl: Object.prototype.hasOwnProperty.call(apps, target) ? apps[target] : null,
   };
 }
 
