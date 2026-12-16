@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet" />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>OneTapInbox · Предпросмотр</title>
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#c5e1ff" />
+  <style>/* preview styles */</style>
+  <body>
+    <main id="loading">
+      <h1>OneTapInbox</h1>
+      <p id="status" role="status">Загружаем пример…</p>
+      <div id="recovery" hidden>
+        <label for="link">Полная ссылка из сообщения</label>
+        <input
+          id="link"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="https://…/preview/#…"
+        />
+        <button id="open" class="primary" type="button">Открыть пример</button>
+        <small>Ссылка обрабатывается в этом браузере.</small>
+      </div>
+      <button id="retry" class="primary" hidden type="button">
+        Попробовать ещё раз
+      </button>
+      <p id="slow-load">
+        Если загрузка затянулась, откройте ссылку через меню браузера
+        в Safari или Chrome.
+      </p>
+      <noscript
+        >Для просмотра включите JavaScript и откройте ссылку в
+        браузере.</noscript
+      >
+    </main>
+    <script type="module" async src="open.js?v=8"></script>
+  </body>
+</html>

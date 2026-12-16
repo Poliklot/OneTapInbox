@@ -133,6 +133,19 @@ async function render(docs) {
   host.prepend(page.createComment("preview"));
   return page.toString().replace("<!--preview-->", () => markup);
 }
+// A pending stylesheet can suppress the entire first paint in WKWebView.
+// Keep the encrypted content separate and let the preview shell paint on its own.
+const previewStyles = [
+  (await read("font-face.css")).replaceAll("./fonts/", "../demo/fonts/"),
+  await read("style.css"),
+  await read("../preview/sample.css"),
+  await read("../preview/partner.css"),
+].join("\n");
+const preview = (await read("../preview/page.html.in")).replace(
+  "/* preview styles */",
+  () => previewStyles,
+);
+
 // Both alphabets arrive in one cacheable stylesheet before text layout.
 // The encrypted preview keeps the file-based faces required by its CSP.
 let fonts = await read("font-face.css");
@@ -142,6 +155,7 @@ for (const [, file] of fonts.matchAll(/url\("(.+?\.woff2)"\)/g)) {
 }
 for (const [file, html] of [
   ["fonts.css", fonts],
+  ["../preview/index.html", preview],
   ["../index.html", await render(false)],
   ["../install/index.html", await render(true)],
 ]) {

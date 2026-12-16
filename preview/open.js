@@ -3,6 +3,19 @@ const $ = (selector) => document.querySelector(selector);
 // The fragment stays in the browser. Authenticate the entire preview before
 // rendering any markup or making the attached file available for download.
 async function openPreview({ id, key: fragment }) {
+  const renderer = id
+    ? import("./partner.js")
+    : Promise.all([import("../src/index.js"), import("../src/post.js")]);
+  const [payload, modules] = await Promise.all([
+    decryptPreview(id, fragment),
+    renderer,
+  ]);
+  if (id) return modules.showPartner(payload);
+  const [{ domainOf, getInbox }, { post }] = modules;
+  showOriginal(payload, domainOf, getInbox, post);
+}
+
+async function decryptPreview(id, fragment) {
   const bytes = Uint8Array.from(
     atob(fragment.replace(/-/g, "+").replace(/_/g, "/") + "="),
     (c) => c.charCodeAt(0),
@@ -18,16 +31,10 @@ async function openPreview({ id, key: fragment }) {
     key,
     data.subarray(12),
   );
-  const payload = JSON.parse(new TextDecoder().decode(plain));
-  if (id) {
-    const { showPartner } = await import("./partner.js");
-    showPartner(payload);
-    return;
-  }
-  const [{ domainOf, getInbox }, { post }] = await Promise.all([
-    import("../src/index.js"),
-    import("../src/post.js"),
-  ]);
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+function showOriginal(payload, domainOf, getInbox, post) {
   const { title, html, pages, php } = payload;
   document.title = title;
   document.body.innerHTML = html;
@@ -115,6 +122,7 @@ window.addEventListener("hashchange", () => location.reload());
 const loading = $("#loading");
 function recover(message, paste) {
   document.body.replaceChildren(loading);
+  $("#slow-load").hidden = true;
   $("#status").textContent = message;
   $("#recovery").hidden = !paste;
   $("#retry").hidden = paste;

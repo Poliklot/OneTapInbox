@@ -362,3 +362,17 @@ main {
   display: block;
   margin-top: 12px;
 }
+
+#loading #slow-load {
+  font-size: 14px;
+  color: var(--muted);
+  animation: preview-wait 6s step-end;
+}
+@keyframes preview-wait {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}

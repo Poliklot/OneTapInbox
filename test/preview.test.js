@@ -35,3 +35,14 @@ test("missing and damaged secrets never resolve to a preview file", () => {
   ])
     assert.equal(parsePreviewLink(text), null);
 });
+
+test("the preview can paint without waiting for scripts or remote styles", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(
+    new URL("../preview/index.html", import.meta.url),
+    "utf8",
+  );
+  assert.doesNotMatch(html, /rel="stylesheet"|@import\s/i);
+  assert.match(html, /<style>[\s\S]*#loading\s*\{/);
+  assert.match(html, /id="slow-load"/);
+});
