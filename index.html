@@ -9,8 +9,7 @@
     <title>OneTapInbox — One tap to your inbox</title>
     <meta name="description" content="Try a ready-to-use email confirmation widget. OneTapInbox opens the right inbox after sign-up or a password reset. A free project by Igor Mayorov.">
     <link rel="icon" href="./demo/mark.svg?v=0.5.0">
-    <link rel="preload" href="./demo/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="./demo/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="expect" href="#site-footer" blocking="render">
     <script>
 // Inlined before the first stylesheet so parsing starts with the right language and palette.
 {
@@ -37,7 +36,8 @@
   }
 }
 </script>
-    <link rel="stylesheet" href="./demo/style.css?v=stable1">
+    <link rel="stylesheet" href="./demo/fonts.css">
+    <link rel="stylesheet" href="./demo/style.css?v=stable2">
     <script type="importmap">
       {
         "imports": {
@@ -546,7 +546,7 @@ p {
         <noscript>Enable JavaScript to try OneTapInbox.</noscript>
       </section>
     </main>
-    <footer>
+    <footer id="site-footer">
       <a href="https://github.com/Poliklot/OneTapInbox/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5" />

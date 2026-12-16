@@ -133,11 +133,18 @@ async function render(docs) {
   host.prepend(page.createComment("preview"));
   return page.toString().replace("<!--preview-->", () => markup);
 }
-for (const [file, docs] of [
-  ["../index.html", false],
-  ["../install/index.html", true],
+// Both alphabets arrive in one cacheable stylesheet before text layout.
+// The encrypted preview keeps the file-based faces required by its CSP.
+let fonts = await read("font-face.css");
+for (const [, file] of fonts.matchAll(/url\("(.+?\.woff2)"\)/g)) {
+  const data = await readFile(path(file), "base64");
+  fonts = fonts.replace(file, "data:font/woff2;base64," + data);
+}
+for (const [file, html] of [
+  ["fonts.css", fonts],
+  ["../index.html", await render(false)],
+  ["../install/index.html", await render(true)],
 ]) {
-  const html = await render(docs);
   if (html.includes("file:///")) throw Error("Local URL in output");
   if (process.argv.includes("--check")) {
     if (html !== (await read(file)))

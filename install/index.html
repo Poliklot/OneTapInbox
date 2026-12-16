@@ -9,8 +9,7 @@
     <title>OneTapInbox — Installation</title>
     <meta name="description" content="Install OneTapInbox with HTML, npm, PHP, Go, Next.js, React, Vue, Django or Laravel.">
     <link rel="icon" href="../demo/mark.svg?v=0.5.0">
-    <link rel="preload" href="../demo/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="preload" href="../demo/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="expect" href="#site-footer" blocking="render">
     <script>
 // Inlined before the first stylesheet so parsing starts with the right language and palette.
 {
@@ -37,7 +36,8 @@
   }
 }
 </script>
-    <link rel="stylesheet" href="../demo/style.css?v=stable1">
+    <link rel="stylesheet" href="../demo/fonts.css">
+    <link rel="stylesheet" href="../demo/style.css?v=stable2">
     <link rel="stylesheet" href="./install.css?v=stable1">
     <link rel="modulepreload" href="../demo/site.js?v=stable1">
     <link rel="modulepreload" href="../src/element.js?v=stable1">
@@ -625,7 +625,7 @@ p {
         if (section?.matches("article section")) section.scrollIntoView();
       }
     </script>
-    <footer>
+    <footer id="site-footer">
       <a href="../" data-site="" data-t="home"><span data-copy="en">← Back to demo</span><span data-copy="ru">← На главную</span></a><a id="docs" href="https://github.com/Poliklot/OneTapInbox#readme" data-t="docs"><span data-copy="en">Read the docs on GitHub ↗</span><span data-copy="ru">Документация на GitHub ↗</span></a>
     </footer>
     <div role="status" class="note"></div>

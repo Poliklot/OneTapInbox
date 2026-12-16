@@ -21,6 +21,7 @@ const assets = new Map([
   ["/demo/mark.svg", "image/svg+xml"],
   ["/demo/demo.js", "text/javascript"],
   ["/demo/builder.js", "text/javascript"],
+  ["/demo/fonts.css", "text/css"],
   ["/demo/style.css", "text/css"],
   ["/src/logo-url.js", "text/javascript"],
   ["/demo/logo-url.js", "text/javascript"],
