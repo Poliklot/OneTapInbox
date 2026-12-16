@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { lookupProvider } from "./src/mx.js";
 import { validDomain } from "./src/index.js";
+import { iconFile } from "./demo/icons.js";
 import { providers } from "./src/providers.js";
 
 const assets = new Map([
@@ -15,7 +16,14 @@ const assets = new Map([
   ["/demo/demo.js", "text/javascript"],
   ["/demo/builder.js", "text/javascript"],
   ["/demo/style.css", "text/css"],
-  ...providers.map(({ id }) => [`/demo/icons/${id}.svg`, "image/svg+xml"]),
+  ["/demo/icons.js", "text/javascript"],
+  ...providers.map(({ id }) => {
+    const file = iconFile(id);
+    return [
+      "/demo/icons/" + file,
+      file.endsWith(".svg") ? "image/svg+xml" : "image/png",
+    ];
+  }),
   ["/src/index.js", "text/javascript"],
   ["/src/providers.js", "text/javascript"],
   ["/src/widget.css", "text/css"],

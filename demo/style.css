@@ -366,6 +366,7 @@ one-tap-inbox {
   width: 57%;
   height: 57%;
   object-fit: contain;
+  border-radius: 18%;
 }
 .picker > button {
   width: 40px;
@@ -409,19 +410,6 @@ footer > span {
 #browse svg {
   width: 16px;
 }
-.initials {
-  display: grid;
-  place-items: center;
-  background: hsl(var(--hue) 72% 93%);
-  color: hsl(var(--hue) 65% 32%);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  font-size: 13px;
-  border-radius: 10px;
-  width: 28px;
-  height: 28px;
-  flex: none;
-}
 #directory {
   width: min(720px, 94%);
   height: min(640px, 92dvh);
@@ -463,6 +451,8 @@ footer > span {
   width: 28px;
   height: 28px;
   object-fit: contain;
+  flex: none;
+  border-radius: 18%;
 }
 #results small {
   display: block;
@@ -551,7 +541,7 @@ h2 {
   color: var(--blue);
 }
 .options {
-  margin: 0 0 20px;
+  margin: 0 0 12px;
   gap: 4px;
   border-radius: 14px;
   background: #edf2fa;
@@ -570,6 +560,120 @@ h2 {
 }
 .panel {
   font-size: 14px;
+}
+.style-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.style-bar h3 {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+#customize {
+  font-size: 13px;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--blue);
+  font-weight: 750;
+}
+#customize:hover {
+  text-decoration: underline;
+}
+.style-bar:has([aria-expanded="true"]) .sliders,
+.style-bar:has([aria-expanded="false"]) .back {
+  display: none;
+}
+#presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+#presets button {
+  flex-direction: column;
+  border-radius: 15px;
+  border: 1px solid #dce5f1;
+  background: #f7f9fd;
+  font-size: 13px;
+  font-weight: 750;
+  min-height: 114px;
+  gap: 9px;
+}
+#presets button:hover {
+  border-color: #87a7fe;
+}
+#presets [aria-pressed="true"] {
+  background: #edf3ff;
+  color: var(--blue);
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px;
+}
+.mini {
+  width: min(80%, 82px);
+  height: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 11px;
+  padding-bottom: 8px;
+  border-radius: calc(var(--radius) / 4);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 2px 6px #1536611a,
+    0 0 0 1px #17365b0d;
+  overflow: hidden;
+}
+.mini::before {
+  content: "";
+  height: 4px;
+  width: 44%;
+  border-radius: 4px;
+  background: currentColor;
+  box-shadow: 0 7px 0 -1px color-mix(in srgb, currentColor 45%, transparent);
+  margin-bottom: 4px;
+}
+.mini::after {
+  content: "";
+  height: 12px;
+  width: 77%;
+  border-radius: calc(var(--button-radius) / 4);
+  background: linear-gradient(var(--text) 0 0) center / 43% 2px no-repeat
+    var(--accent);
+}
+.mini.art {
+  background:
+    repeating-linear-gradient(
+        -55deg,
+        var(--accent) 0 4px,
+        transparent 4px 7px,
+        #fa6652 7px 11px,
+        transparent 11px 14px
+      )
+      top / 100% 2px no-repeat,
+    url("../src/post.svg") center 6px / 25px auto no-repeat var(--surface);
+}
+.mini.art::before {
+  box-shadow: none;
+  margin-bottom: -3px;
+}
+.compact .mini {
+  background: none;
+  padding: 0;
+  justify-content: center;
+  box-shadow: none;
+}
+.compact .mini::before {
+  display: none;
+}
+.compact .mini::after {
+  width: 100%;
+  height: 22px;
+  border-radius: calc(var(--button-radius) / 2.5);
 }
 #colors {
   display: grid;
@@ -765,7 +869,11 @@ pre code {
 select {
   max-width: 65%;
   font-size: 14px;
-  padding: 8px 10px;
+  appearance: none;
+  padding: 8px 38px 8px 12px;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23132448' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+    right 12px center / 16px no-repeat;
   cursor: pointer;
   font-weight: 650;
 }
@@ -839,7 +947,7 @@ select {
   .canvas one-tap-inbox {
     zoom: 0.8;
   }
-  .editor input {
+  .editor :is(input, button) {
     scroll-margin-block: 16px 75px;
   }
   @media (min-height: 680px) {
@@ -848,7 +956,7 @@ select {
       top: -16px;
       z-index: 1;
     }
-    .editor input {
+    .editor :is(input, button) {
       scroll-margin-top: calc(38dvh + 88px);
     }
   }
@@ -885,8 +993,19 @@ select {
     padding: 6px;
     gap: 6px;
   }
+  #presets {
+    gap: 8px;
+  }
+  #presets button {
+    min-height: 100px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .style-bar {
+    margin-bottom: 6px;
+  }
   .options {
-    margin-bottom: 14px;
+    margin-bottom: 7px;
   }
   #corners {
     margin-top: 15px;
@@ -898,8 +1017,32 @@ select {
     border-radius: 20px;
   }
   #builder {
+    max-width: calc(100% - 16px);
     padding: 12px;
     max-height: 96dvh;
+  }
+  .embed {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .tabs {
+    margin-bottom: 9px;
+  }
+  .canvas {
+    max-height: max(250px, 38dvh);
+  }
+  .canvas one-tap-inbox {
+    zoom: 0.75;
+  }
+  #builder:not(.compact) .canvas {
+    min-height: 235px;
+  }
+  #presets button {
+    min-height: 82px;
+    gap: 4px;
+  }
+  .mini {
+    zoom: 0.76;
   }
   .top {
     gap: 5px;
@@ -963,6 +1106,13 @@ select {
   }
 }
 @media (max-width: 365px) {
+  #customize svg {
+    display: none;
+  }
+  .style-bar h3,
+  #customize {
+    font-size: 12px;
+  }
   .tools > span {
     display: none;
   }
@@ -1149,5 +1299,29 @@ select {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  select {
+    appearance: auto;
+    background-image: none;
+    padding-right: 12px;
+  }
+  #presets [aria-pressed="true"],
+  .options [aria-pressed="true"],
+  .tabs [aria-pressed="true"] {
+    text-decoration: underline;
+  }
+  .mini {
+    forced-color-adjust: none;
+  }
+  #find:focus,
+  #texts input:focus,
+  .color-control:has(input[type="text"]:focus) {
+    border-color: Highlight;
+  }
+  #email:focus {
+    border-bottom: 2px solid Highlight;
   }
 }

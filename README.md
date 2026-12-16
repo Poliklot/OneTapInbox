@@ -4,11 +4,11 @@
 
 Give people a shortcut to their inbox after sign-up, a password reset or a magic link. The browser recognizes 366 domains across 41 providers without making a network request. No runtime dependencies, tracking, API keys or subscription.
 
-Created by [Igor Mayorov / Poliklot](https://poliklot.ru/).
+Created by [Igor Mayorov / Poliklot](https://poliklot.ru/en/).
 
 ## Customize your widget
 
-Open the [builder](https://poliklot.github.io/OneTapInbox/#builder), choose a card or just the buttons, and edit colors, corner radii and copy. Try the result with another provider. Copy HTML or save the configured HTML file, then replace the sample email with the actual recipient. The source ZIP contains the default widget files. To use your design offline, keep your generated markup and point its script to the local module.
+Open the [builder](https://poliklot.github.io/OneTapInbox/#builder), choose a card or just the buttons, then pick one of six styles. You can also fine-tune colors and corners or edit the text. Try the result with another provider. Copy HTML or save the configured HTML file, then replace the sample email with the actual recipient. The source ZIP contains the default widget files. To use your design offline, keep your generated markup and point its script to the local module.
 
 - `heading` and `message` change the card text. Set `plain` to hide the illustration and postal stripe.
 - `button-label` accepts a complete label, e.g. `Go to {provider}`. The provider name updates when the email changes. Set `app-label` for the optional app link and `fallback` for unknown domains.
@@ -104,7 +104,7 @@ docker run --rm -p 127.0.0.1:3000:3000 onetapinbox
 
 ## Contribute
 
-Add public aliases and inbox links in [providers.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js), an optional SVG in demo/icons and its ID in the demo’s illustrated set, MX rules in [mx.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/mx.js) and regression tests in test/. Run npm test. For app links please include the OS and mail app version you tested. Never include real mailbox data or keys.
+Add public aliases and inbox links in [providers.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js), a local [service logo](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) with its source, MX rules in [mx.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/mx.js) and regression tests in test/. Run npm test. For app links please include the OS and mail app version you tested. Never include real mailbox data or keys.
 
 The [2025 prototype](https://github.com/Poliklot/OneTapInbox/tree/prototype-2025) includes the old NestJS service, admin UI, dashboard and catalog experiment for historical reference. Its API differs from this release. Do not deploy the prototype.
 

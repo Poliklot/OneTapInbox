@@ -15,6 +15,54 @@ const colors = {
   text: "#ffffff",
 };
 const radii = { radius: 26, "button-radius": 14 };
+const presets = {
+  classic: { ...colors, ...radii, art: true },
+  graphite: {
+    surface: "#f6f7f8",
+    ink: "#191c22",
+    accent: "#191c22",
+    text: "#ffffff",
+    radius: 4,
+    "button-radius": 0,
+    art: false,
+  },
+  mint: {
+    surface: "#dcfaed",
+    ink: "#103d35",
+    accent: "#056651",
+    text: "#ffffff",
+    radius: 38,
+    "button-radius": 48,
+    art: false,
+  },
+  peach: {
+    surface: "#fff1df",
+    ink: "#55251e",
+    accent: "#c33b1d",
+    text: "#ffffff",
+    radius: 22,
+    "button-radius": 9,
+    art: true,
+  },
+  iris: {
+    surface: "#f1ebff",
+    ink: "#342355",
+    accent: "#6937cf",
+    text: "#ffffff",
+    radius: 16,
+    "button-radius": 48,
+    art: false,
+  },
+  midnight: {
+    surface: "#161d36",
+    ink: "#f5f7ff",
+    accent: "#bfc7ff",
+    text: "#151935",
+    radius: 26,
+    "button-radius": 12,
+    art: false,
+  },
+};
 const labels = {
   heading: "heading",
   message: "message",
@@ -54,15 +102,24 @@ function refresh() {
   dialog.classList.toggle("compact", compact);
   $("#full").setAttribute("aria-pressed", !compact);
   $("#compact").setAttribute("aria-pressed", compact);
-  example.toggleAttribute("plain", !compact && !$("#art").checked);
+  const appearance = { art: $("#art").checked };
+  example.toggleAttribute("plain", !compact && !appearance.art);
   for (const [key, initial] of Object.entries({ ...colors, ...radii })) {
     const numeric = key in radii;
     const input = $(numeric ? "#" + key : "#pick-" + key);
     const value = input.value;
+    appearance[key] = numeric ? Number(value) : value;
     const property = "--oti-" + key;
     if ((compact && cardOnly.has(key)) || String(initial) === value)
       example.style.removeProperty(property);
     else example.style.setProperty(property, numeric ? value + "px" : value);
+  }
+  for (const button of $("#presets").children) {
+    const preset = presets[button.dataset.preset];
+    const matches = Object.keys(preset).every(
+      (key) => preset[key] === appearance[key],
+    );
+    button.setAttribute("aria-pressed", matches);
   }
   if (!example.style.length) example.removeAttribute("style");
   const defaults = widgetText(example.lang);
@@ -93,24 +150,53 @@ function showPanel(id) {
     button.setAttribute("aria-pressed", button.dataset.panel === id);
 }
 
-function reset() {
-  example.removeAttribute("compact");
-  $("#art").checked = true;
-  for (const [key, value] of Object.entries(colors)) {
-    $("#pick-" + key).value = value;
-    $("#" + key).value = value.toUpperCase();
+function applyPreset(preset) {
+  $("#art").checked = preset.art;
+  for (const key of Object.keys(colors)) {
+    $("#pick-" + key).value = preset[key];
+    $("#" + key).value = preset[key].toUpperCase();
     $("#" + key).removeAttribute("aria-invalid");
   }
-  for (const [key, value] of Object.entries(radii)) {
-    $("#" + key).value = value;
-    $("#" + key + "-value").textContent = value + " px";
+  for (const key of Object.keys(radii)) {
+    $("#" + key).value = preset[key];
+    $("#" + key + "-value").textContent = preset[key] + " px";
   }
-  const defaults = widgetText(example.lang);
-  for (const key of Object.keys(labels)) $("#" + key).value = defaults[key];
   refresh();
 }
 
+function showCustom(open) {
+  $("#presets").hidden = open;
+  $("#custom").hidden = !open;
+  $("#customize").setAttribute("aria-expanded", open);
+}
+
+function reset() {
+  showCustom(false);
+  example.removeAttribute("compact");
+  const defaults = widgetText(example.lang);
+  for (const key of Object.keys(labels)) $("#" + key).value = defaults[key];
+  applyPreset(presets.classic);
+}
+
 export function setupBuilder(samples, copyCode) {
+  for (const [name, preset] of Object.entries(presets)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.preset = name;
+    const swatch = document.createElement("span");
+    swatch.className = preset.art ? "mini art" : "mini";
+    swatch.setAttribute("aria-hidden", "true");
+    for (const key of Object.keys(colors))
+      swatch.style.setProperty("--" + key, preset[key]);
+    for (const key of Object.keys(radii))
+      swatch.style.setProperty("--" + key, preset[key] + "px");
+    const label = document.createElement("span");
+    label.dataset.t = name;
+    button.append(swatch, label);
+    button.onclick = () => applyPreset(preset);
+    $("#presets").append(button);
+  }
+  $("#customize").onclick = () => showCustom($("#custom").hidden);
   for (const key of Object.keys(colors)) {
     const container = field(key, "#colors");
     const row = document.createElement("div");

@@ -19,18 +19,19 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./demo/style.css?v=0.3.0" />
+    <link rel="stylesheet" href="./demo/style.css?v=styles" />
     <script type="importmap">
       {
         "imports": {
           "./src/index.js": "./src/index.js?v=0.3.0",
           "./src/providers.js": "./src/providers.js?v=0.3.0",
           "./src/element.js": "./src/element.js?v=0.3.0",
-          "./demo/builder.js": "./demo/builder.js?v=0.3.0"
+          "./demo/icons.js": "./demo/icons.js?v=styles",
+          "./demo/builder.js": "./demo/builder.js?v=styles"
         }
       }
     </script>
-    <script type="module" src="./demo/demo.js?v=0.3.0"></script>
+    <script type="module" src="./demo/demo.js?v=styles"></script>
   </head>
   <body>
     <div class="sky" aria-hidden="true">
@@ -64,7 +65,8 @@
         </div>
         <a
           class="by"
-          href="https://poliklot.ru/"
+          href="https://poliklot.ru/en/"
+          hreflang="en"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -277,13 +279,41 @@
                 Button only
               </button>
             </div>
-            <div id="colors"></div>
-            <div id="corners"></div>
-            <label id="decoration" class="card-only"
-              ><input type="checkbox" checked id="art" /><span data-t="art"
-                >Envelope & stripes</span
-              ></label
-            >
+            <div class="style-bar">
+              <h3 id="styles-title">
+                <span class="sliders" data-t="styles">Presets</span>
+                <span class="back" data-t="colorsAndShape"
+                  >Colors and shape</span
+                >
+              </h3>
+              <button
+                id="customize"
+                type="button"
+                aria-controls="custom"
+                aria-expanded="false"
+              >
+                <svg class="sliders" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 7h3m6 0h9M3 17h9m6 0h3" />
+                  <circle cx="9" cy="7" r="3" />
+                  <circle cx="15" cy="17" r="3" />
+                </svg>
+                <span class="sliders" data-t="customize">Fine-tune</span>
+                <svg class="back" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 12H4m7-7-7 7 7 7" />
+                </svg>
+                <span class="back" data-t="styles">Presets</span>
+              </button>
+            </div>
+            <div id="presets" role="group" aria-labelledby="styles-title"></div>
+            <div id="custom" hidden>
+              <div id="colors"></div>
+              <div id="corners"></div>
+              <label id="decoration" class="card-only"
+                ><input type="checkbox" checked id="art" /><span data-t="art"
+                  >Envelope & stripes</span
+                ></label
+              >
+            </div>
             <p id="contrast" role="status" data-t="contrast" hidden>
               Low contrast. Try a darker text or a lighter background.
             </p>

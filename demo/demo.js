@@ -1,6 +1,7 @@
 import "../src/element.js";
 import { domainOf, getInbox } from "../src/index.js";
 import { providers, providerName } from "../src/providers.js";
+import { iconFile } from "./icons.js";
 import { setupBuilder } from "./builder.js";
 
 const $ = (selector) => document.querySelector(selector);
@@ -33,6 +34,15 @@ const messages = {
     modal: "Widget builder",
     reset: "Reset",
     design: "Design",
+    styles: "Presets",
+    customize: "Fine-tune",
+    colorsAndShape: "Colors & shape",
+    classic: "Airmail",
+    graphite: "Graphite",
+    mint: "Mint",
+    peach: "Peach",
+    iris: "Iris",
+    midnight: "Midnight",
     texts: "Text",
     code: "HTML",
     surface: "Card color",
@@ -84,6 +94,15 @@ const messages = {
     modal: "Конструктор виджета",
     reset: "Сбросить",
     design: "Дизайн",
+    styles: "Готовые стили",
+    customize: "Настроить вручную",
+    colorsAndShape: "Цвета и форма",
+    classic: "Авиапочта",
+    graphite: "Графит",
+    mint: "Мята",
+    peach: "Персик",
+    iris: "Ирис",
+    midnight: "Полночь",
     texts: "Тексты",
     code: "HTML",
     surface: "Фон карточки",
@@ -121,45 +140,11 @@ const messages = {
 
 const openBuilder = setupBuilder(samples, copy);
 $("#get").onclick = () => openBuilder(language, domainOf(input.value));
-const illustrated = new Set([
-  "yandex",
-  "gmail",
-  "mailru",
-  "vk",
-  "outlook",
-  "icloud",
-  "proton",
-  "zoho",
-  "rambler",
-  "yahoo",
-  "aol",
-]);
-function icon({ id, name }) {
-  if (illustrated.has(id)) {
-    const logo = new Image();
-    logo.alt = "";
-    logo.src = new URL("./icons/" + id + ".svg", import.meta.url);
-    return logo;
-  }
-  const mark = document.createElement("span");
-  mark.className = "initials";
-  mark.setAttribute("aria-hidden", "true");
-  const initials = {
-    mailcom: "@",
-    mailbox: "mb",
-    mailfence: "MF",
-    mailbg: "BG",
-    fastmail: "FM",
-    startmail: "SM",
-    yahoojp: "Y!",
-    netease: "NE",
-  };
-  mark.textContent = initials[id] || name.slice(0, 2).toUpperCase();
-  mark.style.setProperty(
-    "--hue",
-    String((id.charCodeAt(0) * 31 + id.length * 37) % 360),
-  );
-  return mark;
+function icon({ id }) {
+  const logo = new Image();
+  logo.alt = "";
+  logo.src = new URL("./icons/" + iconFile(id), import.meta.url);
+  return logo;
 }
 const buttons = samples.map((provider) => {
   const button = document.createElement("button");
@@ -252,6 +237,9 @@ function translate() {
   const text = messages[language];
   document.documentElement.lang = language;
   preview.lang = language;
+  $(".by").href =
+    language === "ru" ? "https://poliklot.ru/" : "https://poliklot.ru/en/";
+  $(".by").hreflang = language;
   buttons.forEach((button, i) => {
     const name = providerName(samples[i], language);
     button.title = name;
