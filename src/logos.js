@@ -1,3 +1,5 @@
+import { logoUrl } from "./logo-url.js";
+
 // Enclosed marks already have their own background. Keep a slim keyline
 // for contrast on tinted buttons instead of framing them a second time.
 const tiles = new Set([
@@ -20,7 +22,6 @@ const tiles = new Set([
 ]);
 const circles = new Set(["fastmail", "libero", "onet", "qq"]);
 
-// One sheet for every inbox. Changing the email never requests a provider URL.
 export function providerLogo(id) {
   const logo = document.createElement("img");
   logo.alt = "";
@@ -29,9 +30,7 @@ export function providerLogo(id) {
   if (circles.has(id)) logo.classList.add("oti-round");
   logo.width = logo.height = 20;
   logo.referrerPolicy = "no-referrer";
-  // Keep the new square views separate from cached copies of the old strip.
-  const url = new URL("./logos.svg?v=2", import.meta.url);
-  url.hash = id;
-  logo.src = url.href;
+  logo.onerror = () => logo.remove();
+  logo.src = logoUrl(id);
   return logo;
 }

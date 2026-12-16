@@ -7,6 +7,15 @@ export function domainOf(email) {
   return match && validDomain(match[1]) ? match[1].toLowerCase() : null;
 }
 
+// Safe to call on the server before passing a masked value to the browser.
+export function maskEmail(email) {
+  const domain = domainOf(email);
+  if (!domain) return "";
+  const [first, second] = email.trim().split("@")[0];
+  const initial = second && first !== "*" && first !== "•" ? first : "";
+  return initial + "••••@" + domain;
+}
+
 export function validDomain(domain) {
   return (
     typeof domain === "string" &&
@@ -71,18 +80,24 @@ export function openInbox(options) {
   return true;
 }
 
-export function widgetText(lang) {
+export function widgetText(lang, address = "full") {
   return /^ru(?:-|$)/i.test(lang)
     ? {
         heading: "Проверьте почту",
-        message: "Мы отправили письмо на адрес",
+        message:
+          address === "hidden"
+            ? "Мы отправили вам письмо."
+            : "Мы отправили письмо на адрес",
         button: "Открыть {provider}",
         app: "В приложении",
         unknown: "Проверьте входящие и папку «Спам».",
       }
     : {
         heading: "Check your inbox",
-        message: "We sent an email to",
+        message:
+          address === "hidden"
+            ? "We sent you an email."
+            : "We sent an email to",
         button: "Open {provider}",
         app: "Open app",
         unknown: "Check your inbox or spam folder.",

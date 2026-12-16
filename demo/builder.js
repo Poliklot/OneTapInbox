@@ -1,4 +1,4 @@
-import { getInbox, widgetText } from "../src/index.js";
+import { getInbox, maskEmail, widgetText } from "../src/index.js";
 import { providerLogo } from "../src/logos.js";
 
 const $ = (selector) => document.querySelector(selector);
@@ -112,6 +112,7 @@ let palette;
 let scheme = "auto";
 let locale = "auto";
 let layout = "full";
+let address = "full";
 function currentScheme() {
   return scheme === "auto" ? document.documentElement.dataset.theme : scheme;
 }
@@ -157,6 +158,10 @@ function refresh() {
   example.toggleAttribute("compact", compact);
   example.toggleAttribute("plain", layout === "plain");
   example.toggleAttribute("no-logo", !$("#logo").checked);
+  for (const button of $("#address-mode").children)
+    button.setAttribute("aria-pressed", button.dataset.address === address);
+  if (address === "full" || compact) example.removeAttribute("address");
+  else example.setAttribute("address", address);
   example.setAttribute("theme", currentScheme());
   for (const key of [...colors, ...radii]) {
     const property = "--oti-" + key;
@@ -196,7 +201,7 @@ function refresh() {
     button.setAttribute("aria-pressed", matches);
   }
   if (!example.style.length) example.removeAttribute("style");
-  const defaults = widgetText(example.lang);
+  const defaults = widgetText(example.lang, address);
   for (const [key, attribute] of Object.entries(labels)) {
     const value = $("#" + key).value.trim();
     if (!value || value === defaults[key] || (compact && cardOnly.has(key)))
@@ -210,6 +215,12 @@ function refresh() {
 
   const copy = example.cloneNode(false);
   copy.removeAttribute("id");
+  // In private modes the snippet itself should contain only the displayed information.
+  const sample = example.getAttribute("email");
+  if (compact || address === "hidden")
+    copy.setAttribute("email", "***@" + sample.split("@")[1]);
+  else if (address === "masked") copy.setAttribute("email", maskEmail(sample));
+
   // Automatic settings resolve on the recipient's page, not the author's.
   if (scheme === "auto") copy.removeAttribute("theme");
   if (locale === "auto") copy.removeAttribute("lang");
@@ -248,9 +259,9 @@ function updateService(domain) {
 }
 
 function sync() {
-  const previous = widgetText(example.lang);
+  const previous = widgetText(example.lang, address);
   example.lang = locale === "auto" ? document.documentElement.lang : locale;
-  const defaults = widgetText(example.lang);
+  const defaults = widgetText(example.lang, address);
   for (const key of Object.keys(labels)) {
     const input = $("#" + key);
     if (input.value === previous[key]) input.value = defaults[key];
@@ -295,8 +306,9 @@ function reset() {
   scheme = "auto";
   locale = "auto";
   layout = "full";
+  address = "full";
   $("#logo").checked = true;
-  const defaults = widgetText(example.lang);
+  const defaults = widgetText(example.lang, address);
   for (const key of Object.keys(labels)) $("#" + key).value = defaults[key];
   applyPreset(presets.classic);
 }
@@ -409,6 +421,16 @@ export function setupBuilder(copyCode, openDirectory) {
       layout = button.id;
       refresh();
     };
+  for (const button of $("#address-mode").children)
+    button.onclick = () => {
+      const input = $("#message");
+      const wasDefault =
+        input.value === widgetText(example.lang, address).message;
+      address = button.dataset.address;
+      input.placeholder = widgetText(example.lang, address).message;
+      if (wasDefault) input.value = input.placeholder;
+      refresh();
+    };
   for (const button of $("#scheme").children)
     button.onclick = () => {
       scheme = button.dataset.scheme;
@@ -419,8 +441,6 @@ export function setupBuilder(copyCode, openDirectory) {
       locale = button.dataset.locale;
       sync();
     };
-  $("#show-code").onclick = () => $("#code").showModal();
-  $("#code .dismiss").onclick = () => $("#code").close();
   $("#copy").onclick = $("#copy-snippet").onclick = () => copyCode(snippet);
   $("#download").onclick = () => {
     const file = new Blob(

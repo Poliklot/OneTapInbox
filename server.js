@@ -1,6 +1,8 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { lookupProvider } from "./src/mx.js";
+import { providers } from "./src/providers.js";
+import { logoFile } from "./src/logo-url.js";
 import { validDomain } from "./src/index.js";
 
 const assets = new Map([
@@ -14,12 +16,21 @@ const assets = new Map([
   ["/demo/demo.js", "text/javascript"],
   ["/demo/builder.js", "text/javascript"],
   ["/demo/style.css", "text/css"],
+  ["/src/logo-url.js", "text/javascript"],
+  ["/demo/logo-url.js", "text/javascript"],
   ["/src/logos.js", "text/javascript"],
   ["/src/logos.svg", "image/svg+xml"],
   ["/src/index.js", "text/javascript"],
   ["/src/providers.js", "text/javascript"],
   ["/src/widget.css", "text/css"],
 ]);
+for (const { id } of providers) {
+  const file = logoFile(id);
+  assets.set(
+    "/src/icons/" + file,
+    file.endsWith(".svg") ? "image/svg+xml" : "image/png",
+  );
+}
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 3000);
 createServer(async (req, res) => {
@@ -42,7 +53,7 @@ createServer(async (req, res) => {
     }
     return;
   }
-  if (pathname === "/src/logos.svg")
+  if (pathname === "/src/logos.svg" || pathname.startsWith("/src/icons/"))
     res.setHeader("Cache-Control", "public, max-age=600");
   if (!assets.has(pathname)) return error(404, "Not found");
   try {

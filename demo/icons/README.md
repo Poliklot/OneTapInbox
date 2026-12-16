@@ -1,8 +1,8 @@
 # Mail service logos
 
-The demo and widget use a single [logo sheet](../../src/logos.svg) so switching services never requests an individual logo. The sheet ships with the npm package and self-hosted ZIP. Trademarks and logos belong to their respective owners. The ISC license applies to the code.
+The widget loads one image from [src/icons](../../src/icons) for the selected provider. Only the demo uses the [shared sheet](../../src/logos.svg) so switching services in the directory or entering an address requires no further image requests. Trademarks and logos belong to their respective owners. The ISC license applies to the code.
 
-Use an official brand or app icon, named after the provider ID. Use a static SVG without scripts or external references, or a transparent or full-color PNG. List the source below, then run `npm run icons` and commit the updated sheet. Regenerate it when the catalog order changes.
+Place a static SVG without scripts or external references, or a PNG, in `src/icons` under the provider ID. Register SVG IDs in [logo-url.js](../../src/logo-url.js). Include the source below, then run `npm run icons` and commit the regenerated demo sheet. Regenerate it when the catalog order changes.
 
 | Service | Artwork source |
 | --- | --- |

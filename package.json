@@ -1,6 +1,6 @@
 {
   "name": "onetapinbox",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Open the right inbox after sign-up or password reset. Local detection and optional self-hosted MX lookup.",
   "type": "module",
   "license": "ISC",
@@ -15,7 +15,9 @@
     "./element": "./src/element.js"
   },
   "files": [
-    "src",
+    "src/*.js",
+    "src/widget.css",
+    "src/icons",
     "README.ru.md"
   ],
   "scripts": {

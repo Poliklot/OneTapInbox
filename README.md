@@ -8,7 +8,7 @@ Created by [Igor Mayorov / Poliklot](https://poliklot.ru/en/).
 
 ## Customize your widget
 
-Open the [builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder), choose a card or just the buttons, then pick one of six styles. You can also fine-tune colors and corners or edit the text. Try the result with another provider. Use **Copy HTML** from any settings tab, or open **Code & files** to review the snippet, save the configured page or get the source ZIP. Replace the sample address with the actual recipient. The source ZIP contains the default widget files. To use your design offline, keep your generated markup and point its script to the local module.
+Open the [builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder), choose a card or just the buttons, then pick one of six styles. You can also fine-tune colors and corners or edit the text. Try the result with another provider. Use **Copy HTML** from any settings tab, or open **Code & files** to review the snippet, save the configured page or get the source ZIP. The source ZIP contains the default widget files. To use your design offline, keep your generated markup and point its script to the local module.
 
 The demo follows the browser language and system theme. To share a particular view, use `?lang=ru` or `?lang=en` and `theme=light` or `theme=dark`, for example [English in dark mode](https://poliklot.github.io/OneTapInbox/?lang=en&theme=dark#builder).
 
@@ -25,7 +25,7 @@ The directory matches exact domains. Some providers open a sign-in page or web p
 
 ## Embed the widget
 
-Paste this into the confirmation page **after your service sends the email**. Use the actual recipient’s address in place of the sample. The widget opens the inbox and never sends mail itself.
+Paste this into the confirmation page **after your service sends the email**. Choose what to pass in the email attribute as described below. The widget opens the inbox and never sends mail itself.
 
 ```html
 <script type="module" referrerpolicy="no-referrer"
@@ -35,7 +35,22 @@ Paste this into the confirmation page **after your service sends the email**. Us
 
 Add the `compact` attribute for buttons only. Set `lang="ru"` for Russian. An optional `provider-id` supplies the result of your own MX lookup. For dynamic data, use `element.setAttribute('email', recipient)` to avoid interpolating addresses into markup. Customize `--oti-accent`, `--oti-ink`, `--oti-surface` and `--oti-text` on the element.
 
-The snippet loads the current module and artwork from GitHub Pages. All 41 [service marks](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) share a single file, so no provider-specific requests are needed. Marks belong to their respective owners. To self-host, serve the contents of src/ together and point the script at your own element.js. With a bundler, install `onetapinbox` and use `import 'onetapinbox/element'` in the browser instead of the hosted script. The main entry point remains safe to import on the server.
+### Address display
+
+In **Layout → Email**, choose **Full** (default), **Masked** or **Hidden**. The domain stays intact for inbox detection. For hidden addresses and buttons only, the local part can be a placeholder.
+
+```html
+<one-tap-inbox email="a••••@gmail.com" address="masked"></one-tap-inbox>
+<one-tap-inbox email="***@gmail.com" address="hidden"></one-tap-inbox>
+```
+
+These settings control the display. A full email in HTML remains readable in the DOM. To keep it off the page, call `maskEmail(recipient)` from `onetapinbox` on your server or send only `***@` followed by the domain. Leave `selectAccount` off when using placeholders with the JavaScript API.
+
+### Logo requests
+
+The embedded widget requests only the selected [service mark](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) from the script host (GitHub Pages in this example). The image path identifies the service but contains no address. Unknown providers and `no-logo` make no icon request. Only the demo uses the shared sheet. Marks belong to their respective owners.
+
+To self-host, serve the contents of src/ including `icons/` and point the script at your own element.js. You can omit the demo file `logos.svg`. With a bundler, install `onetapinbox` and use `import 'onetapinbox/element'` in the browser instead of the hosted script. The main entry point remains safe to import on the server.
 
 ## Try it locally
 

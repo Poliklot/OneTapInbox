@@ -11,7 +11,7 @@
       name="description"
       content="Try a ready-to-use email confirmation widget. OneTapInbox opens the right inbox after sign-up or a password reset. A free project by Igor Mayorov."
     />
-    <link rel="icon" href="./demo/mark.svg?v=0.4.1" />
+    <link rel="icon" href="./demo/mark.svg?v=0.5.0" />
     <link
       rel="preload"
       href="./demo/fonts/manrope-cyrillic-wght-normal.woff2"
@@ -29,20 +29,21 @@
             ? "dark"
             : "light";
     </script>
-    <link rel="stylesheet" href="./demo/style.css?v=0.4.1" />
+    <link rel="stylesheet" href="./demo/style.css?v=0.5.0" />
     <script type="importmap">
       {
         "imports": {
-          "./src/index.js": "./src/index.js?v=0.4.1",
-          "./src/providers.js": "./src/providers.js?v=0.4.1",
-          "./src/element.js": "./src/element.js?v=0.4.1",
-          "./src/post.js": "./src/post.js?v=0.4.1",
-          "./src/logos.js": "./src/logos.js?v=0.4.1",
-          "./demo/builder.js": "./demo/builder.js?v=0.4.1"
+          "./src/index.js": "./src/index.js?v=0.5.0",
+          "./src/providers.js": "./src/providers.js?v=0.5.0",
+          "./src/element.js": "./src/element.js?v=0.5.0",
+          "./src/post.js": "./src/post.js?v=0.5.0",
+          "./src/logo-url.js": "./demo/logo-url.js?v=0.5.0",
+          "./src/logos.js": "./src/logos.js?v=0.5.0",
+          "./demo/builder.js": "./demo/builder.js?v=0.5.0"
         }
       }
     </script>
-    <script type="module" src="./demo/demo.js?v=0.4.1"></script>
+    <script type="module" src="./demo/demo.js?v=0.5.0"></script>
   </head>
   <body>
     <div class="sky" aria-hidden="true">
@@ -418,6 +419,25 @@
                 <span data-t="button">Button only</span>
               </button>
             </div>
+            <div class="setting-row card-only">
+              <span id="address-label" data-t="addressLabel">Email</span>
+              <div
+                class="options"
+                id="address-mode"
+                role="group"
+                aria-labelledby="address-label"
+              >
+                <button type="button" data-address="full" data-t="showFull">
+                  Full
+                </button>
+                <button type="button" data-address="masked" data-t="showMasked">
+                  Masked
+                </button>
+                <button type="button" data-address="hidden" data-t="showNone">
+                  Hidden
+                </button>
+              </div>
+            </div>
             <label id="decoration"
               ><input type="checkbox" checked id="logo" /><span data-t="logo"
                 >Show service logo</span
@@ -506,7 +526,7 @@
           </svg>
         </button>
       </div>
-      <p data-t="instructions">
+      <p id="instructions" data-t="instructions">
         Replace the sample email and paste this HTML on your confirmation page.
       </p>
       <pre tabindex="0"><code id="snippet"></code></pre>
@@ -516,7 +536,7 @@
             Save HTML ↓
           </button>
           <a
-            href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.4.1/OneTapInbox-0.4.1.zip"
+            href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.5.0/OneTapInbox-0.5.0.zip"
             data-t="source"
             >Source ZIP ↓</a
           >

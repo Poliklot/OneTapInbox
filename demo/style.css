@@ -912,6 +912,9 @@ input[type="range"] {
   margin: 0;
   accent-color: var(--blue);
 }
+#layout .setting-row {
+  margin-top: 16px;
+}
 #decoration {
   margin-top: 14px;
   gap: 9px;
@@ -1200,8 +1203,24 @@ dialog .note:not(:empty) {
     padding: 6px;
     gap: 6px;
   }
+  #formats,
   #presets {
     gap: 8px;
+  }
+  #formats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #formats button {
+    flex-direction: column;
+    padding: 10px 2px;
+    gap: 8px;
+    min-height: 0;
+    font-size: 12px;
+    text-align: center;
+    text-wrap: balance;
+  }
+  #formats button > span:last-child {
+    margin: auto;
   }
   #presets button {
     min-height: 100px;
@@ -1250,10 +1269,6 @@ dialog .note:not(:empty) {
   }
   #builder:not(.compact) .canvas {
     min-height: 235px;
-  }
-  #formats button {
-    padding-block: 9px;
-    min-height: 74px;
   }
   #presets button {
     min-height: 82px;
@@ -1329,6 +1344,9 @@ dialog .note:not(:empty) {
   }
 }
 @media (max-width: 365px) {
+  #formats button {
+    font-size: 11px;
+  }
   #customize svg {
     display: none;
   }
@@ -1558,10 +1576,6 @@ dialog .note:not(:empty) {
   }
   .tabs button {
     font-size: 13px;
-  }
-  #formats button {
-    gap: 12px;
-    padding: 10px;
   }
   #theme {
     width: 32px;

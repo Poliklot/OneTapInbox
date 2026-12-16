@@ -7,6 +7,7 @@
   font: inherit;
 }
 .oti .oti-logo {
+  object-fit: contain;
   box-sizing: border-box;
   flex: none;
   width: 1.75em;

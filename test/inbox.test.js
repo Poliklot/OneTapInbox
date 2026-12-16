@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getInbox, domainOf } from "../src/index.js";
+import { getInbox, domainOf, maskEmail, widgetText } from "../src/index.js";
 import { providers } from "../src/providers.js";
 import { lookupProvider } from "../src/mx.js";
 
@@ -140,5 +140,39 @@ test("catalog IDs and web aliases are unambiguous", () => {
       assert.equal(info.appUrl, null);
       assert(!info.webUrl.includes("demo@"));
     }
+  }
+});
+
+test("masked addresses preserve routing without exposing the local part", () => {
+  for (const [email, expected] of [
+    ["  alice+tag@GMAIL.com ", "a••••@gmail.com"],
+    ["x@ya.ru", "••••@ya.ru"],
+    ["***@mail.ru", "••••@mail.ru"],
+    ["Юля@libero.it", "Ю••••@libero.it"],
+    ["no-at", ""],
+    ["a@b@c.com", ""],
+    [null, ""],
+  ]) {
+    assert.equal(maskEmail(email), expected);
+    assert.equal(maskEmail(expected), expected);
+  }
+  for (const provider of providers) {
+    for (const domain of provider.domains) {
+      const email = "sample@" + domain;
+      const full = getInbox({ email });
+      for (const redacted of [maskEmail(email), "***@" + domain])
+        assert.deepEqual(getInbox({ email: redacted }), full);
+    }
+  }
+});
+
+test("hidden address copy is a complete sentence in each language", () => {
+  for (const lang of ["ru", "en"]) {
+    assert.deepEqual(widgetText(lang, "masked"), widgetText(lang));
+    assert.deepEqual(widgetText(lang, "hidden"), {
+      ...widgetText(lang),
+      message:
+        lang === "ru" ? "Мы отправили вам письмо." : "We sent you an email.",
+    });
   }
 });

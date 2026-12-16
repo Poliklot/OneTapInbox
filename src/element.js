@@ -1,5 +1,5 @@
 import { post } from "./post.js";
-import { createInboxWidget, widgetText } from "./index.js";
+import { createInboxWidget, maskEmail, widgetText } from "./index.js";
 
 // Static markup only. Recipient addresses are always inserted as text.
 const template = document.createElement("template");
@@ -108,6 +108,7 @@ p {
   transition: filter 0.15s;
 }
 .oti .oti-logo {
+  object-fit: contain;
   box-sizing: border-box;
   flex: none;
   width: 1.75em;
@@ -305,6 +306,7 @@ p {
 class OneTapInbox extends HTMLElement {
   static observedAttributes = [
     "email",
+    "address",
     "lang",
     "provider-id",
     "no-logo",
@@ -330,13 +332,27 @@ class OneTapInbox extends HTMLElement {
     const root = this.shadowRoot;
     const email = this.getAttribute("email") || "";
     const providerId = this.getAttribute("provider-id");
-    root.querySelector("slot").textContent = email;
+    const mode = this.getAttribute("address");
+    const address = root.querySelector(".email");
+    address.hidden = mode === "hidden";
+    if (address.hidden || mode === "masked") {
+      // Remove the full-address slot too, including any user-supplied label.
+      address.textContent = address.hidden ? "" : maskEmail(email);
+    } else {
+      let slot = address.querySelector("slot");
+      if (!slot) {
+        slot = document.createElement("slot");
+        slot.name = "address";
+        address.replaceChildren(slot);
+      }
+      slot.textContent = email;
+    }
     if ((changed === "email" || changed === "provider-id") && this.widget) {
       this.widget.updateEmail(email, providerId);
       return;
     }
     const lang = this.closest("[lang]")?.lang || navigator.language;
-    const text = widgetText(lang);
+    const text = widgetText(lang, mode);
     root.querySelector("h2").textContent =
       this.getAttribute("heading") || text.heading;
     root.querySelector("p").textContent =

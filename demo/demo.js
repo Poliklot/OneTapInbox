@@ -48,6 +48,10 @@ const messages = {
     layout: "Layout",
     plain: "Simple card",
     logo: "Show service logo on the button",
+    addressLabel: "Email",
+    showFull: "Full",
+    showMasked: "Masked",
+    showNone: "Hidden",
     theme: "Theme",
     locale: "Widget language",
     auto: "Auto",
@@ -87,6 +91,9 @@ const messages = {
     fallback: "Unknown provider message",
     preview: "Preview",
     tip: "Replace the sample address with the recipient’s email.",
+    maskedTip: "Pass a masked address like a••••@gmail.com from your server.",
+    hiddenTip:
+      "Keep ***@ and replace the sample domain with the recipient’s domain.",
     source: "Source ZIP ↓",
     directory: "Mail services",
     browse: "All mail services",
@@ -94,8 +101,7 @@ const messages = {
     missing: "No matches. Try a different name or domain.",
     card: "Illustrated card",
     button: "Button only",
-    instructions:
-      "Replace the sample email with the recipient’s address and paste this HTML on the confirmation page.",
+    instructions: "Paste this HTML on the confirmation page.",
     close: "Close",
     copy: "Copy HTML",
     download: "Save HTML ↓",
@@ -123,6 +129,10 @@ const messages = {
     layout: "Макет",
     plain: "Простая карточка",
     logo: "Логотип сервиса на кнопке",
+    addressLabel: "Адрес",
+    showFull: "Целиком",
+    showMasked: "Частично",
+    showNone: "Скрыть",
     theme: "Тема",
     locale: "Язык виджета",
     auto: "Авто",
@@ -162,15 +172,17 @@ const messages = {
     fallback: "Если сервис неизвестен",
     preview: "Пример",
     tip: "Замените адрес из примера на почту получателя.",
+    maskedTip:
+      "Передайте с сервера уже скрытый адрес, например a••••@gmail.com.",
+    hiddenTip: "Оставьте ***@ и подставьте домен почты получателя.",
     source: "Исходники ZIP ↓",
     directory: "Почтовые сервисы",
     browse: "Все почтовые сервисы",
     search: "Поиск по названию или домену",
     missing: "Ничего не найдено. Попробуйте другое название или домен.",
-    card: "С иллюстрацией",
+    card: "С рисунком",
     button: "Только кнопка",
-    instructions:
-      "Замените адрес из примера на почту получателя и вставьте HTML на страницу подтверждения.",
+    instructions: "Вставьте HTML на страницу подтверждения.",
     close: "Закрыть",
     copy: "Скопировать HTML",
     download: "Скачать HTML ↓",
@@ -396,6 +408,25 @@ input.onkeydown = (event) => {
   if (event.key === "Enter" && !event.isComposing)
     preview.shadowRoot.querySelector("a")?.click();
 };
+function integrationTip() {
+  const text = messages[language];
+  const example = $("#example");
+  if (
+    example.hasAttribute("compact") ||
+    example.getAttribute("address") === "hidden"
+  )
+    return text.hiddenTip;
+  return example.getAttribute("address") === "masked"
+    ? text.maskedTip
+    : text.tip;
+}
+function showCode() {
+  $("#instructions").textContent =
+    messages[language].instructions + " " + integrationTip();
+  $("#code").showModal();
+}
+$("#show-code").onclick = showCode;
+$("#code .dismiss").onclick = () => $("#code").close();
 let timer;
 let lastNote;
 async function copy(code) {
@@ -405,9 +436,11 @@ async function copy(code) {
   try {
     await navigator.clipboard.writeText(code.textContent);
     message =
-      code.id === "snippet" ? text.copied + " " + text.tip : text.copied;
+      code.id === "snippet"
+        ? text.copied + " " + integrationTip()
+        : text.copied;
   } catch {
-    if (code.id === "snippet" && !$("#code").open) $("#code").showModal();
+    if (code.id === "snippet" && !$("#code").open) showCode();
     window.getSelection().selectAllChildren(code);
     message = text.manual;
   }
