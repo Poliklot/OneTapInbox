@@ -1,6 +1,6 @@
 {
   "name": "onetapinbox",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Open the right inbox after sign-up or password reset. Local detection and optional self-hosted MX lookup.",
   "type": "module",
   "license": "ISC",
@@ -11,7 +11,8 @@
   "exports": {
     ".": "./src/index.js",
     "./mx": "./src/mx.js",
-    "./widget.css": "./src/widget.css"
+    "./widget.css": "./src/widget.css",
+    "./element": "./src/element.js"
   },
   "files": [
     "src",
@@ -28,5 +29,6 @@
     "magic-link",
     "verification",
     "webmail"
-  ]
+  ],
+  "author": "Igor Mayorov (https://poliklot.ru/)"
 }

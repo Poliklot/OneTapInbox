@@ -4,6 +4,22 @@
 
 Give people a shortcut to their inbox after sign-up, a password reset or a magic link. The browser recognizes 42 domains across 11 providers without making a network request. No runtime dependencies, tracking, API keys or subscription.
 
+Created by [Igor Mayorov / Poliklot](https://poliklot.ru/).
+
+## Embed the widget
+
+Paste this into the confirmation page **after your service sends the email**. Use the actual recipient’s address in place of the sample. The widget opens the inbox and never sends mail itself.
+
+```html
+<script type="module" referrerpolicy="no-referrer"
+  src="https://poliklot.github.io/OneTapInbox/src/element.js"></script>
+<one-tap-inbox email="hello@gmail.com" lang="en"></one-tap-inbox>
+```
+
+Add the `compact` attribute for buttons only. Set `lang="ru"` for Russian. An optional `provider-id` supplies the result of your own MX lookup. For dynamic data, use `element.setAttribute('email', recipient)` to avoid interpolating addresses into markup. Customize `--oti-accent`, `--oti-ink`, `--oti-surface` and `--oti-text` on the element.
+
+The snippet loads the current module and artwork from GitHub Pages. To self-host, serve the contents of src/ together and point the script at your own element.js. With a bundler, install `onetapinbox` and use `import 'onetapinbox/element'` in the browser instead of the hosted script. The main entry point remains safe to import on the server.
+
 ## Try it locally
 
 With Node.js 22 or newer, run the following and open http://127.0.0.1:3000/.
@@ -17,7 +33,7 @@ npm start
 
 The demo never sends mail. Type an address to preview the button. Click the button or press Enter in the field to open webmail.
 
-## Add it to a site
+## Create buttons with JavaScript
 
 Install [onetapinbox](https://www.npmjs.com/package/onetapinbox) with `npm install onetapinbox`. In a bundler that supports CSS imports, mount the widget after sending your email.
 

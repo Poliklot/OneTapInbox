@@ -6,6 +6,11 @@ import { providers } from "./src/providers.js";
 
 const assets = new Map([
   ["/", "text/html"],
+  ["/src/post.svg", "image/svg+xml"],
+  ["/src/element.js", "text/javascript"],
+  ["/demo/author.png", "image/png"],
+  ["/demo/fonts/manrope-cyrillic-wght-normal.woff2", "font/woff2"],
+  ["/demo/fonts/manrope-latin-wght-normal.woff2", "font/woff2"],
   ["/demo/mark.svg", "image/svg+xml"],
   ["/demo/demo.js", "text/javascript"],
   ["/demo/style.css", "text/css"],
