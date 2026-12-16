@@ -1,0 +1,292 @@
+.partner-demo {
+  padding-bottom: 38px;
+}
+.partner-demo header .partner {
+  object-fit: contain;
+  object-position: left;
+  width: auto;
+  max-width: min(36vw, 232px);
+  height: auto;
+  max-height: 56px;
+  border-radius: 4px;
+}
+.partner-demo .guide b {
+  white-space: nowrap;
+}
+.replica {
+  color: var(--text, #222);
+  font: var(--font, 15px/1.45 Arial, sans-serif);
+  background: var(--canvas, #fff);
+  padding-bottom: 32px;
+}
+.mast {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  background: var(--bar, #fff);
+  color: var(--nav, var(--accent));
+  padding: 10px 3%;
+  min-height: 54px;
+  border-bottom: 1px solid #0001;
+}
+.mast img {
+  display: block;
+  width: auto;
+  max-width: 38%;
+  max-height: 55px;
+  object-fit: contain;
+}
+.mast .items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  align-items: center;
+  font-size: 14px;
+}
+.scene {
+  padding: 30px 4% 0;
+  min-height: 310px;
+}
+.panel {
+  max-width: var(--width, 460px);
+  margin: 0 auto;
+  background: var(--panel, transparent);
+  padding: var(--pad, 20px);
+}
+.panel h2 {
+  color: inherit;
+  font: inherit;
+  font-size: var(--size, 24px);
+  font-weight: bold;
+  line-height: 1.2;
+  letter-spacing: normal;
+  margin: 0 0 15px;
+}
+.panel p {
+  margin: 8px 0 16px;
+}
+.panel label {
+  display: block;
+  font-weight: bold;
+  margin: 0 0 6px;
+}
+.panel input,
+.sample-name {
+  box-sizing: border-box;
+  display: block;
+  font: inherit;
+  width: 100%;
+  padding: 9px 10px;
+  line-height: 1.45;
+  border: 1px solid #9faab8;
+  background: #fff;
+  color: #222;
+  border-radius: var(--radius);
+  min-height: 39px;
+}
+.sample-name {
+  margin: 0 0 12px;
+  color: #565e68;
+  background: #f4f6fa;
+}
+.panel #recipient:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.panel #recipient[aria-invalid="true"] {
+  border-color: #c6202b;
+  box-shadow: inset 0 0 0 1px #c6202b;
+}
+.panel #mail-hint {
+  margin: 5px 0 13px;
+  font:
+    13px/1.45 Arial,
+    sans-serif;
+  opacity: 0.85;
+}
+.panel #done,
+.panel #mail-action a {
+  display: inline-flex;
+  min-height: 40px;
+  width: auto;
+  max-width: 100%;
+  border: 0;
+  background: var(--accent);
+  color: white;
+  gap: 9px;
+  font: inherit;
+  font-weight: bold;
+  border-radius: var(--radius);
+  padding: 10px 18px;
+  line-height: 1.35;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+.panel #mail-action a {
+  padding: 12px 18px;
+}
+.panel #mail-action img {
+  background: white;
+  border-radius: 4px;
+  padding: 2px;
+  object-fit: contain;
+}
+.panel #done:hover,
+.panel #mail-action a:hover {
+  filter: brightness(0.91);
+}
+.panel #back {
+  display: block;
+  margin: 18px 0 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.panel .examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-top: 14px;
+}
+.panel .examples button {
+  font:
+    13px Arial,
+    sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 5px 0;
+  min-height: 28px;
+}
+.panel :is(button, a):focus-visible {
+  outline: 3px solid #4285ff;
+  outline-offset: 3px;
+}
+.partner-demo .scenario {
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.partner-demo .scenario a {
+  color: var(--blue);
+  font-weight: 750;
+}
+.partner-demo #install-php {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 4%;
+}
+.partner-demo #install-php h2 {
+  font-size: clamp(23px, 3vw, 30px);
+}
+.partner-demo #install-php p {
+  margin: 10px 0;
+}
+.partner-demo #install-php ol {
+  padding-left: 22px;
+  line-height: 1.55;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.partner-demo #install-php li {
+  margin: 8px 0;
+}
+.partner-demo .codebox {
+  min-width: 0;
+  align-self: start;
+}
+.partner-demo .codebox pre {
+  max-height: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 0;
+  font: 13px/1.6 monospace;
+  background: transparent !important;
+}
+.partner-demo .codebox code {
+  font-size: inherit;
+  letter-spacing: normal;
+}
+.partner-demo .code-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: #bad7ff;
+  font-size: 13px;
+  padding: 5px 0;
+  border-bottom: 1px solid #fff3;
+  overflow-wrap: anywhere;
+}
+.partner-demo #copy {
+  padding: 4px 0;
+}
+.partner-demo #download {
+  margin: 20px 0 12px;
+  font-size: 15px;
+  max-width: 100%;
+}
+.partner-demo .more {
+  justify-content: start;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+  width: fit-content;
+}
+@media (max-width: 900px) {
+  .partner-demo #install-php {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .mast .items {
+    gap: 6px 12px;
+  }
+}
+@media (max-width: 680px) {
+  .partner-demo .guide {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .mast {
+    padding: 10px 5%;
+  }
+  .mast .items {
+    display: none;
+  }
+  .mast img {
+    max-width: 70%;
+    max-height: 48px;
+  }
+  .scene {
+    padding: 18px 4% 0;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .panel #recipient {
+    font-size: 16px;
+  }
+  .partner-demo .scenario {
+    align-items: start;
+    gap: 6px;
+  }
+  .partner-demo #install-php {
+    padding: 18px 14px;
+  }
+  .partner-demo .codebox {
+    padding-inline: 12px;
+  }
+}
+.partner-demo .panel #done {
+  margin: 0;
+  height: auto;
+}
+.partner-demo .panel {
+  overflow-wrap: anywhere;
+}
+.partner-demo .codebox .tip {
+  color: #c6d9f6;
+  line-height: 1.55;
+}
