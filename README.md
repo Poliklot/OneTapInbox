@@ -1,0 +1,84 @@
+# OneTapInbox
+
+[По-русски](README.ru.md)
+
+Give people a shortcut to their inbox after sign-up, a password reset or a magic link. The browser recognizes 42 domains across 11 providers without making a network request. No runtime dependencies, tracking, API keys or subscription.
+
+## Try it locally
+
+With Node.js 22 or newer, run the following and open http://127.0.0.1:3000/.
+
+```sh
+git clone https://github.com/Poliklot/OneTapInbox.git
+cd OneTapInbox
+npm test
+npm start
+```
+
+The demo never sends mail. Type an address to preview the button. Only clicking a link navigates to a mail provider.
+
+## Add it to a site
+
+Install from GitHub with `npm install github:Poliklot/OneTapInbox#v0.1.0`. In a bundler that supports CSS imports, mount the widget after sending your email.
+
+```html
+<div id="inbox"></div>
+```
+
+```js
+import { createInboxWidget } from 'onetapinbox'
+import 'onetapinbox/widget.css'
+
+const widget = createInboxWidget({
+  target: document.querySelector('#inbox'),
+  email: 'demo@gmail.com'
+})
+// If the recipient changes, call widget.updateEmail(newAddress).
+// Call widget.destroy() on unmount.
+```
+
+For plain HTML, copy src/ to your site and follow [the demo](index.html). Customize the CSS variables `--oti-accent`, `--oti-text` and `--oti-focus`. Translate the widget with `labels: { open, app, unknown }`.
+
+### Bring your own UI
+
+```js
+import { getInbox, openInbox } from 'onetapinbox'
+
+const options = { email: 'demo@gmail.com', sender: 'welcome@example.org' }
+const inbox = getInbox(options)
+if (inbox) {
+  button.textContent = 'Open ' + inbox.name
+  button.onclick = () => openInbox(options)
+} else {
+  button.hidden = true
+}
+```
+
+- getInbox returns `{ id, name, webUrl, appUrl }` or null. Use openInbox from a user gesture to open webmail. A true return value means the browser was asked to open a tab.
+- The optional app link depends on the platform and installed apps. Keep the web link available. Override device detection with `target` in getInbox or `device` in the widget (web, ios, android, windows, macos).
+- Gmail supports optional sender search and `selectAccount: true`. The latter includes the recipient in the Gmail URL and may leave it in browser history. Both options are off by default. Search and account selection are hints, with no guarantee of finding a particular message.
+- Unknown addresses get a neutral hint. No mailto fallback, mailbox access or delivery checks. Input handling targets common ASCII domains, not full email validation.
+
+## Corporate domains
+
+The optional Node.js helper uses DNS MX records. Keep DNS on your own backend. The domain is visible to the DNS resolver. Gateways can obscure the actual mailbox provider.
+
+```js
+import { lookupProvider } from 'onetapinbox/mx'
+const providerId = await lookupProvider('example.org')
+```
+
+Pass providerId to getInbox or createInboxWidget alongside the address. Only known IDs can select a destination. The demo server also offers `GET /v1/provider?domain=example.org` returning `{"providerId":null}` when unknown. Invalid domains return 400 and DNS failures return 502. Do not send full addresses. Keep this endpoint internal or limit traffic at your proxy.
+
+```sh
+docker build -t onetapinbox .
+docker run --rm -p 127.0.0.1:3000:3000 onetapinbox
+```
+
+## Contribute
+
+Add public aliases and inbox links in [providers.js](src/providers.js), MX rules in [mx.js](src/mx.js) and regression tests in test/. Run npm test. For app links please include the OS and mail app version you tested. Never include real mailbox data or keys.
+
+The [2025 prototype](https://github.com/Poliklot/OneTapInbox/tree/prototype-2025) includes the old NestJS service, admin UI, dashboard and catalog experiment for historical reference. Its API differs from this release. Do not deploy the prototype.
+
+[ISC license](LICENSE). Product names and trademarks belong to their owners.

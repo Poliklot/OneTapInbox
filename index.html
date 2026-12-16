@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./src/widget.css" />
+  <title>OneTapInbox — Try the widget</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f4ef;
+      color: #212334;
+      font:
+        17px/1.5 system-ui,
+        sans-serif;
+    }
+    main {
+      width: min(92%, 34rem);
+      margin: 8vh auto;
+    }
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      margin-bottom: 3rem;
+    }
+    a {
+      color: #4338ca;
+    }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #635bff;
+      outline-offset: 4px;
+    }
+    article {
+      background: white;
+      border: 1px solid #dddcd5;
+      padding: clamp(20px, 6vw, 42px);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px #21233408;
+    }
+    svg {
+      background: #e8e7ff;
+      padding: 14px;
+      border-radius: 20px;
+      color: #4338ca;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 6vw, 2.4rem);
+      letter-spacing: -0.05em;
+      line-height: 1.1;
+      margin: 24px 0 12px;
+    }
+    p,
+    footer {
+      color: #525665;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-top: 24px;
+      font-size: 0.88rem;
+    }
+    input {
+      display: block;
+      font: inherit;
+      width: 100%;
+      margin: 8px 0 14px;
+      padding: 12px;
+      border: 1px solid #a9acb8;
+      border-radius: 10px;
+      color: inherit;
+    }
+    input:focus {
+      border-color: #4338ca;
+      outline: none;
+      box-shadow: inset 0 0 0 1px #4338ca;
+    }
+    button {
+      color: #4338ca;
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-decoration: underline;
+      font: inherit;
+      padding: 0;
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 0.9rem;
+    }
+    #preview {
+      margin-top: 26px;
+    }
+  </style>
+  <main>
+    <header>
+      <strong>OneTapInbox</strong
+      ><a href="https://github.com/Poliklot/OneTapInbox">GitHub ↗</a>
+    </header>
+    <article>
+      <svg
+        width="66"
+        height="66"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="2" y="6" width="28" height="20" rx="4" />
+        <path d="M3 9 16 18 29 9" />
+      </svg>
+      <h1>Check your inbox</h1>
+      <p>Preview the next step after sign-up. No email will be sent.</p>
+      <label for="email">Try an email address</label>
+      <input
+        id="email"
+        type="email"
+        autocomplete="off"
+        value="demo@gmail.com"
+        spellcheck="false"
+      />
+      <footer>
+        Try another provider <button>Outlook</button><button>Yandex</button
+        ><button>Other</button>
+      </footer>
+      <div id="preview"></div>
+    </article>
+    <footer>Local detection · No tracking · No API key</footer>
+  </main>
+  <script type="module">
+    import { createInboxWidget } from "./src/index.js";
+    const input = document.querySelector("input");
+    const widget = createInboxWidget({
+      target: document.querySelector("#preview"),
+      email: input.value,
+    });
+    input.oninput = () => widget.updateEmail(input.value);
+    document.querySelectorAll("button").forEach((button, i) => {
+      button.onclick = () => {
+        input.value = "demo@" + ["outlook.com", "ya.ru", "example.org"][i];
+        input.oninput();
+      };
+    });
+  </script>
+</html>

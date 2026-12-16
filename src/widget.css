@@ -1,0 +1,29 @@
+.oti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+  font: inherit;
+}
+.oti a {
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 0.8em 1.15em;
+  border-radius: 0.75em;
+  background: var(--oti-accent, #4338ca);
+  color: var(--oti-text, #fff);
+  text-decoration: none;
+}
+.oti a + a {
+  color: inherit;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.oti a:hover {
+  text-decoration: underline;
+}
+.oti a:focus-visible {
+  outline: 3px solid var(--oti-focus, #6366f1);
+  outline-offset: 4px;
+}
