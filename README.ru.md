@@ -4,7 +4,7 @@
 
 После регистрации покажите человеку кнопку **«Открыть Gmail»**, если он указал адрес на gmail.com. Для других адресов OneTapInbox подберёт нужную почту. Так можно сразу перейти во входящие за ссылкой для входа или сброса пароля.
 
-[Попробовать](https://poliklot.github.io/OneTapInbox/?lang=ru) · [Настроить виджет](https://poliklot.github.io/OneTapInbox/?lang=ru#builder) · [npm](https://www.npmjs.com/package/onetapinbox) · [English](https://github.com/Poliklot/OneTapInbox#readme)
+[Попробовать](https://poliklot.github.io/OneTapInbox/?lang=ru) · [Настроить виджет](https://poliklot.github.io/OneTapInbox/?lang=ru#builder) · [Как установить](https://poliklot.github.io/OneTapInbox/install/?lang=ru) · [npm](https://www.npmjs.com/package/onetapinbox) · [English](https://github.com/Poliklot/OneTapInbox#readme)
 
 [![Сайт отправляет письмо на Gmail. Человек нажимает «Открыть Gmail» и переходит во входящие.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-ru.png)](https://poliklot.github.io/OneTapInbox/?lang=ru)
 
@@ -31,6 +31,10 @@ npm install onetapinbox
 ```js
 import 'onetapinbox/element'
 ```
+
+**Примеры с готовым кодом для вашего проекта**
+
+[HTML](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=html) · [PHP](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=php) · [Go](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=go) · [Next.js](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=next) · [JavaScript](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=npm) · [React](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=react) · [Vue 3](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=vue) · [Django](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=django) · [Laravel](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=laravel)
 
 ## Настроить под свой сайт
 

@@ -4,7 +4,7 @@
 
 Give people an **Open Gmail** button right after they sign up with a Gmail address. OneTapInbox picks the right inbox for each address so users can find a verification email, magic link or password reset without hunting for their mail app.
 
-[Live demo](https://poliklot.github.io/OneTapInbox/?lang=en) · [Widget builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder) · [npm](https://www.npmjs.com/package/onetapinbox) · [По-русски](https://github.com/Poliklot/OneTapInbox/blob/main/README.ru.md)
+[Live demo](https://poliklot.github.io/OneTapInbox/?lang=en) · [Widget builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder) · [Installation guide](https://poliklot.github.io/OneTapInbox/install/?lang=en) · [npm](https://www.npmjs.com/package/onetapinbox) · [По-русски](https://github.com/Poliklot/OneTapInbox/blob/main/README.ru.md)
 
 [![Your site sends a verification email. The user taps Open Gmail and reaches their inbox.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-en.png)](https://poliklot.github.io/OneTapInbox/?lang=en)
 
@@ -31,6 +31,10 @@ npm install onetapinbox
 ```js
 import 'onetapinbox/element'
 ```
+
+**Ready-to-copy examples for your stack**
+
+[HTML](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=html) · [PHP](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=php) · [Go](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=go) · [Next.js](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=next) · [JavaScript](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=npm) · [React](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=react) · [Vue 3](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=vue) · [Django](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=django) · [Laravel](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=laravel)
 
 ## Customize your widget
 

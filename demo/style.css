@@ -1596,6 +1596,8 @@ dialog .note:not(:empty) {
     width: 34px;
     height: 34px;
   }
+}
+@media (max-width: 395px) {
   .by {
     font-size: 11px;
     gap: 4px;
@@ -1787,5 +1789,33 @@ dialog .note:not(:empty) {
   }
   #email:focus {
     border-bottom: 2px solid Highlight;
+  }
+}
+.guide-link {
+  width: fit-content;
+  min-height: 40px;
+  margin-top: 10px;
+  color: var(--blue);
+  font-weight: 750;
+  font-size: 15px;
+}
+.guide-link:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 740px) {
+  .guide-link {
+    margin: 4px auto 0;
+  }
+}
+@media (max-width: 335px) {
+  header {
+    gap: 4px;
+  }
+  nav {
+    gap: 2px;
+  }
+  .brand {
+    gap: 2px;
   }
 }

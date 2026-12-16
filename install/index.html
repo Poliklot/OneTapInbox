@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="author" content="Игорь Майоров / Poliklot" />
+    <meta name="theme-color" content="#dceeff" />
+    <title>OneTapInbox — Installation</title>
+    <meta
+      name="description"
+      content="Install OneTapInbox with HTML, npm, PHP, Go, Next.js, React, Vue, Django or Laravel."
+    />
+    <link rel="icon" href="../demo/mark.svg?v=0.5.0" />
+    <link
+      rel="preload"
+      href="../demo/fonts/manrope-cyrillic-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      // Choose the initial palette before the stylesheet paints the sky.
+      const mode = new URLSearchParams(location.search).get("theme");
+      document.documentElement.dataset.theme =
+        mode === "dark" || mode === "light"
+          ? mode
+          : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+    </script>
+    <link rel="stylesheet" href="../demo/style.css?v=install1" />
+    <link rel="stylesheet" href="./install.css" />
+    <script type="module" src="./install.js"></script>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+    <header>
+      <div class="identity">
+        <a class="brand" data-site href="../">OneTapInbox</a>
+        <a
+          class="by"
+          href="https://poliklot.ru/en/"
+          hreflang="en"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src="../demo/author.png" width="29" height="29" alt="" />
+          <span data-t="author">by Igor Mayorov</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" />
+          </svg>
+        </a>
+      </div>
+      <nav>
+        <a
+          class="npm"
+          href="https://www.npmjs.com/package/onetapinbox"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="OneTapInbox · npm"
+        >
+          <svg viewBox="0 0 18 7" aria-hidden="true">
+            <path
+              fill="currentColor"
+              stroke="none"
+              fill-rule="evenodd"
+              d="M0 0h18v6H9v1H5V6H0zM1 1v4h2V2h1v3h1V1zm5 0v5h2V5h2V1zm2 1h1v2H8zm3-1v4h2V2h1v3h1V2h1v3h1V1z"
+            />
+          </svg>
+        </a>
+        <a
+          class="repo"
+          href="https://github.com/Poliklot/OneTapInbox"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M12 .7C5.7.7.6 5.8.6 12.1c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.3-3.9-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2 1.8-.5 3.8-.5 5.6 0 2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.3-5.2 5.6.4.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5a11.41 11.41 0 0 0 7.7-10.8C23.4 5.8 18.3.7 12 .7Z"
+            />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </header>
+    <main class="guide">
+      <h1 data-t="title">Install OneTapInbox</h1>
+      <p data-t="intro"></p>
+      <div class="workspace">
+        <div id="stacks" role="group"></div>
+        <article>
+          <h2 id="platform"></h2>
+          <p id="setup"></p>
+          <a
+            class="download"
+            href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.5.1/OneTapInbox-0.5.1.zip"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+            ><span data-t="zip"></span
+          ></a>
+          <div id="command" class="codebox">
+            <code>npm install onetapinbox</code
+            ><button type="button" data-t="copy"></button>
+          </div>
+          <p id="instructions"></p>
+          <div class="codebox">
+            <div class="filename">
+              <span></span><button type="button" data-t="copy"></button>
+            </div>
+            <pre tabindex="0"><code id="snippet"></code></pre>
+          </div>
+          <details>
+            <summary data-t="privacy"></summary>
+            <p data-t="safety"></p>
+          </details>
+          <details>
+            <summary data-t="test"></summary>
+            <p data-t="check"></p>
+          </details>
+          <details>
+            <summary data-t="other"></summary>
+            <p data-t="generic"></p>
+          </details>
+        </article>
+        <aside>
+          <one-tap-inbox
+            email="hello@gmail.com"
+            address="masked"
+          ></one-tap-inbox>
+          <a href="../#builder" class="guide-link" data-site
+            ><span data-t="builder"></span
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+          ></a>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a href="../" data-site data-t="home"></a
+      ><a
+        id="docs"
+        href="https://github.com/Poliklot/OneTapInbox#readme"
+        data-t="docs"
+      ></a>
+    </footer>
+    <div role="status" class="note"></div>
+    <noscript
+      ><a href="https://github.com/Poliklot/OneTapInbox#readme"
+        >Installation instructions on GitHub</a
+      ></noscript
+    >
+  </body>
+</html>

@@ -47,3 +47,29 @@ test("standalone embeds load separate files and the demo shares one sheet", asyn
   }
   assert.equal(files.size, providers.length);
 });
+
+test("both installation guides link directly to every translated example", async () => {
+  const { examples } = await import("../install/examples.js");
+  for (const [lang, file] of [
+    ["ru", "README.ru.md"],
+    ["en", "README.md"],
+  ]) {
+    const readme = await readFile(
+      new URL("../" + file, import.meta.url),
+      "utf8",
+    );
+    const stacks = [
+      ...readme.matchAll(/install\/\?lang=(ru|en)&stack=([a-z]+)/g),
+    ]
+      .filter((match) => match[1] === lang)
+      .map((match) => match[2]);
+    assert.deepEqual(stacks.sort(), Object.keys(examples).sort());
+    for (const example of Object.values(examples)) {
+      assert.ok(example[lang]);
+      assert.match(
+        example.code,
+        example.npm ? /onetapinbox\/element/ : /onetapinbox\/src\/element\.js/,
+      );
+    }
+  }
+});

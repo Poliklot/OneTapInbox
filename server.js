@@ -7,6 +7,11 @@ import { validDomain } from "./src/index.js";
 
 const assets = new Map([
   ["/", "text/html"],
+  ["/install/", "text/html"],
+  ["/install/install.css", "text/css"],
+  ["/install/install.js", "text/javascript"],
+  ["/install/examples.js", "text/javascript"],
+  ["/demo/site.js", "text/javascript"],
   ["/src/post.js", "text/javascript"],
   ["/src/element.js", "text/javascript"],
   ["/demo/author.png", "image/png"],
@@ -59,7 +64,7 @@ createServer(async (req, res) => {
   try {
     const file = await readFile(
       new URL(
-        pathname === "/" ? "./index.html" : "." + pathname,
+        "." + pathname + (pathname.endsWith("/") ? "index.html" : ""),
         import.meta.url,
       ),
     );

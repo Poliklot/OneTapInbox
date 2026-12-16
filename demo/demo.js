@@ -1,4 +1,4 @@
-import { post } from "../src/post.js";
+import { setupSite, siteText } from "./site.js";
 import "../src/element.js";
 import { domainOf, getInbox } from "../src/index.js";
 import { providers, providerName } from "../src/providers.js";
@@ -13,21 +13,13 @@ const order = ["gmail", "outlook", "yandex", "icloud", "proton", "mailru"];
 const samples = [...providers].sort(
   (a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99),
 );
-const sky = $(".sky");
-function moveClouds() {
-  const offset = Math.min(140, Math.max(0, window.scrollY) * 0.5);
-  sky.style.setProperty("--drift", offset + "px");
-}
-window.addEventListener("scroll", moveClouds, { passive: true });
-moveClouds();
-
-const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 let language;
 let chooseService;
 
 const messages = {
   en: {
-    author: "by Igor Mayorov",
+    ...siteText.en,
+    guide: "Installation guide",
     first: "One tap to",
     second: "your inbox.",
     intro:
@@ -52,12 +44,8 @@ const messages = {
     showFull: "Full",
     showMasked: "Masked",
     showNone: "Hidden",
-    theme: "Theme",
     locale: "Widget language",
     auto: "Auto",
-    system: "System",
-    dark: "Dark",
-    light: "Light",
     other: "Other domain",
     styles: "Presets",
     customize: "Fine-tune",
@@ -105,11 +93,10 @@ const messages = {
     close: "Close",
     copy: "Copy HTML",
     download: "Save HTML ↓",
-    copied: "Copied!",
-    manual: "Copy the selected text",
   },
   ru: {
-    author: "Игорь Майоров",
+    ...siteText.ru,
+    guide: "Как установить",
     first: "В почту",
     second: "в один тап.",
     intro:
@@ -133,12 +120,8 @@ const messages = {
     showFull: "Целиком",
     showMasked: "Частично",
     showNone: "Скрыть",
-    theme: "Тема",
     locale: "Язык виджета",
     auto: "Авто",
-    system: "Системная",
-    dark: "Тёмная",
-    light: "Светлая",
     other: "Другой домен",
     styles: "Готовые стили",
     customize: "Настроить вручную",
@@ -186,14 +169,10 @@ const messages = {
     close: "Закрыть",
     copy: "Скопировать HTML",
     download: "Скачать HTML ↓",
-    copied: "Скопировано!",
-    manual: "Скопируйте выделенный текст",
   },
 };
 
 const builder = setupBuilder(copy, openDirectory);
-for (const el of document.querySelectorAll(".brand, .mini.art"))
-  el.insertAdjacentHTML("afterbegin", post);
 $("#get").onclick = () => {
   const domain = domainOf(input.value);
   builder.open(
@@ -310,17 +289,9 @@ function step(n) {
 }
 function translate() {
   const text = messages[language];
-  document.documentElement.lang = language;
   preview.lang = language;
   $("#scheme").setAttribute("aria-label", text.theme);
   $("#locale").setAttribute("aria-label", text.locale);
-  const mode = $("#themes [aria-pressed=true]").dataset.mode;
-  const title = text.theme + " · " + text[mode === "auto" ? "system" : mode];
-  $("#theme").setAttribute("aria-label", title);
-  $("#theme").title = title;
-  $(".by").href =
-    language === "ru" ? "https://poliklot.ru/" : "https://poliklot.ru/en/";
-  $(".by").hreflang = language;
   buttons.forEach((button, i) => {
     const name = providerName(samples[i], language);
     button.title = name;
@@ -331,63 +302,11 @@ function translate() {
   $("#find").setAttribute("aria-label", text.search);
   for (const button of document.querySelectorAll(".dismiss"))
     button.setAttribute("aria-label", text.close);
-  const toggle = $("#language");
-  toggle.lang = language === "ru" ? "en" : "ru";
-  toggle.textContent = toggle.lang.toUpperCase();
-  toggle.setAttribute(
-    "aria-label",
-    language === "ru" ? "Switch to English" : "Переключить на русский",
-  );
-  for (const el of document.querySelectorAll("[data-t]"))
-    el.textContent = text[el.dataset.t];
   for (const id of ["prev", "next", "install"])
     $("#" + id).setAttribute("aria-label", text[id]);
   input.setAttribute("aria-label", text.address);
 }
 
-function applyPreferences() {
-  const params = new URLSearchParams(location.search);
-  const lang = params.get("lang");
-  language =
-    lang === "ru" || lang === "en"
-      ? lang
-      : /^ru(-|$)/i.test(navigator.language)
-        ? "ru"
-        : "en";
-  const theme = params.get("theme");
-  const mode = theme === "light" || theme === "dark" ? theme : "auto";
-  const resolved =
-    mode === "auto" ? (systemTheme.matches ? "dark" : "light") : mode;
-  document.documentElement.dataset.theme = resolved;
-  $('meta[name="theme-color"]').content =
-    resolved === "dark" ? "#101b36" : "#dceeff";
-  preview.setAttribute("theme", resolved);
-  for (const icon of document.querySelectorAll("#theme [data-mode]"))
-    icon.toggleAttribute("hidden", icon.dataset.mode !== resolved);
-  for (const button of document.querySelectorAll("#themes button"))
-    button.setAttribute("aria-pressed", button.dataset.mode === mode);
-  translate();
-  render();
-  builder.sync();
-  if (directory.open) filterServices();
-}
-function setPreference(key, value) {
-  const url = new URL(location.href);
-  if (value === "auto") url.searchParams.delete(key);
-  else url.searchParams.set(key, value);
-  history.pushState(null, "", url);
-  applyPreferences();
-}
-$("#language").onclick = () =>
-  setPreference("lang", language === "en" ? "ru" : "en");
-for (const button of document.querySelectorAll("#themes button"))
-  button.onclick = () => {
-    $("#themes").hidePopover();
-    setPreference("theme", button.dataset.mode);
-  };
-window.addEventListener("popstate", applyPreferences);
-window.addEventListener("languagechange", applyPreferences);
-systemTheme.addEventListener("change", applyPreferences);
 $("#prev").onclick = () => step(-1);
 $("#next").onclick = () => step(1);
 document.addEventListener("keydown", (event) => {
@@ -458,6 +377,13 @@ async function copy(code) {
 }
 $("#install").onclick = () => copy($("#install code"));
 
-applyPreferences();
+setupSite(messages, (lang, theme) => {
+  language = lang;
+  preview.setAttribute("theme", theme);
+  translate();
+  render();
+  builder.sync();
+  if (directory.open) filterServices();
+});
 
 if (location.hash === "#builder") $("#get").click();
