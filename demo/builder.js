@@ -1,5 +1,5 @@
-import { widgetText } from "../src/index.js";
-import { providerName } from "../src/providers.js";
+import { getInbox, widgetText } from "../src/index.js";
+import { providerLogo } from "../src/logos.js";
 
 const $ = (selector) => document.querySelector(selector);
 const dialog = $("#builder");
@@ -8,61 +8,113 @@ const snippet = $("#snippet");
 
 // Only fixed attribute/property names, native colors and bounded numeric values
 // are written to the embed. Text is serialized by the browser as an attribute.
-const colors = {
-  surface: "#ffffff",
-  ink: "#132448",
-  accent: "#2555eb",
-  text: "#ffffff",
-};
-const radii = { radius: 26, "button-radius": 14 };
 const presets = {
-  classic: { ...colors, ...radii, art: true },
+  classic: {
+    light: {
+      surface: "#ffffff",
+      ink: "#132448",
+      accent: "#2555eb",
+      text: "#ffffff",
+    },
+    dark: {
+      surface: "#1b2b49",
+      ink: "#edf3ff",
+      accent: "#a4c4ff",
+      text: "#101c38",
+    },
+    radius: 26,
+    "button-radius": 14,
+  },
   graphite: {
-    surface: "#f6f7f8",
-    ink: "#191c22",
-    accent: "#191c22",
-    text: "#ffffff",
+    light: {
+      surface: "#f6f7f8",
+      ink: "#191c22",
+      accent: "#191c22",
+      text: "#ffffff",
+    },
+    dark: {
+      surface: "#242527",
+      ink: "#fafafa",
+      accent: "#fafafa",
+      text: "#17191e",
+    },
     radius: 4,
     "button-radius": 0,
-    art: false,
   },
   mint: {
-    surface: "#dcfaed",
-    ink: "#103d35",
-    accent: "#056651",
-    text: "#ffffff",
+    light: {
+      surface: "#dcfaed",
+      ink: "#103d35",
+      accent: "#056651",
+      text: "#ffffff",
+    },
+    dark: {
+      surface: "#103d35",
+      ink: "#dcfaed",
+      accent: "#79e5ba",
+      text: "#082e23",
+    },
     radius: 38,
     "button-radius": 48,
-    art: false,
   },
   peach: {
-    surface: "#fff1df",
-    ink: "#55251e",
-    accent: "#c33b1d",
-    text: "#ffffff",
+    light: {
+      surface: "#fff1df",
+      ink: "#55251e",
+      accent: "#c33b1d",
+      text: "#ffffff",
+    },
+    dark: {
+      surface: "#472720",
+      ink: "#fff1df",
+      accent: "#ffac7e",
+      text: "#48211c",
+    },
     radius: 22,
     "button-radius": 9,
-    art: true,
   },
   iris: {
-    surface: "#f1ebff",
-    ink: "#342355",
-    accent: "#6937cf",
-    text: "#ffffff",
+    light: {
+      surface: "#f1ebff",
+      ink: "#342355",
+      accent: "#6937cf",
+      text: "#ffffff",
+    },
+    dark: {
+      surface: "#302247",
+      ink: "#f1ebff",
+      accent: "#cdacff",
+      text: "#291747",
+    },
     radius: 16,
     "button-radius": 48,
-    art: false,
   },
   midnight: {
-    surface: "#161d36",
-    ink: "#f5f7ff",
-    accent: "#bfc7ff",
-    text: "#151935",
+    light: {
+      surface: "#161d36",
+      ink: "#f5f7ff",
+      accent: "#bfc7ff",
+      text: "#151935",
+    },
+    dark: {
+      surface: "#0e1020",
+      ink: "#f5f7ff",
+      accent: "#bfc7ff",
+      text: "#151935",
+    },
     radius: 26,
     "button-radius": 12,
-    art: false,
   },
 };
+const colors = Object.keys(presets.classic.light);
+const radii = ["radius", "button-radius"];
+let palette;
+let scheme = "auto";
+let locale = "auto";
+let layout = "full";
+function currentScheme() {
+  return scheme === "auto" ? document.documentElement.dataset.theme : scheme;
+}
 const labels = {
   heading: "heading",
   message: "message",
@@ -98,28 +150,47 @@ function contrastRatio(a, b) {
 }
 
 function refresh() {
-  const compact = example.hasAttribute("compact");
+  const compact = layout === "compact";
   dialog.classList.toggle("compact", compact);
-  $("#full").setAttribute("aria-pressed", !compact);
-  $("#compact").setAttribute("aria-pressed", compact);
-  const appearance = { art: $("#art").checked };
-  example.toggleAttribute("plain", !compact && !appearance.art);
-  for (const [key, initial] of Object.entries({ ...colors, ...radii })) {
-    const numeric = key in radii;
-    const input = $(numeric ? "#" + key : "#pick-" + key);
-    const value = input.value;
-    appearance[key] = numeric ? Number(value) : value;
+  for (const button of $("#formats").children)
+    button.setAttribute("aria-pressed", button.id === layout);
+  example.toggleAttribute("compact", compact);
+  example.toggleAttribute("plain", layout === "plain");
+  example.toggleAttribute("no-logo", !$("#logo").checked);
+  example.setAttribute("theme", currentScheme());
+  for (const key of [...colors, ...radii]) {
     const property = "--oti-" + key;
-    if ((compact && cardOnly.has(key)) || String(initial) === value)
+    const initial = presets.classic;
+    const numeric = radii.includes(key);
+    const value = numeric
+      ? $("#" + key).value + "px"
+      : scheme === "auto"
+        ? `light-dark(${palette.light[key]}, ${palette.dark[key]})`
+        : palette[scheme][key];
+    const unchanged = numeric
+      ? value === initial[key] + "px"
+      : (scheme === "auto" ? ["light", "dark"] : [scheme]).every(
+          (mode) => palette[mode][key] === initial[mode][key],
+        );
+    if ((compact && cardOnly.has(key)) || unchanged)
       example.style.removeProperty(property);
-    else example.style.setProperty(property, numeric ? value + "px" : value);
+    else example.style.setProperty(property, value);
+  }
+  for (const mini of document.querySelectorAll("#formats .mini")) {
+    for (const key of colors)
+      mini.style.setProperty("--" + key, palette[currentScheme()][key]);
+    for (const key of radii)
+      mini.style.setProperty("--" + key, $("#" + key).value + "px");
   }
   for (const button of $("#presets").children) {
     const preset = presets[button.dataset.preset];
-    const matches = Object.keys(preset).every(
-      (key) => preset[key] === appearance[key],
-    );
+    const matches =
+      radii.every((key) => preset[key] === Number($("#" + key).value)) &&
+      ["light", "dark"].every((mode) =>
+        colors.every((key) => palette[mode][key] === preset[mode][key]),
+      );
     button.setAttribute("aria-pressed", matches);
+    button.firstChild.classList.toggle("art", layout === "full");
   }
   if (!example.style.length) example.removeAttribute("style");
   const defaults = widgetText(example.lang);
@@ -129,14 +200,16 @@ function refresh() {
       example.removeAttribute(attribute);
     else example.setAttribute(attribute, value);
   }
-  const ratio = (a, b) =>
-    contrastRatio($("#pick-" + a).value, $("#pick-" + b).value);
+  const { accent, text, surface, ink } = palette[currentScheme()];
   $("#contrast").hidden =
-    ratio("accent", "text") >= 4.5 &&
-    (compact || ratio("surface", "ink") >= 4.5);
+    contrastRatio(accent, text) >= 4.5 &&
+    (compact || contrastRatio(surface, ink) >= 4.5);
 
   const copy = example.cloneNode(false);
   copy.removeAttribute("id");
+  // Automatic settings resolve on the recipient's page, not the author's.
+  if (scheme === "auto") copy.removeAttribute("theme");
+  if (locale === "auto") copy.removeAttribute("lang");
   // The preview uses public samples, never a visitor's typed address.
   snippet.textContent =
     '<script type="module" referrerpolicy="no-referrer"\nsrc="https://poliklot.github.io/OneTapInbox/src/element.js"></script>\n' +
@@ -150,18 +223,55 @@ function showPanel(id) {
     button.setAttribute("aria-pressed", button.dataset.panel === id);
 }
 
-function applyPreset(preset) {
-  $("#art").checked = preset.art;
-  for (const key of Object.keys(colors)) {
-    $("#pick-" + key).value = preset[key];
-    $("#" + key).value = preset[key].toUpperCase();
+function updateService(domain) {
+  if (domain) example.setAttribute("email", "hello@" + domain);
+  const info = getInbox({
+    email: example.getAttribute("email"),
+    lang: document.documentElement.lang,
+  });
+  const button = $("#service");
+  button.querySelector("img")?.remove();
+  if (info) button.prepend(providerLogo(info.id));
+  button.querySelector("span").textContent =
+    info?.name || $("#other").textContent;
+  refresh();
+}
+
+function sync() {
+  const previous = widgetText(example.lang);
+  example.lang = locale === "auto" ? document.documentElement.lang : locale;
+  const defaults = widgetText(example.lang);
+  for (const key of Object.keys(labels)) {
+    const input = $("#" + key);
+    if (input.value === previous[key]) input.value = defaults[key];
+    input.placeholder = defaults[key];
+  }
+  for (const b of $("#locale").children)
+    b.setAttribute("aria-pressed", b.dataset.locale === locale);
+  for (const b of $("#scheme").children)
+    b.setAttribute("aria-pressed", b.dataset.scheme === scheme);
+  const mode = currentScheme();
+  for (const key of colors) {
+    const value = palette[mode][key];
+    $("#pick-" + key).value = value;
+    $("#" + key).value = value.toUpperCase();
     $("#" + key).removeAttribute("aria-invalid");
   }
-  for (const key of Object.keys(radii)) {
+  for (const button of $("#presets").children) {
+    const preset = presets[button.dataset.preset];
+    for (const key of colors)
+      button.firstChild.style.setProperty("--" + key, preset[mode][key]);
+  }
+  updateService();
+}
+
+function applyPreset(preset) {
+  palette = structuredClone(preset);
+  for (const key of radii) {
     $("#" + key).value = preset[key];
     $("#" + key + "-value").textContent = preset[key] + " px";
   }
-  refresh();
+  sync();
 }
 
 function showCustom(open) {
@@ -172,23 +282,24 @@ function showCustom(open) {
 
 function reset() {
   showCustom(false);
-  example.removeAttribute("compact");
+  scheme = "auto";
+  locale = "auto";
+  layout = "full";
+  $("#logo").checked = true;
   const defaults = widgetText(example.lang);
   for (const key of Object.keys(labels)) $("#" + key).value = defaults[key];
   applyPreset(presets.classic);
 }
 
-export function setupBuilder(samples, copyCode) {
+export function setupBuilder(copyCode, openDirectory) {
   for (const [name, preset] of Object.entries(presets)) {
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.preset = name;
     const swatch = document.createElement("span");
-    swatch.className = preset.art ? "mini art" : "mini";
+    swatch.className = "mini";
     swatch.setAttribute("aria-hidden", "true");
-    for (const key of Object.keys(colors))
-      swatch.style.setProperty("--" + key, preset[key]);
-    for (const key of Object.keys(radii))
+    for (const key of radii)
       swatch.style.setProperty("--" + key, preset[key] + "px");
     const label = document.createElement("span");
     label.dataset.t = name;
@@ -197,7 +308,7 @@ export function setupBuilder(samples, copyCode) {
     $("#presets").append(button);
   }
   $("#customize").onclick = () => showCustom($("#custom").hidden);
-  for (const key of Object.keys(colors)) {
+  for (const key of colors) {
     const container = field(key, "#colors");
     const row = document.createElement("div");
     row.className = "color-control";
@@ -214,6 +325,7 @@ export function setupBuilder(samples, copyCode) {
     hex.autocomplete = "off";
     hex.spellcheck = false;
     swatch.oninput = () => {
+      palette[currentScheme()][key] = swatch.value;
       hex.value = swatch.value.toUpperCase();
       hex.removeAttribute("aria-invalid");
       refresh();
@@ -226,13 +338,14 @@ export function setupBuilder(samples, copyCode) {
       }
       hex.removeAttribute("aria-invalid");
       swatch.value = "#" + value;
+      palette[currentScheme()][key] = swatch.value;
       refresh();
     };
     hex.onblur = () => swatch.oninput();
     row.append(swatch, hex);
     container.append(row);
   }
-  for (const key of Object.keys(radii)) {
+  for (const key of radii) {
     const container = field(key, "#corners");
     const range = document.createElement("input");
     range.type = "range";
@@ -264,24 +377,31 @@ export function setupBuilder(samples, copyCode) {
   for (const button of dialog.querySelectorAll("[data-panel]"))
     button.onclick = () => showPanel(button.dataset.panel);
   $("#reset").onclick = reset;
-  $("#art").onchange = refresh;
-  $("#service").onchange = () => {
-    example.setAttribute("email", "hello@" + $("#service").value);
-    refresh();
-  };
+  $("#logo").onchange = refresh;
+  $("#service").onclick = () => openDirectory(updateService);
   $("#close").onclick = () => dialog.close();
-  for (const id of ["full", "compact"])
-    $("#" + id).onclick = () => {
-      example.toggleAttribute("compact", id === "compact");
+  for (const button of $("#formats").children)
+    button.onclick = () => {
+      layout = button.id;
       refresh();
+    };
+  for (const button of $("#scheme").children)
+    button.onclick = () => {
+      scheme = button.dataset.scheme;
+      sync();
+    };
+  for (const button of $("#locale").children)
+    button.onclick = () => {
+      locale = button.dataset.locale;
+      sync();
     };
   $("#copy").onclick = () => copyCode(snippet);
   $("#download").onclick = () => {
     const file = new Blob(
       [
-        '<!doctype html>\n<html lang="' +
-          example.lang +
-          '">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>OneTapInbox</title>\n<body>\n',
+        "<!doctype html>\n<html" +
+          (locale === "auto" ? "" : ' lang="' + locale + '"') +
+          '>\n<meta charset="utf-8"><meta name="color-scheme" content="light dark">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>OneTapInbox</title>\n<body>\n',
         snippet.textContent,
         "\n</body></html>",
       ],
@@ -294,35 +414,13 @@ export function setupBuilder(samples, copyCode) {
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
   reset();
-  return (lang, domain) => {
-    const previous = widgetText(example.lang);
-    example.lang = lang;
-    const defaults = widgetText(lang);
-    for (const key of Object.keys(labels)) {
-      const input = $("#" + key);
-      if (input.value === previous[key]) input.value = defaults[key];
-      input.placeholder = defaults[key];
-    }
-    const options = samples.map(
-      (p) =>
-        new Option(
-          providerName(p, lang),
-          p.domains.includes(domain) ? domain : p.domains[0],
-        ),
-    );
-    options.push(
-      new Option(
-        lang === "ru" ? "Другой домен" : "Other domain",
-        "example.org",
-      ),
-    );
-    $("#service").replaceChildren(...options);
-    $("#service").value = options.some((o) => o.value === domain)
-      ? domain
-      : "gmail.com";
-    $("#service").onchange();
-    showPanel("appearance");
-    dialog.showModal();
-    dialog.scrollTop = 0;
+  return {
+    sync,
+    open(domain) {
+      updateService(domain);
+      showPanel("appearance");
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    },
   };
 }

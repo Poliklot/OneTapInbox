@@ -1,7 +1,7 @@
 import "../src/element.js";
 import { domainOf, getInbox } from "../src/index.js";
 import { providers, providerName } from "../src/providers.js";
-import { iconFile } from "./icons.js";
+import { providerLogo } from "../src/logos.js";
 import { setupBuilder } from "./builder.js";
 
 const $ = (selector) => document.querySelector(selector);
@@ -12,7 +12,9 @@ const order = ["gmail", "outlook", "yandex", "icloud", "proton", "mailru"];
 const samples = [...providers].sort(
   (a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99),
 );
-let language = navigator.language.startsWith("ru") ? "ru" : "en";
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+let language;
+let chooseService;
 
 const messages = {
   en: {
@@ -33,10 +35,22 @@ const messages = {
     install: "Copy install command",
     modal: "Widget builder",
     reset: "Reset",
-    design: "Design",
+    design: "Style",
+    layout: "Layout",
+    plain: "Simple card",
+    logo: "Show service logo on the button",
+    theme: "Theme",
+    locale: "Widget language",
+    auto: "Auto",
+    system: "System",
+    dark: "Dark",
+    light: "Light",
+    other: "Other domain",
     styles: "Presets",
     customize: "Fine-tune",
     colorsAndShape: "Colors & shape",
+    paletteTip:
+      "Edit light and dark colors separately. Choose Auto to use both.",
     classic: "Airmail",
     graphite: "Graphite",
     mint: "Mint",
@@ -51,7 +65,6 @@ const messages = {
     text: "Button text color",
     radius: "Card radius",
     "button-radius": "Button radius",
-    art: "Show envelope and stripes",
     contrast: "Low contrast. Adjust the text and background colors.",
     heading: "Heading",
     message: "Message",
@@ -66,7 +79,7 @@ const messages = {
     browse: "All mail services",
     search: "Search by service or domain",
     missing: "No matches. Try a different name or domain.",
-    card: "Full widget",
+    card: "Illustrated card",
     button: "Button only",
     instructions:
       "Paste this HTML on the confirmation page. The script loads from GitHub Pages. To self-host, use the source ZIP and change the script URL to ./src/element.js.",
@@ -93,10 +106,22 @@ const messages = {
     install: "Скопировать команду установки",
     modal: "Конструктор виджета",
     reset: "Сбросить",
-    design: "Дизайн",
+    design: "Стиль",
+    layout: "Макет",
+    plain: "Простая карточка",
+    logo: "Логотип сервиса на кнопке",
+    theme: "Тема",
+    locale: "Язык виджета",
+    auto: "Авто",
+    system: "Системная",
+    dark: "Тёмная",
+    light: "Светлая",
+    other: "Другой домен",
     styles: "Готовые стили",
     customize: "Настроить вручную",
     colorsAndShape: "Цвета и форма",
+    paletteTip:
+      "У каждой темы свои цвета. Выберите «Авто», чтобы сохранить обе палитры.",
     classic: "Авиапочта",
     graphite: "Графит",
     mint: "Мята",
@@ -111,7 +136,6 @@ const messages = {
     text: "Текст кнопки",
     radius: "Скругление карточки",
     "button-radius": "Скругление кнопки",
-    art: "Конверт и почтовая полоска",
     contrast: "Слабый контраст. Измените цвет текста или фона.",
     heading: "Заголовок",
     message: "Сообщение",
@@ -126,7 +150,7 @@ const messages = {
     browse: "Все почтовые сервисы",
     search: "Поиск по названию или домену",
     missing: "Ничего не найдено. Попробуйте другое название или домен.",
-    card: "Вся карточка",
+    card: "С иллюстрацией",
     button: "Только кнопка",
     instructions:
       "Вставьте HTML на страницу подтверждения. Скрипт загружается с GitHub Pages. Для своего хостинга скачайте исходники и укажите в коде путь ./src/element.js.",
@@ -138,18 +162,27 @@ const messages = {
   },
 };
 
-const openBuilder = setupBuilder(samples, copy);
-$("#get").onclick = () => openBuilder(language, domainOf(input.value));
-function icon({ id }) {
-  const logo = new Image();
-  logo.alt = "";
-  logo.src = new URL("./icons/" + iconFile(id), import.meta.url);
-  return logo;
-}
+const builder = setupBuilder(copy, openDirectory);
+$("#get").onclick = () => {
+  const domain = domainOf(input.value);
+  builder.open(
+    samples.some((p) => p.domains.includes(domain)) ? domain : "gmail.com",
+  );
+  const url = new URL(location.href);
+  url.hash = "builder";
+  history.replaceState(null, "", url);
+};
+$("#builder").onclose = () => {
+  if (location.hash === "#builder") {
+    const url = new URL(location.href);
+    url.hash = "";
+    history.replaceState(null, "", url);
+  }
+};
 const buttons = samples.map((provider) => {
   const button = document.createElement("button");
   button.type = "button";
-  button.append(icon(provider));
+  button.append(providerLogo(provider.id));
   button.onclick = () => select(provider.domains[0]);
   $("#providers").append(button);
   return button;
@@ -178,23 +211,34 @@ function filterServices() {
     label.textContent = name;
     alias.textContent = sample;
     label.append(alias);
-    button.append(icon(provider), label);
+    button.append(providerLogo(provider.id), label);
     button.onclick = () => {
-      select(sample);
+      chooseService(sample);
       directory.close();
     };
     results.append(button);
   }
   $("#missing").hidden = !!results.childElementCount;
 }
-$("#browse").onclick = () => {
+function openDirectory(onSelect) {
+  chooseService = onSelect;
+  $("#other").hidden = !$("#builder").open;
   $("#find").value = "";
   filterServices();
   directory.showModal();
+  $("#find").focus();
+}
+$("#browse").onclick = () => openDirectory(select);
+$("#other").onclick = () => {
+  chooseService("example.org");
+  directory.close();
 };
 $("#find").oninput = filterServices;
 $("#find").onkeydown = (e) => {
-  if (e.key === "Enter" && !e.isComposing) $("#results button")?.click();
+  if (e.key === "Enter" && !e.isComposing) {
+    e.preventDefault();
+    $("#results button")?.click();
+  }
 };
 $("#directory .dismiss").onclick = () => directory.close();
 let index = 0;
@@ -237,6 +281,10 @@ function translate() {
   const text = messages[language];
   document.documentElement.lang = language;
   preview.lang = language;
+  $("#scheme").setAttribute("aria-label", text.theme);
+  $("#locale").setAttribute("aria-label", text.locale);
+  $("#theme").setAttribute("aria-label", text.theme);
+  $("#theme").title = text.theme;
   $(".by").href =
     language === "ru" ? "https://poliklot.ru/" : "https://poliklot.ru/en/";
   $(".by").hreflang = language;
@@ -263,11 +311,49 @@ function translate() {
   input.setAttribute("aria-label", text.address);
 }
 
-$("#language").onclick = () => {
-  language = language === "en" ? "ru" : "en";
+function applyPreferences() {
+  const params = new URLSearchParams(location.search);
+  const lang = params.get("lang");
+  language =
+    lang === "ru" || lang === "en"
+      ? lang
+      : /^ru(-|$)/i.test(navigator.language)
+        ? "ru"
+        : "en";
+  const theme = params.get("theme");
+  const mode = theme === "light" || theme === "dark" ? theme : "auto";
+  const resolved =
+    mode === "auto" ? (systemTheme.matches ? "dark" : "light") : mode;
+  document.documentElement.dataset.theme = resolved;
+  $('meta[name="theme-color"]').content =
+    resolved === "dark" ? "#101b36" : "#dceeff";
+  preview.setAttribute("theme", resolved);
+  for (const icon of document.querySelectorAll("#theme svg"))
+    icon.toggleAttribute("hidden", icon.dataset.mode !== mode);
+  for (const button of document.querySelectorAll("#themes button"))
+    button.setAttribute("aria-pressed", button.dataset.mode === mode);
   translate();
   render();
-};
+  builder.sync();
+  if (directory.open) filterServices();
+}
+function setPreference(key, value) {
+  const url = new URL(location.href);
+  if (value === "auto") url.searchParams.delete(key);
+  else url.searchParams.set(key, value);
+  history.pushState(null, "", url);
+  applyPreferences();
+}
+$("#language").onclick = () =>
+  setPreference("lang", language === "en" ? "ru" : "en");
+for (const button of document.querySelectorAll("#themes button"))
+  button.onclick = () => {
+    $("#themes").hidePopover();
+    setPreference("theme", button.dataset.mode);
+  };
+window.addEventListener("popstate", applyPreferences);
+window.addEventListener("languagechange", applyPreferences);
+systemTheme.addEventListener("change", applyPreferences);
 $("#prev").onclick = () => step(-1);
 $("#next").onclick = () => step(1);
 document.addEventListener("keydown", (event) => {
@@ -310,7 +396,6 @@ async function copy(code) {
 }
 $("#install").onclick = () => copy($("#install code"));
 
-translate();
-render();
+applyPreferences();
 
 if (location.hash === "#builder") $("#get").click();

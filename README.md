@@ -1,6 +1,6 @@
 # OneTapInbox
 
-[Widget builder](https://poliklot.github.io/OneTapInbox/#builder) · [Live demo](https://poliklot.github.io/OneTapInbox/) · [По-русски](https://github.com/Poliklot/OneTapInbox/blob/main/README.ru.md)
+[Widget builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder) · [Live demo](https://poliklot.github.io/OneTapInbox/?lang=en) · [По-русски](https://github.com/Poliklot/OneTapInbox/blob/main/README.ru.md)
 
 Give people a shortcut to their inbox after sign-up, a password reset or a magic link. The browser recognizes 366 domains across 41 providers without making a network request. No runtime dependencies, tracking, API keys or subscription.
 
@@ -8,8 +8,14 @@ Created by [Igor Mayorov / Poliklot](https://poliklot.ru/en/).
 
 ## Customize your widget
 
-Open the [builder](https://poliklot.github.io/OneTapInbox/#builder), choose a card or just the buttons, then pick one of six styles. You can also fine-tune colors and corners or edit the text. Try the result with another provider. Copy HTML or save the configured HTML file, then replace the sample email with the actual recipient. The source ZIP contains the default widget files. To use your design offline, keep your generated markup and point its script to the local module.
+Open the [builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder), choose a card or just the buttons, then pick one of six styles. You can also fine-tune colors and corners or edit the text. Try the result with another provider. Copy HTML or save the configured HTML file, then replace the sample email with the actual recipient. The source ZIP contains the default widget files. To use your design offline, keep your generated markup and point its script to the local module.
 
+The demo follows the browser language and system theme. To share a particular view, use `?lang=ru` or `?lang=en` and `theme=light` or `theme=dark`, for example [English in dark mode](https://poliklot.github.io/OneTapInbox/?lang=en&theme=dark#builder).
+
+- **Style** includes a light and a dark palette for every preset. Edit them separately and switch back to Auto to export both. The automatic colors use CSS `light-dark()`.
+- **Layout** switches between an illustrated card, a plain card and buttons only. The provider logo appears by default. Hide it with `no-logo` or pass `logo: false` to `createInboxWidget`.
+- **Text** defaults to the language of the surrounding page, then the browser. Russian and English are supported, with English as the fallback. Custom labels stay as written.
+- The widget follows the system theme unless you set `theme="light"` or `theme="dark"`. The demo URL controls only the demo. In Auto mode the copied HTML omits the corresponding override.
 - `heading` and `message` change the card text. Set `plain` to hide the illustration and postal stripe.
 - `button-label` accepts a complete label, e.g. `Go to {provider}`. The provider name updates when the email changes. Set `app-label` for the optional app link and `fallback` for unknown domains.
 - `--oti-radius` and `--oti-button-radius` are CSS lengths for the card and the buttons. The builder also exposes the four color variables listed below.
@@ -29,7 +35,7 @@ Paste this into the confirmation page **after your service sends the email**. Us
 
 Add the `compact` attribute for buttons only. Set `lang="ru"` for Russian. An optional `provider-id` supplies the result of your own MX lookup. For dynamic data, use `element.setAttribute('email', recipient)` to avoid interpolating addresses into markup. Customize `--oti-accent`, `--oti-ink`, `--oti-surface` and `--oti-text` on the element.
 
-The snippet loads the current module and artwork from GitHub Pages. To self-host, serve the contents of src/ together and point the script at your own element.js. With a bundler, install `onetapinbox` and use `import 'onetapinbox/element'` in the browser instead of the hosted script. The main entry point remains safe to import on the server.
+The snippet loads the current module and artwork from GitHub Pages. All 41 [service marks](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) share a single file, so no provider-specific requests are needed. Marks belong to their respective owners. To self-host, serve the contents of src/ together and point the script at your own element.js. With a bundler, install `onetapinbox` and use `import 'onetapinbox/element'` in the browser instead of the hosted script. The main entry point remains safe to import on the server.
 
 ## Try it locally
 
@@ -104,7 +110,7 @@ docker run --rm -p 127.0.0.1:3000:3000 onetapinbox
 
 ## Contribute
 
-Add public aliases and inbox links in [providers.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js), a local [service logo](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) with its source, MX rules in [mx.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/mx.js) and regression tests in test/. Run npm test. For app links please include the OS and mail app version you tested. Never include real mailbox data or keys.
+Add public aliases and inbox links in [providers.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js), a local [service logo](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) with its source, regenerate the sheet with `npm run icons`, then add MX rules in [mx.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/mx.js) and regression tests in test/. Run npm test. For app links please include the OS and mail app version you tested. Never include real mailbox data or keys.
 
 The [2025 prototype](https://github.com/Poliklot/OneTapInbox/tree/prototype-2025) includes the old NestJS service, admin UI, dashboard and catalog experiment for historical reference. Its API differs from this release. Do not deploy the prototype.
 

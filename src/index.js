@@ -1,3 +1,4 @@
+import { providerLogo } from "./logos.js";
 import { providers, providerName } from "./providers.js";
 
 export function domainOf(email) {
@@ -93,6 +94,7 @@ export function createInboxWidget({
   device,
   lang = document.documentElement.lang || navigator.language,
   labels = {},
+  logo = true,
   ...options
 }) {
   const text = widgetText(lang);
@@ -104,10 +106,11 @@ export function createInboxWidget({
   root.className = "oti";
   root.setAttribute("aria-live", "polite");
   target.replaceChildren(root);
-  function link(href, label) {
+  function link(href, label, id) {
     const a = document.createElement("a");
     a.href = href;
     a.textContent = label;
+    if (logo && id) a.prepend(providerLogo(id));
     a.rel = "noopener noreferrer";
     if (href.startsWith("https:")) a.target = "_blank";
     root.append(a);
@@ -125,7 +128,7 @@ export function createInboxWidget({
       root.textContent = labels.unknown ?? text.unknown;
       return;
     }
-    link(info.webUrl, button.replaceAll("{provider}", info.name));
+    link(info.webUrl, button.replaceAll("{provider}", info.name), info.id);
     if (info.appUrl) link(info.appUrl, labels.app ?? text.app);
   }
   updateEmail(options.email, options.providerId);

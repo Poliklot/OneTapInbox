@@ -1,8 +1,8 @@
 # Mail service logos
 
-The demo serves local copies so selecting an inbox never contacts a logo service. Trademarks and logos belong to their respective owners. These files are separate from the ISC-licensed code and are not included in the npm package.
+The demo and widget use a single [logo sheet](../../src/logos.svg) so switching services never requests an individual logo. The sheet ships with the npm package and self-hosted ZIP. Trademarks and logos belong to their respective owners. The ISC license applies to the code.
 
-Use an official brand or app icon, named after the provider ID. Use a static SVG without scripts or external references, or a transparent or full-color PNG. Register vector icons in [icons.js](../icons.js) and list the source below.
+Use an official brand or app icon, named after the provider ID. Use a static SVG without scripts or external references, or a transparent or full-color PNG. List the source below, then run `npm run icons` and commit the updated sheet. Regenerate it when the catalog order changes.
 
 | Service | Artwork source |
 | --- | --- |

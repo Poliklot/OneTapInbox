@@ -9,7 +9,8 @@ template.innerHTML = `
   display: block;
   width: 100%;
   max-width: 420px;
-  color: var(--oti-ink, #132448);
+  color-scheme: light dark;
+  color: var(--oti-ink, light-dark(#132448, #edf3ff));
   font:
     500 16px/1.5 Manrope,
     -apple-system,
@@ -17,6 +18,12 @@ template.innerHTML = `
     sans-serif;
   text-align: center;
   overflow-wrap: anywhere;
+}
+:host([theme="light"]) {
+  color-scheme: light;
+}
+:host([theme="dark"]) {
+  color-scheme: dark;
 }
 * {
   box-sizing: border-box;
@@ -26,7 +33,7 @@ template.innerHTML = `
   overflow: hidden;
   padding: 32px clamp(18px, 7%, 36px) 34px;
   border-radius: var(--oti-radius, 26px);
-  background: var(--oti-surface, #fff);
+  background: var(--oti-surface, light-dark(#fff, #1b2b49));
   box-shadow:
     0 20px 50px -12px #203b792b,
     0 3px 6px #203b790d,
@@ -39,13 +46,13 @@ template.innerHTML = `
   height: 7px;
   background: repeating-linear-gradient(
     -55deg,
-    var(--oti-accent, #3563f4) 0 15px,
+    var(--oti-accent, light-dark(#3563f4, #a4c4ff)) 0 15px,
     transparent 15px 26px,
     #fa6652 26px 41px,
     transparent 41px 52px
   );
 }
-img {
+.intro img {
   display: block;
   width: 155px;
   max-width: 63%;
@@ -89,15 +96,24 @@ p {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 14px 12px;
-  background: var(--oti-accent, #2555eb);
-  color: var(--oti-text, #fff);
+  padding: 12px;
+  background: var(--oti-accent, light-dark(#2555eb, #a4c4ff));
+  color: var(--oti-text, light-dark(#fff, #101c38));
   border-radius: var(--oti-button-radius, 14px);
   font-weight: 700;
   text-decoration: none;
   transition: filter 0.15s;
 }
+.oti .oti-logo {
+  flex: none;
+  width: 1.65em;
+  height: 1.65em;
+  padding: 0.23em;
+  background: white;
+  border-radius: 30%;
+}
 .oti a:first-child:after {
+  flex: none;
   content: "";
   width: 16px;
   height: 16px;
@@ -127,6 +143,7 @@ p {
   font-size: 14px;
   line-height: 1.2;
   padding: 8px 6px;
+  gap: 6px;
 }
 .oti:has(a + a) a:first-child:after {
   display: none;
@@ -146,7 +163,7 @@ p {
   text-decoration: underline;
 }
 .oti a:focus-visible {
-  outline: 3px solid var(--oti-focus, #2654df);
+  outline: 3px solid var(--oti-focus, light-dark(#2654df, #ffdb70));
   outline-offset: 4px;
 }
 :host([compact]) .card {
@@ -156,7 +173,7 @@ p {
   overflow: visible;
 }
 :host([plain]) .card::before,
-:host([plain]) img,
+:host([plain]) .intro img,
 :host([compact]) .card::before,
 :host([compact]) .intro {
   display: none;
@@ -169,7 +186,7 @@ p {
     padding-top: 22px;
     padding-bottom: 24px;
   }
-  img {
+  .intro img {
     width: 128px;
     margin-bottom: 6px;
   }
@@ -181,7 +198,7 @@ p {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  img {
+  .intro img {
     animation: deliver 0.5s ease-out;
   }
   @keyframes deliver {
@@ -213,6 +230,7 @@ class OneTapInbox extends HTMLElement {
     "email",
     "lang",
     "provider-id",
+    "no-logo",
     "heading",
     "message",
     "button-label",
@@ -240,8 +258,7 @@ class OneTapInbox extends HTMLElement {
       this.widget.updateEmail(email, providerId);
       return;
     }
-    const lang =
-      this.lang || document.documentElement.lang || navigator.language;
+    const lang = this.closest("[lang]")?.lang || navigator.language;
     const text = widgetText(lang);
     root.querySelector("h2").textContent =
       this.getAttribute("heading") || text.heading;
@@ -258,6 +275,7 @@ class OneTapInbox extends HTMLElement {
       email,
       providerId,
       labels,
+      logo: !this.hasAttribute("no-logo"),
     });
   }
 }

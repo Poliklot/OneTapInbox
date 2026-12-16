@@ -11,7 +11,7 @@
       name="description"
       content="Try a ready-to-use email confirmation widget. OneTapInbox opens the right inbox after sign-up or a password reset. A free project by Igor Mayorov."
     />
-    <link rel="icon" href="./demo/mark.svg?v=0.3.0" />
+    <link rel="icon" href="./demo/mark.svg?v=0.4.0" />
     <link
       rel="preload"
       href="./demo/fonts/manrope-cyrillic-wght-normal.woff2"
@@ -19,19 +19,29 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./demo/style.css?v=styles" />
+    <script>
+      // Choose the initial palette before the stylesheet paints the sky.
+      const mode = new URLSearchParams(location.search).get("theme");
+      document.documentElement.dataset.theme =
+        mode === "dark" || mode === "light"
+          ? mode
+          : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+    </script>
+    <link rel="stylesheet" href="./demo/style.css?v=0.4.0" />
     <script type="importmap">
       {
         "imports": {
-          "./src/index.js": "./src/index.js?v=0.3.0",
-          "./src/providers.js": "./src/providers.js?v=0.3.0",
-          "./src/element.js": "./src/element.js?v=0.3.0",
-          "./demo/icons.js": "./demo/icons.js?v=styles",
-          "./demo/builder.js": "./demo/builder.js?v=styles"
+          "./src/index.js": "./src/index.js?v=0.4.0",
+          "./src/providers.js": "./src/providers.js?v=0.4.0",
+          "./src/element.js": "./src/element.js?v=0.4.0",
+          "./src/logos.js": "./src/logos.js?v=0.4.0",
+          "./demo/builder.js": "./demo/builder.js?v=0.4.0"
         }
       }
     </script>
-    <script type="module" src="./demo/demo.js?v=styles"></script>
+    <script type="module" src="./demo/demo.js?v=0.4.0"></script>
   </head>
   <body>
     <div class="sky" aria-hidden="true">
@@ -57,7 +67,7 @@
       <div class="identity">
         <div class="brand">
           <img
-            src="./demo/mark.svg?v=0.3.0"
+            src="./demo/mark.svg?v=0.4.0"
             width="44"
             height="44"
             alt=""
@@ -94,6 +104,31 @@
           </svg>
           <span>GitHub</span>
         </a>
+        <button
+          type="button"
+          id="theme"
+          popovertarget="themes"
+          aria-label="Theme"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" data-mode="auto">
+            <rect x="2" y="4" width="20" height="14" rx="3" />
+            <path d="M8 21h8M12 18v3" />
+          </svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" data-mode="light">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+            />
+          </svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" data-mode="dark">
+            <path d="M21 13A9 9 0 1111 3a8 8 0 0010 10Z" />
+          </svg>
+        </button>
+        <div popover id="themes">
+          <button type="button" data-mode="auto" data-t="system">System</button>
+          <button type="button" data-mode="light" data-t="light">Light</button>
+          <button type="button" data-mode="dark" data-t="dark">Dark</button>
+        </div>
         <button id="language" type="button" lang="ru">RU</button>
       </nav>
     </header>
@@ -176,7 +211,12 @@
         <p id="hint" data-t="hint">
           Pick a service or edit the address. No mail is sent.
         </p>
-        <button id="browse" type="button">
+        <button
+          id="browse"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="directory"
+        >
           <span></span
           ><svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 12h16m-7-7 7 7-7 7" />
@@ -220,6 +260,9 @@
         autofocus
       />
       <div id="results"></div>
+      <button id="other" type="button" data-t="other" hidden>
+        Other domain
+      </button>
       <p data-t="missing" id="missing" hidden>No matching providers.</p>
     </dialog>
     <dialog id="builder" aria-labelledby="modal-heading">
@@ -250,6 +293,14 @@
             </button>
             <button
               type="button"
+              data-panel="layout"
+              data-t="layout"
+              aria-pressed="false"
+            >
+              Layout
+            </button>
+            <button
+              type="button"
               data-panel="texts"
               data-t="texts"
               aria-pressed="false"
@@ -266,17 +317,20 @@
             </button>
           </div>
           <div id="appearance" class="panel">
-            <div class="options">
-              <button type="button" id="full" aria-pressed="true" data-t="card">
-                Full widget
+            <div
+              class="options"
+              id="scheme"
+              role="group"
+              aria-label="Widget theme"
+            >
+              <button type="button" data-scheme="auto" data-t="auto">
+                Auto
               </button>
-              <button
-                type="button"
-                id="compact"
-                aria-pressed="false"
-                data-t="button"
-              >
-                Button only
+              <button type="button" data-scheme="light" data-t="light">
+                Light
+              </button>
+              <button type="button" data-scheme="dark" data-t="dark">
+                Dark
               </button>
             </div>
             <div class="style-bar">
@@ -306,19 +360,51 @@
             </div>
             <div id="presets" role="group" aria-labelledby="styles-title"></div>
             <div id="custom" hidden>
+              <p id="palette-tip" data-t="paletteTip">
+                Edit each palette separately. Choose Auto to use both.
+              </p>
               <div id="colors"></div>
               <div id="corners"></div>
-              <label id="decoration" class="card-only"
-                ><input type="checkbox" checked id="art" /><span data-t="art"
-                  >Envelope & stripes</span
-                ></label
-              >
             </div>
             <p id="contrast" role="status" data-t="contrast" hidden>
               Low contrast. Try a darker text or a lighter background.
             </p>
           </div>
-          <div id="texts" class="panel" hidden></div>
+          <div id="layout" class="panel" hidden>
+            <div id="formats">
+              <button type="button" id="full">
+                <span class="mini art" aria-hidden="true"></span>
+                <span data-t="card">Illustrated card</span>
+              </button>
+              <button type="button" id="plain">
+                <span class="mini" aria-hidden="true"></span>
+                <span data-t="plain">Simple card</span>
+              </button>
+              <button type="button" id="compact">
+                <span class="mini" aria-hidden="true"></span>
+                <span data-t="button">Button only</span>
+              </button>
+            </div>
+            <label id="decoration"
+              ><input type="checkbox" checked id="logo" /><span data-t="logo"
+                >Show service logo</span
+              ></label
+            >
+          </div>
+          <div id="texts" class="panel" hidden>
+            <div
+              class="options"
+              id="locale"
+              role="group"
+              aria-label="Widget language"
+            >
+              <button type="button" data-locale="auto" data-t="auto">
+                Auto
+              </button>
+              <button type="button" data-locale="en" lang="en">English</button>
+              <button type="button" data-locale="ru" lang="ru">Русский</button>
+            </div>
+          </div>
           <div id="code" class="panel" hidden>
             <p data-t="instructions">
               Paste the HTML on your confirmation page and replace the sample
@@ -330,7 +416,7 @@
                 Save HTML ↓
               </button>
               <a
-                href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.3.0/OneTapInbox-0.3.0.zip"
+                href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.4.0/OneTapInbox-0.4.0.zip"
                 data-t="source"
                 >Source ZIP ↓</a
               >
@@ -340,7 +426,17 @@
         <section class="example">
           <div class="previewbar">
             <label for="service" data-t="preview">Preview</label>
-            <select id="service"></select>
+            <button
+              id="service"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="directory"
+            >
+              <span></span
+              ><svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m4 6 4 4 4-4" />
+              </svg>
+            </button>
           </div>
           <div class="canvas">
             <one-tap-inbox id="example" email="hello@gmail.com"></one-tap-inbox>

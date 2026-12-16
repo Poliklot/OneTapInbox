@@ -1,18 +1,31 @@
 .oti {
+  color-scheme: light dark;
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
   align-items: center;
   font: inherit;
 }
+.oti .oti-logo {
+  box-sizing: border-box;
+  width: 1.55em;
+  height: 1.55em;
+  padding: 0.22em;
+  border-radius: 30%;
+  background: white;
+  flex: none;
+}
 .oti a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
   font: inherit;
   font-weight: 600;
   line-height: 1.35;
   padding: 0.8em 1.15em;
   border-radius: var(--oti-button-radius, 0.75em);
-  background: var(--oti-accent, #4338ca);
-  color: var(--oti-text, #fff);
+  background: var(--oti-accent, light-dark(#4338ca, #bfc7ff));
+  color: var(--oti-text, light-dark(#fff, #151935));
   text-decoration: none;
 }
 .oti a + a {
