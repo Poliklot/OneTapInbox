@@ -157,6 +157,29 @@ footer,
   width: 2.6em;
   height: auto;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .brand .left {
+    transform-origin: 60px 75px;
+    --flap: -32deg;
+  }
+  .brand .right {
+    transform-origin: 160px 70px;
+    --flap: 32deg;
+  }
+  .brand:is(:hover, :focus-visible) .post {
+    animation: brand-float 1.3s ease-in-out infinite;
+  }
+  .brand:is(:hover, :focus-visible) :is(.left, .right) {
+    animation: brand-flap 0.32s ease-in-out infinite;
+  }
+  @keyframes brand-flap {
+    50% { transform: rotate(var(--flap)); }
+  }
+  @keyframes brand-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14%); }
+  }
+}
 .identity {
   gap: clamp(18px, 2vw, 34px);
 }

@@ -1,3 +1,4 @@
+import { domainOf, getInbox } from "../src/index.js";
 import { post } from "../src/post.js";
 const $ = (selector) => document.querySelector(selector);
 // The fragment stays in the browser. Authenticate the entire preview before
@@ -11,7 +12,7 @@ async function openPreview(fragment) {
   const key = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, [
     "decrypt",
   ]);
-  const response = await fetch("./preview.bin?v=3");
+  const response = await fetch("./preview.bin?v=4");
   if (!response.ok) throw new Error("Missing preview");
   const data = new Uint8Array(await response.arrayBuffer());
   const plain = await crypto.subtle.decrypt(
@@ -29,52 +30,69 @@ async function openPreview(fragment) {
   );
   $("#download").href = file;
   $(".brand").insertAdjacentHTML("afterbegin", post);
-  const domain = $("#domain");
-  for (const name of Object.keys(pages))
-    domain.add(new Option("gonshik@" + name, name));
-  const signupHint = $("#mail-hint").textContent;
+  const email = $("#recipient");
+  const hint = $("#mail-hint");
   const intro = $("#notice").textContent;
+  function detect() {
+    email.removeAttribute("aria-invalid");
+    const inbox = getInbox({ email: email.value, lang: "ru" });
+    hint.textContent = inbox
+      ? "Почта игрока — " + inbox.name
+      : domainOf(email.value)
+        ? "Сервис неизвестен. Покажем сообщение без кнопки."
+        : "Введите адрес электронной почты.";
+    return inbox;
+  }
   function showResult(show) {
     const signup = !$("#fields").hidden;
+    const inbox = detect();
+    if (show && (!email.validity.valid || !domainOf(email.value))) {
+      email.setAttribute("aria-invalid", "true");
+      hint.textContent = "Проверьте адрес, например player@mail.ru";
+      email.focus();
+      return;
+    }
+    const button = inbox && pages[inbox.webUrl];
     $("#start").hidden = show;
     $("#result").hidden = !show;
     $("#notice").textContent = show
-      ? pages[domain.value]
+      ? button
         ? "Письмо не отправлялось. Кнопка откроет настоящую почту в новой вкладке."
         : "Для неизвестного домена останется обычное сообщение без кнопки."
+      : intro;
+    // Only the pre-rendered PHP button is markup. The typed address is plain text.
+    $("article").innerHTML = show && button ? button : "";
+    $("#message").textContent = !show
+      ? ""
       : signup
-        ? intro
-        : "Выберите почту и нажмите «Готово». Письмо не отправляется.";
-    if (show) {
-      $("#message").textContent = signup
         ? "На адрес " +
-          domain.selectedOptions[0].text +
+          email.value.trim() +
           " отправлено письмо со ссылкой для активации аккаунта."
         : "Если адрес привязан к аккаунту, на почту придёт ссылка для восстановления пароля.";
-      $("article").innerHTML = pages[domain.value];
-      $("#result h2").focus({ preventScroll: true });
-    } else domain.focus({ preventScroll: true });
+    if (show) $("#result h2").focus({ preventScroll: true });
+    else {
+      email.focus({ preventScroll: true });
+      email.select();
+    }
   }
+  detect();
+  email.addEventListener("focus", () => email.select(), { once: true });
+  email.oninput = detect;
+  email.onkeydown = (event) => {
+    if (event.key === "Enter" && !event.isComposing) showResult(true);
+  };
   $("#done").onclick = () => showResult(true);
   $("#back").onclick = () => showResult(false);
   $("#change").onclick = () => {
     const signup = $("#fields").hidden;
     $("#fields").hidden = !signup;
     $("#intro").hidden = !signup;
-    $("#mail-hint").textContent = signup
-      ? signupHint
-      : "Введите почту, указанную при регистрации.";
     $("#start h2").textContent = signup
       ? "Регистрация"
       : "Восстановление пароля";
     $("#change").textContent = signup ? "Восстановление пароля" : "Регистрация";
     showResult(false);
     $(".stage").scrollIntoView({ block: "nearest" });
-  };
-  $("#how").onclick = (event) => {
-    event.preventDefault();
-    $("#install-php").scrollIntoView({ block: "start" });
-    $("#download").focus({ preventScroll: true });
   };
   $("#copy").onclick = async () => {
     const code = $("pre");
