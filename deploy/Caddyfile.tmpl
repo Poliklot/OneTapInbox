@@ -1,0 +1,36 @@
+{
+	email ${LETSENCRYPT_EMAIL}
+    
+    # Для тестинга, пока не разблочат
+    acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+	
+    servers {
+		metrics
+	}
+}
+
+# Публичная статика (лендинг)
+${DOMAIN_ROOT} {
+	encode zstd gzip
+	root * /srv/site
+	try_files {path} /index.html
+	file_server
+}
+
+# API
+${DOMAIN_API} {
+	encode zstd gzip
+	reverse_proxy api:3000
+}
+
+# Admin (AdminJS)
+${DOMAIN_ADMIN} {
+        encode zstd gzip
+        reverse_proxy api:3000
+}
+
+# Пользовательский кабинет
+${DOMAIN_USER} {
+        encode zstd gzip
+        reverse_proxy api:3000
+}

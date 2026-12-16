@@ -1,0 +1,2 @@
+# OneTapInbox • historical source
+This snapshot preserves the 2025 NestJS prototype, dashboard, admin UI, experimental quota and simulated checkout code for reference only. See main for the actively maintained, free library and server. Do not deploy this snapshot. Development certificates, keys and machine-specific settings are deliberately excluded. SETUP.md is historical documentation. catalog.patch preserves the separate mail client catalog experiment against its original base and is for reading only. Third-party names and marks belong to their respective owners.

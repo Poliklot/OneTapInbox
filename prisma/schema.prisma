@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Plan {
+  free
+  starter
+  growth
+  scale
+}
+
+enum KeyType {
+  server
+  browser
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  isAdmin      Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  apiKeys      ApiKey[]
+  payments     Payment[]
+}
+
+model ApiKey {
+  id          String             @id @default(cuid())
+  key         String             @unique
+  userId      String
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan        Plan               @default(free)
+  type        KeyType
+  allowlist   Json? // массив origin-строк; храним как JSON, в коде делаем fallback []
+  isActive    Boolean            @default(true)
+  createdAt   DateTime           @default(now())
+  usageTotal  Int                @default(0)
+  usagesDaily ApiKeyUsageDaily[]
+  payments    Payment[]
+}
+
+model Payment {
+  id        String   @id @default(cuid())
+  sessionId String   @unique
+  userId    String
+  apiKeyId  String
+  plan      Plan
+  amount    Int
+  currency  String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  apiKey ApiKey @relation(fields: [apiKeyId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([apiKeyId, createdAt])
+}
+
+model PlanConfig {
+  plan         Plan @id
+  monthlyLimit Int
+}
+
+model ApiKeyUsageDaily {
+  id       String   @id @default(cuid())
+  apiKey   ApiKey   @relation(fields: [apiKeyId], references: [id], onDelete: Cascade)
+  apiKeyId String
+  date     DateTime // используем 00:00:00 UTC
+  count    Int      @default(0)
+
+  @@unique([apiKeyId, date]) // одна строка в сутки на ключ
+  @@index([apiKeyId, date])
+}

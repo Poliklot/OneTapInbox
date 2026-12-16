@@ -1,0 +1,48 @@
+{
+    # Отключаем автоматический HTTPS от Let's Encrypt
+    auto_https off
+    # Используем наши сертификаты
+    local_certs
+}
+
+# Главный домен и статика
+onetapinbox.local {
+    tls /etc/caddy/cert/localhost.pem /etc/caddy/cert/localhost-key.pem
+    
+    encode zstd gzip
+    root * /srv/site
+    try_files {path} /index.html
+    file_server
+}
+
+# API на поддомене
+api.onetapinbox.local {
+    tls /etc/caddy/cert/localhost.pem /etc/caddy/cert/localhost-key.pem
+    
+    encode zstd gzip
+    reverse_proxy api:3000
+}
+
+# Admin на поддомене
+admin.onetapinbox.local {
+    tls /etc/caddy/cert/localhost.pem /etc/caddy/cert/localhost-key.pem
+
+    encode zstd gzip
+    reverse_proxy api:3000
+}
+
+# Пользовательский кабинет
+user.onetapinbox.local {
+    tls /etc/caddy/cert/localhost.pem /etc/caddy/cert/localhost-key.pem
+
+    encode zstd gzip
+    reverse_proxy api:3000
+}
+
+# CDN / static assets
+cdn.onetapinbox.local {
+    tls /etc/caddy/cert/localhost.pem /etc/caddy/cert/localhost-key.pem
+
+    encode zstd gzip
+    reverse_proxy api:3000
+}

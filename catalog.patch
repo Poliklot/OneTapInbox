@@ -1,0 +1,1928 @@
+diff --git a/data/mail-clients/catalog.json b/data/mail-clients/catalog.json
+new file mode 100644
+index 0000000..bfa0cda
+--- /dev/null
++++ b/data/mail-clients/catalog.json
+@@ -0,0 +1,256 @@
++{
++  "providers": [
++    {
++      "slug": "gmail",
++      "displayName": "Gmail",
++      "iconKey": "gmail",
++      "websiteUrl": "https://mail.google.com",
++      "sortOrder": 10,
++      "tags": ["global"],
++      "channels": [
++        {
++          "label": "Gmail",
++          "category": "web",
++          "deviceTargets": ["desktop", "mobile", "tablet"],
++          "platformTargets": ["web"],
++          "urlTemplate": "https://mail.google.com/mail/{{if email}}?authuser={{email_lower}}{{/if}}{{if brand}}#search/{{brand_query}}{{else}}#inbox{{/if}}",
++          "instructions": "Откроется веб-версия Gmail.",
++          "alwaysVisible": true,
++          "metadata": { "badge": "web", "openInNewTab": true }
++        },
++        {
++          "label": "Gmail для iOS",
++          "category": "mobile",
++          "deviceTargets": ["mobile", "tablet"],
++          "platformTargets": ["ios"],
++          "urlTemplate": "googlegmail:///",
++          "instructions": "Откроет приложение Gmail на iPhone или iPad.",
++          "metadata": { "badge": "iOS" }
++        },
++        {
++          "label": "Gmail для Android",
++          "category": "mobile",
++          "deviceTargets": ["mobile", "tablet"],
++          "platformTargets": ["android"],
++          "urlTemplate": "intent://inbox/#Intent;scheme=googlegmail;package=com.google.android.gm;end",
++          "instructions": "Откроет приложение Gmail на Android.",
++          "metadata": { "badge": "Android" }
++        }
++      ]
++    },
++    {
++      "slug": "outlook",
++      "displayName": "Outlook",
++      "iconKey": "outlook",
++      "websiteUrl": "https://outlook.live.com",
++      "sortOrder": 20,
++      "tags": ["global"],
++      "channels": [
++        {
++          "label": "Outlook.com",
++          "category": "web",
++          "deviceTargets": ["desktop", "mobile", "tablet"],
++          "platformTargets": ["web"],
++          "urlTemplate": "https://outlook.live.com/mail/0/inbox",
++          "instructions": "Веб-версия Outlook с входящими письмами.",
++          "alwaysVisible": true,
++          "metadata": { "badge": "web", "openInNewTab": true }
++        },
++        {
++          "label": "Outlook для iOS",
++          "category": "mobile",
++          "deviceTargets": ["mobile", "tablet"],
++          "platformTargets": ["ios"],
++          "urlTemplate": "ms-outlook://",
++          "instructions": "Откроет приложение Outlook на iOS.",
++          "metadata": { "badge": "iOS" }
++        },
++        {
++          "label": "Outlook для Android",
++          "category": "mobile",
++          "deviceTargets": ["mobile", "tablet"],
++          "platformTargets": ["android"],
++          "urlTemplate": "intent://mail/#Intent;scheme=ms-outlook;package=com.microsoft.office.outlook;end",
++          "instructions": "Откроет приложение Outlook на Android.",
++          "metadata": { "badge": "Android" }
++        },
++        {
++          "label": "Outlook (настольный)",
++          "category": "desktop",
++          "deviceTargets": ["desktop"],
++          "platformTargets": ["windows", "macos"],
++          "urlTemplate": "outlook://",
++          "instructions": "Попробует открыть установленный Outlook.",
++          "metadata": { "badge": "desktop" }
++        }
++      ]
++    },
++    {
++      "slug": "yahoo-mail",
++      "displayName": "Yahoo Mail",
++      "iconKey": "yahoo",
++      "websiteUrl": "https://mail.yahoo.com",
++      "sortOrder": 30,
++      "tags": ["global"],
++      "channels": [
++        {
++          "label": "Yahoo Mail",
++          "category": "web",
++          "deviceTargets": ["desktop", "mobile", "tablet"],
++          "platformTargets": ["web"],
++          "urlTemplate": "https://mail.yahoo.com/d/folders/1",
++          "instructions": "Откроется веб-версия Yahoo Mail.",
++          "metadata": { "badge": "web", "openInNewTab": true }
++        },
++        {
++          "label": "Yahoo Mail для iOS",
++          "category": "mobile",
++          "deviceTargets": ["mobile", "tablet"],
++          "platformTargets": ["ios"],
++          "urlTemplate": "ymail://mail",
++          "instructions": "Откроет приложение Yahoo Mail на iOS.",
++          "metadata": { "badge": "iOS" }
++        },
++        {
++          "label": "Yahoo Mail для Android",
++          "category": "mobile",
++          "deviceTargets": ["mobile", "tablet"],
++          "platformTargets": ["android"],
++          "urlTemplate": "intent://mail/#Intent;scheme=ymail;package=com.yahoo.mobile.client.android.mail;end",
++          "instructions": "Откроет приложение Yahoo Mail на Android.",
++          "metadata": { "badge": "Android" }
++        }
++      ]
++    },
++    {
++      "slug": "yandex-mail",
++      "displayName": "Яндекс Почта",
++      "iconKey": "yandex",
++      "websiteUrl": "https://mail.yandex.ru",
++      "sortOrder": 40,
++      "tags": ["ru"],
++      "channels": [
++        {
++          "label": "Яндекс Почта",
++          "category": "web",
++          "deviceTargets": ["desktop", "mobile", "tablet"],
++          "platformTargets": ["web"],
++          "urlTemplate": "https://mail.yandex.ru/",
++          "instructions": "Веб-версия Яндекс Почты.",
++          "metadata": { "badge": "web", "openInNewTab": true }
++        },
++        {
++          "label": "Яндекс Почта для iOS",
++          "category": "mobile",
++          "deviceTargets": ["mobile", "tablet"],
++          "platformTargets": ["ios"],
++          "urlTemplate": "yandexmail://",
++          "instructions": "Откроет приложение Яндекс Почты на iOS.",
++          "metadata": { "badge": "iOS" }
++        },
++        {
++          "label": "Яндекс Почта для Android",
++          "category": "mobile",
++          "deviceTargets": ["mobile", "tablet"],
++          "platformTargets": ["android"],
++          "urlTemplate": "intent://mail/#Intent;scheme=yandexmail;package=ru.yandex.mail;end",
++          "instructions": "Откроет приложение Яндекс Почты на Android.",
++          "metadata": { "badge": "Android" }
++        }
++      ]
++    },
++    {
++      "slug": "mail-ru",
++      "displayName": "Mail.ru",
++      "iconKey": "mailru",
++      "websiteUrl": "https://mail.ru",
++      "sortOrder": 50,
++      "tags": ["ru"],
++      "channels": [
++        {
++          "label": "Mail.ru",
++          "category": "web",
++          "deviceTargets": ["desktop", "mobile", "tablet"],
++          "platformTargets": ["web"],
++          "urlTemplate": "https://e.mail.ru/inbox/",
++          "instructions": "Веб-версия почты Mail.ru.",
++          "metadata": { "badge": "web", "openInNewTab": true }
++        },
++        {
++          "label": "Mail.ru для iOS",
++          "category": "mobile",
++          "deviceTargets": ["mobile", "tablet"],
++          "platformTargets": ["ios"],
++          "urlTemplate": "mailru://inbox",
++          "instructions": "Откроет приложение Mail.ru на iOS.",
++          "metadata": { "badge": "iOS" }
++        },
++        {
++          "label": "Mail.ru для Android",
++          "category": "mobile",
++          "deviceTargets": ["mobile", "tablet"],
++          "platformTargets": ["android"],
++          "urlTemplate": "intent://mail/#Intent;scheme=mailru;package=ru.mail.mailapp;end",
++          "instructions": "Откроет приложение Mail.ru на Android.",
++          "metadata": { "badge": "Android" }
++        }
++      ]
++    },
++    {
++      "slug": "proton-mail",
++      "displayName": "Proton Mail",
++      "iconKey": "proton",
++      "websiteUrl": "https://proton.me/mail",
++      "sortOrder": 60,
++      "tags": ["privacy"],
++      "channels": [
++        {
++          "label": "Proton Mail",
++          "category": "web",
++          "deviceTargets": ["desktop", "mobile", "tablet"],
++          "platformTargets": ["web"],
++          "urlTemplate": "https://mail.proton.me/u/0/inbox",
++          "instructions": "Веб-интерфейс Proton Mail.",
++          "metadata": { "badge": "web", "openInNewTab": true }
++        },
++        {
++          "label": "Proton Mail для iOS",
++          "category": "mobile",
++          "deviceTargets": ["mobile", "tablet"],
++          "platformTargets": ["ios"],
++          "urlTemplate": "protonmail://",
++          "instructions": "Откроет приложение Proton Mail на iOS.",
++          "metadata": { "badge": "iOS" }
++        },
++        {
++          "label": "Proton Mail для Android",
++          "category": "mobile",
++          "deviceTargets": ["mobile", "tablet"],
++          "platformTargets": ["android"],
++          "urlTemplate": "intent://mail.proton.me/#Intent;scheme=https;package=ch.protonmail.android;end",
++          "instructions": "Откроет приложение Proton Mail на Android.",
++          "metadata": { "badge": "Android" }
++        }
++      ]
++    },
++    {
++      "slug": "apple-mail",
++      "displayName": "Apple Mail",
++      "iconKey": "apple",
++      "sortOrder": 70,
++      "tags": ["desktop"],
++      "channels": [
++        {
++          "label": "Apple Mail",
++          "category": "desktop",
++          "deviceTargets": ["desktop"],
++          "platformTargets": ["macos"],
++          "urlTemplate": "message://",
++          "instructions": "Попробует открыть установленное приложение Почта на macOS.",
++          "metadata": { "badge": "macOS" }
++        }
++      ]
++    }
++  ]
++}
++
+diff --git a/package.json b/package.json
+index 86b6021..b9a0450 100644
+--- a/package.json
++++ b/package.json
+@@ -13,7 +13,8 @@
+     "build": "tsc -p tsconfig.json",
+     "start": "node dist/main.js",
+     "prisma:studio": "prisma studio",
+-    "test": "jest --config jest.config.ts --runInBand"
++    "test": "jest --config jest.config.ts --runInBand",
++    "mail-clients:sync": "ts-node src/scripts/sync-mail-clients.ts"
+   },
+   "keywords": [],
+   "author": "",
+diff --git a/prisma/migrations/20250113000000_mail_client_catalog/migration.sql b/prisma/migrations/20250113000000_mail_client_catalog/migration.sql
+new file mode 100644
+index 0000000..cc3c708
+--- /dev/null
++++ b/prisma/migrations/20250113000000_mail_client_catalog/migration.sql
+@@ -0,0 +1,77 @@
++-- CreateEnum
++CREATE TYPE "MailClientCategory" AS ENUM ('web', 'mobile', 'desktop', 'universal');
++
++-- CreateEnum
++CREATE TYPE "MailClientDeviceTarget" AS ENUM ('any', 'desktop', 'mobile', 'tablet');
++
++-- CreateEnum
++CREATE TYPE "MailClientPlatformTarget" AS ENUM ('web', 'ios', 'android', 'macos', 'windows', 'linux', 'other');
++
++-- CreateTable
++CREATE TABLE "MailClientProvider" (
++    "id" TEXT NOT NULL,
++    "slug" TEXT NOT NULL,
++    "displayName" TEXT NOT NULL,
++    "description" TEXT,
++    "iconKey" TEXT,
++    "websiteUrl" TEXT,
++    "tags" TEXT[] DEFAULT ARRAY[]::TEXT[],
++    "sortOrder" INTEGER NOT NULL DEFAULT 0,
++    "isActive" BOOLEAN NOT NULL DEFAULT true,
++    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
++
++    CONSTRAINT "MailClientProvider_pkey" PRIMARY KEY ("id")
++);
++
++-- CreateTable
++CREATE TABLE "MailClientChannel" (
++    "id" TEXT NOT NULL,
++    "providerId" TEXT NOT NULL,
++    "label" TEXT NOT NULL,
++    "category" "MailClientCategory" NOT NULL,
++    "deviceTargets" "MailClientDeviceTarget"[] DEFAULT ARRAY[]::"MailClientDeviceTarget"[],
++    "platformTargets" "MailClientPlatformTarget"[] DEFAULT ARRAY[]::"MailClientPlatformTarget"[],
++    "urlTemplate" TEXT,
++    "fallbackUrl" TEXT,
++    "instructions" TEXT,
++    "alwaysVisible" BOOLEAN NOT NULL DEFAULT false,
++    "builderConfig" JSONB,
++    "metadata" JSONB,
++    "sortOrder" INTEGER NOT NULL DEFAULT 0,
++    "isActive" BOOLEAN NOT NULL DEFAULT true,
++    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
++    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
++
++    CONSTRAINT "MailClientChannel_pkey" PRIMARY KEY ("id")
++);
++
++-- CreateIndex
++CREATE UNIQUE INDEX "MailClientProvider_slug_key" ON "MailClientProvider"("slug");
++
++-- CreateIndex
++CREATE INDEX "MailClientChannel_providerId_category_idx" ON "MailClientChannel"("providerId", "category");
++
++-- CreateIndex
++CREATE INDEX "MailClientChannel_category_sortOrder_idx" ON "MailClientChannel"("category", "sortOrder");
++
++-- AddForeignKey
++ALTER TABLE "MailClientChannel" ADD CONSTRAINT "MailClientChannel_providerId_fkey" FOREIGN KEY ("providerId") REFERENCES "MailClientProvider"("id") ON DELETE CASCADE ON UPDATE CASCADE;
++
++-- Trigger to update updatedAt
++CREATE OR REPLACE FUNCTION set_updated_at_timestamp() RETURNS TRIGGER AS $$
++BEGIN
++  NEW."updatedAt" = CURRENT_TIMESTAMP;
++  RETURN NEW;
++END;
++$$ LANGUAGE plpgsql;
++
++CREATE TRIGGER update_mail_client_provider_updated_at
++BEFORE UPDATE ON "MailClientProvider"
++FOR EACH ROW
++EXECUTE FUNCTION set_updated_at_timestamp();
++
++CREATE TRIGGER update_mail_client_channel_updated_at
++BEFORE UPDATE ON "MailClientChannel"
++FOR EACH ROW
++EXECUTE FUNCTION set_updated_at_timestamp();
+diff --git a/prisma/schema.prisma b/prisma/schema.prisma
+index 8b62748..619b149 100644
+--- a/prisma/schema.prisma
++++ b/prisma/schema.prisma
+@@ -19,6 +19,30 @@ enum KeyType {
+   browser
+ }
+ 
++enum MailClientCategory {
++  web
++  mobile
++  desktop
++  universal
++}
++
++enum MailClientDeviceTarget {
++  any
++  desktop
++  mobile
++  tablet
++}
++
++enum MailClientPlatformTarget {
++  web
++  ios
++  android
++  macos
++  windows
++  linux
++  other
++}
++
+ model User {
+   id           String    @id @default(cuid())
+   email        String    @unique
+@@ -77,3 +101,41 @@ model ApiKeyUsageDaily {
+   @@unique([apiKeyId, date]) // одна строка в сутки на ключ
+   @@index([apiKeyId, date])
+ }
++
++model MailClientProvider {
++  id          String               @id @default(cuid())
++  slug        String               @unique
++  displayName String
++  description String?
++  iconKey     String?
++  websiteUrl  String?
++  tags        String[]             @default([])
++  sortOrder   Int                  @default(0)
++  isActive    Boolean              @default(true)
++  createdAt   DateTime             @default(now())
++  updatedAt   DateTime             @updatedAt
++  channels    MailClientChannel[]
++}
++
++model MailClientChannel {
++  id              String                     @id @default(cuid())
++  providerId      String
++  provider        MailClientProvider         @relation(fields: [providerId], references: [id], onDelete: Cascade)
++  label           String
++  category        MailClientCategory
++  deviceTargets   MailClientDeviceTarget[]   @default([])
++  platformTargets MailClientPlatformTarget[] @default([])
++  urlTemplate     String?
++  fallbackUrl     String?
++  instructions    String?
++  alwaysVisible   Boolean                    @default(false)
++  builderConfig   Json?
++  metadata        Json?
++  sortOrder       Int                        @default(0)
++  isActive        Boolean                    @default(true)
++  createdAt       DateTime                   @default(now())
++  updatedAt       DateTime                   @updatedAt
++
++  @@index([providerId, category])
++  @@index([category, sortOrder])
++}
+diff --git a/src/mail-clients/mail-clients.module.ts b/src/mail-clients/mail-clients.module.ts
+new file mode 100644
+index 0000000..14547ed
+--- /dev/null
++++ b/src/mail-clients/mail-clients.module.ts
+@@ -0,0 +1,10 @@
++import { Module } from '@nestjs/common';
++import { MailClientsService } from './mail-clients.service';
++import { UsersModule } from '../users/users.module';
++
++@Module({
++  imports: [UsersModule],
++  providers: [MailClientsService],
++  exports: [MailClientsService],
++})
++export class MailClientsModule {}
+diff --git a/src/mail-clients/mail-clients.service.ts b/src/mail-clients/mail-clients.service.ts
+new file mode 100644
+index 0000000..dce8183
+--- /dev/null
++++ b/src/mail-clients/mail-clients.service.ts
+@@ -0,0 +1,513 @@
++import { Inject, Injectable } from '@nestjs/common';
++import {
++  MailClientCategory,
++  MailClientChannel,
++  MailClientDeviceTarget,
++  MailClientPlatformTarget,
++  Prisma,
++  PrismaClient,
++} from '@prisma/client';
++
++type SuggestionEnvironment = {
++  userAgent?: string | null;
++  deviceType: 'desktop' | 'mobile' | 'tablet';
++  platform: MailClientPlatformTarget;
++  osName?: string;
++  osVersion?: string;
++  browserName?: string;
++  browserVersion?: string;
++};
++
++type SuggestionItem = {
++  id: string;
++  providerId: string;
++  providerSlug: string;
++  providerName: string;
++  providerIcon?: string | null;
++  label: string;
++  category: MailClientCategory;
++  url?: string | null;
++  fallbackUrl?: string | null;
++  instructions?: string | null;
++  alwaysVisible: boolean;
++  tags?: string[];
++  metadata?: Record<string, any> | null;
++  deviceTypes: string[];
++  platforms: string[];
++  matchesEnvironment: boolean;
++};
++
++type SuggestionGroup = {
++  id: MailClientCategory;
++  label: string;
++  items: SuggestionItem[];
++};
++
++type SuggestionResult = {
++  environment: SuggestionEnvironment;
++  groups: SuggestionGroup[];
++};
++
++const CATEGORY_LABELS: Record<MailClientCategory, string> = {
++  [MailClientCategory.web]: 'web',
++  [MailClientCategory.mobile]: 'mobile',
++  [MailClientCategory.desktop]: 'desktop',
++  [MailClientCategory.universal]: 'universal',
++};
++
++const PLATFORM_NORMALIZATION: Record<string, MailClientPlatformTarget> = {
++  android: MailClientPlatformTarget.android,
++  ios: MailClientPlatformTarget.ios,
++  ipad: MailClientPlatformTarget.ios,
++  iphone: MailClientPlatformTarget.ios,
++  mac: MailClientPlatformTarget.macos,
++  macos: MailClientPlatformTarget.macos,
++  'mac os': MailClientPlatformTarget.macos,
++  windows: MailClientPlatformTarget.windows,
++  win: MailClientPlatformTarget.windows,
++  linux: MailClientPlatformTarget.linux,
++  ubuntu: MailClientPlatformTarget.linux,
++};
++
++interface TemplateContext {
++  email?: string;
++  brand?: string;
++}
++
++interface ChannelMatchResult {
++  matches: boolean;
++  score: number;
++  deviceFit: 'exact' | 'fallback';
++  platformFit: 'exact' | 'fallback';
++}
++
++@Injectable()
++export class MailClientsService {
++  constructor(@Inject('PRISMA') private readonly prisma: PrismaClient) {}
++
++  async getCatalog(options: { includeInactive?: boolean } = {}) {
++    const { includeInactive = false } = options;
++    const where: Prisma.MailClientProviderWhereInput = includeInactive
++      ? {}
++      : { isActive: true, channels: { some: { isActive: true } } };
++
++    return this.prisma.mailClientProvider.findMany({
++      where,
++      orderBy: [{ sortOrder: 'asc' }, { displayName: 'asc' }],
++      include: {
++        channels: {
++          where: includeInactive ? {} : { isActive: true },
++          orderBy: [{ sortOrder: 'asc' }, { label: 'asc' }],
++        },
++      },
++    });
++  }
++
++  async getSuggestions(options: {
++    email?: string | null;
++    brand?: string | null;
++    userAgent?: string | null;
++    limitPerGroup?: number;
++  }): Promise<SuggestionResult> {
++    const { email, brand, userAgent, limitPerGroup = 6 } = options;
++    const environment = this.detectEnvironment(userAgent);
++    const providers = await this.getCatalog();
++
++    const groupsMap = new Map<MailClientCategory, SuggestionItem[]>();
++    for (const category of Object.values(MailClientCategory) as MailClientCategory[]) {
++      groupsMap.set(category, []);
++    }
++
++    for (const provider of providers) {
++      const providerTags = provider.tags || [];
++      for (const channel of provider.channels) {
++        const match = this.matchChannel(channel, environment);
++        if (!match.matches) continue;
++
++        const url = this.buildChannelUrl(channel, { email: email ?? undefined, brand: brand ?? undefined });
++        const fallbackUrl = channel.fallbackUrl
++          ? this.renderTemplate(channel.fallbackUrl, { email: email ?? undefined, brand: brand ?? undefined })
++          : null;
++
++        const isWebCategory = channel.category === MailClientCategory.web;
++        const matchesEnvironment =
++          (match.deviceFit === 'exact' || isWebCategory) &&
++          (match.platformFit === 'exact' || isWebCategory);
++
++        const item: SuggestionItem = {
++          id: channel.id,
++          providerId: provider.id,
++          providerSlug: provider.slug,
++          providerName: provider.displayName,
++          providerIcon: provider.iconKey,
++          label: channel.label,
++          category: channel.category,
++          url,
++          fallbackUrl,
++          instructions: channel.instructions,
++          alwaysVisible: channel.alwaysVisible,
++          tags: providerTags,
++          metadata: channel.metadata as Record<string, any> | null,
++          deviceTypes: (channel.deviceTargets ?? []).map((value: MailClientDeviceTarget) => value.toString()),
++          platforms: (channel.platformTargets ?? []).map((value: MailClientPlatformTarget) => value.toString()),
++          matchesEnvironment,
++        };
++
++        const list = groupsMap.get(channel.category);
++        if (!list) continue;
++        list.push({ ...item, _score: match.score } as SuggestionItem & { _score: number });
++      }
++    }
++
++    const groups: SuggestionGroup[] = [];
++    for (const category of Object.values(MailClientCategory) as MailClientCategory[]) {
++      const items = (groupsMap.get(category) as (SuggestionItem & { _score: number })[] | undefined) ?? [];
++      if (!items.length) {
++        groups.push({ id: category, label: CATEGORY_LABELS[category], items: [] });
++        continue;
++      }
++
++      const sorted = items
++        .sort((a, b) => b._score - a._score || a.providerName.localeCompare(b.providerName))
++        .map(({ _score, ...rest }) => rest);
++
++      const limited = typeof limitPerGroup === 'number' && limitPerGroup > 0 ? sorted.slice(0, limitPerGroup) : sorted;
++
++      groups.push({ id: category, label: CATEGORY_LABELS[category], items: limited });
++    }
++
++    return { environment, groups };
++  }
++
++  private detectEnvironment(userAgent?: string | null): SuggestionEnvironment {
++    const ua = userAgent ? String(userAgent) : '';
++    const lower = ua.toLowerCase();
++    const deviceType = this.detectDeviceType(lower);
++    const platform = this.detectPlatform(lower, deviceType);
++    const osInfo = this.describeOs(platform, lower);
++    const browserInfo = this.detectBrowser(lower);
++
++    return {
++      userAgent: ua || null,
++      deviceType,
++      platform,
++      osName: osInfo.name,
++      osVersion: osInfo.version,
++      browserName: browserInfo.name,
++      browserVersion: browserInfo.version,
++    };
++  }
++
++  private detectDeviceType(ua: string): SuggestionEnvironment['deviceType'] {
++    if (!ua) return 'desktop';
++    if (/ipad|tablet/.test(ua)) return 'tablet';
++    if (/android/.test(ua) && !/mobile/.test(ua)) return 'tablet';
++    if (/mobi|iphone|ipod|android/.test(ua)) return 'mobile';
++    return 'desktop';
++  }
++
++  private detectPlatform(
++    ua: string,
++    deviceType: SuggestionEnvironment['deviceType'],
++  ): MailClientPlatformTarget {
++    if (deviceType === 'mobile' || deviceType === 'tablet') {
++      if (ua.includes('android')) return MailClientPlatformTarget.android;
++      if (ua.includes('iphone') || ua.includes('ipad') || ua.includes('ios') || ua.includes('mac os')) {
++        return MailClientPlatformTarget.ios;
++      }
++      return MailClientPlatformTarget.android;
++    }
++
++    if (ua.includes('mac os') || ua.includes('macintosh')) return MailClientPlatformTarget.macos;
++    if (ua.includes('windows')) return MailClientPlatformTarget.windows;
++    if (ua.includes('linux')) return MailClientPlatformTarget.linux;
++
++    for (const [test, value] of Object.entries(PLATFORM_NORMALIZATION)) {
++      if (ua.includes(test)) return value;
++    }
++
++    return MailClientPlatformTarget.web;
++  }
++
++  private describeOs(platform: MailClientPlatformTarget, ua: string) {
++    const cleanVersion = (value?: string | null) => (value ? value.replace(/_/g, '.').trim() : undefined);
++
++    switch (platform) {
++      case MailClientPlatformTarget.android: {
++        const match = ua.match(/android\s([0-9._]+)/);
++        return { name: 'Android', version: cleanVersion(match?.[1]) };
++      }
++      case MailClientPlatformTarget.ios: {
++        const match = ua.match(/(iphone|cpu iphone|cpu os|os)\s([0-9_]+)/);
++        return { name: 'iOS', version: cleanVersion(match?.[2] ?? match?.[1]) };
++      }
++      case MailClientPlatformTarget.macos: {
++        const match = ua.match(/mac os x\s([0-9_]+)/);
++        return { name: 'macOS', version: cleanVersion(match?.[1]) };
++      }
++      case MailClientPlatformTarget.windows: {
++        const match = ua.match(/windows nt\s([0-9.]+)/);
++        const version = match?.[1];
++        if (!version) return { name: 'Windows', version: undefined };
++        const map: Record<string, string> = {
++          '10.0': '10/11',
++          '6.3': '8.1',
++          '6.2': '8',
++          '6.1': '7',
++          '6.0': 'Vista',
++          '5.1': 'XP',
++        };
++        return { name: 'Windows', version: map[version] ?? version };
++      }
++      case MailClientPlatformTarget.linux:
++        return { name: 'Linux', version: undefined };
++      default:
++        return { name: undefined, version: undefined };
++    }
++  }
++
++  private detectBrowser(ua: string) {
++    const findVersion = (pattern: RegExp) => {
++      const match = ua.match(pattern);
++      return match ? match[1].replace(/_/g, '.').trim() : undefined;
++    };
++
++    if (ua.includes('edg/')) {
++      return { name: 'Edge', version: findVersion(/edg\/(\d+[.\d]*)/) };
++    }
++    if (ua.includes('crios/')) {
++      return { name: 'Chrome', version: findVersion(/crios\/(\d+[.\d]*)/) };
++    }
++    if (ua.includes('fxios/')) {
++      return { name: 'Firefox', version: findVersion(/fxios\/(\d+[.\d]*)/) };
++    }
++    if (ua.includes('chrome/') && !ua.includes('chromium') && !ua.includes('edg/')) {
++      return { name: 'Chrome', version: findVersion(/chrome\/(\d+[.\d]*)/) };
++    }
++    if (ua.includes('safari/') && ua.includes('version/')) {
++      return { name: 'Safari', version: findVersion(/version\/(\d+[.\d]*)/) };
++    }
++    if (ua.includes('firefox/')) {
++      return { name: 'Firefox', version: findVersion(/firefox\/(\d+[.\d]*)/) };
++    }
++    return { name: undefined, version: undefined };
++  }
++
++  private matchChannel(channel: MailClientChannel, environment: SuggestionEnvironment): ChannelMatchResult {
++    if (channel.alwaysVisible) {
++      return { matches: true, score: 100, deviceFit: 'exact', platformFit: 'exact' };
++    }
++
++    const deviceTargets = channel.deviceTargets ?? [];
++    const platformTargets = channel.platformTargets ?? [];
++
++    const deviceMatch = this.evaluateDeviceMatch(deviceTargets, environment.deviceType);
++    if (!deviceMatch.ok) {
++      return { matches: false, score: 0, deviceFit: 'fallback', platformFit: 'fallback' };
++    }
++
++    const platformMatch = this.evaluatePlatformMatch(platformTargets, environment.platform);
++    if (!platformMatch.ok) {
++      return { matches: false, score: 0, deviceFit: 'fallback', platformFit: 'fallback' };
++    }
++
++    const baseScore = 10;
++    const score =
++      baseScore +
++      deviceMatch.score +
++      platformMatch.score +
++      (channel.sortOrder ?? 0) * -0.01 +
++      (channel.alwaysVisible ? 5 : 0);
++    return { matches: true, score, deviceFit: deviceMatch.fit, platformFit: platformMatch.fit };
++  }
++
++  private evaluateDeviceMatch(
++    targets: MailClientDeviceTarget[],
++    deviceType: SuggestionEnvironment['deviceType'],
++  ): { ok: boolean; score: number; fit: 'exact' | 'fallback' } {
++    if (!targets?.length) return { ok: true, score: 2, fit: 'fallback' };
++    if (targets.includes(MailClientDeviceTarget.any)) {
++      return { ok: true, score: 4, fit: 'fallback' };
++    }
++
++    switch (deviceType) {
++      case 'desktop':
++        return targets.includes(MailClientDeviceTarget.desktop)
++          ? { ok: true, score: 6, fit: 'exact' }
++          : { ok: false, score: 0, fit: 'fallback' };
++      case 'mobile': {
++        if (targets.includes(MailClientDeviceTarget.mobile)) {
++          return { ok: true, score: 6, fit: 'exact' };
++        }
++        if (targets.includes(MailClientDeviceTarget.tablet)) {
++          return { ok: true, score: 3, fit: 'fallback' };
++        }
++        return { ok: false, score: 0, fit: 'fallback' };
++      }
++      case 'tablet': {
++        if (targets.includes(MailClientDeviceTarget.tablet)) {
++          return { ok: true, score: 6, fit: 'exact' };
++        }
++        if (targets.includes(MailClientDeviceTarget.mobile)) {
++          return { ok: true, score: 4, fit: 'fallback' };
++        }
++        return { ok: false, score: 0, fit: 'fallback' };
++      }
++      default:
++        return { ok: false, score: 0, fit: 'fallback' };
++    }
++  }
++
++  private evaluatePlatformMatch(
++    targets: MailClientPlatformTarget[],
++    platform: MailClientPlatformTarget,
++  ): { ok: boolean; score: number; fit: 'exact' | 'fallback' } {
++    if (!targets?.length) return { ok: true, score: 2, fit: 'fallback' };
++    if (targets.includes(platform)) return { ok: true, score: 6, fit: 'exact' };
++    if (targets.includes(MailClientPlatformTarget.web)) return { ok: true, score: 3, fit: 'fallback' };
++    if (targets.includes(MailClientPlatformTarget.other)) return { ok: true, score: 1, fit: 'fallback' };
++    return { ok: false, score: 0, fit: 'fallback' };
++  }
++
++  private buildChannelUrl(channel: Pick<MailClientChannel, 'urlTemplate' | 'builderConfig'>, context: TemplateContext) {
++    if (!channel.urlTemplate && !channel.builderConfig) {
++      return null;
++    }
++
++    if (channel.builderConfig && typeof channel.builderConfig === 'object') {
++      const rendered = this.tryRenderBuilder(channel.builderConfig as Record<string, any>, context);
++      if (rendered) return rendered;
++    }
++
++    if (!channel.urlTemplate) return null;
++    return this.renderTemplate(channel.urlTemplate, context);
++  }
++
++  private tryRenderBuilder(builderConfig: Record<string, any>, context: TemplateContext): string | null {
++    if (!builderConfig || typeof builderConfig !== 'object') return null;
++    if (builderConfig.type === 'query') {
++      const base = this.renderTemplate(String(builderConfig.baseUrl ?? ''), context);
++      if (!base) return null;
++      const params: string[] = [];
++      const queryDefs = Array.isArray(builderConfig.query) ? builderConfig.query : [];
++      const presence = this.buildPresenceCache(context);
++      for (const param of queryDefs) {
++        const key = typeof param?.key === 'string' && param.key.length ? param.key : null;
++        if (!key) continue;
++        const conditionKey = typeof param.when === 'string' ? param.when : null;
++        if (conditionKey && !this.hasContextValue(conditionKey, context, presence)) {
++          continue;
++        }
++        const valueTemplate = typeof param.value === 'string' ? param.value : '';
++        const renderedValue = this.renderTemplate(valueTemplate, context);
++        if (!renderedValue && !param.allowEmpty) continue;
++        const finalValue = param.encode === false ? renderedValue : encodeURIComponent(renderedValue);
++        params.push(`${encodeURIComponent(key)}=${finalValue}`);
++      }
++      const hash = typeof builderConfig.hash === 'string' ? this.renderTemplate(builderConfig.hash, context) : '';
++      const url = params.length ? `${base}${base.includes('?') ? '&' : '?'}${params.join('&')}` : base;
++      return hash ? `${url}${hash.startsWith('#') ? hash : `#${hash}`}` : url;
++    }
++
++    if (builderConfig.type === 'template' && typeof builderConfig.template === 'string') {
++      return this.renderTemplate(builderConfig.template, context);
++    }
++
++    return null;
++  }
++
++  private renderTemplate(template: string, context: TemplateContext): string {
++    if (!template) return '';
++
++    let output = template;
++    const presenceCache = this.buildPresenceCache(context);
++
++    output = output.replace(/\{\{if\s+([a-zA-Z0-9_]+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (_, key: string, body: string) => {
++      const [truthy, falsy] = body.split(/\{\{else\}\}/);
++      return presenceCache.get(key) ? truthy ?? '' : falsy ?? '';
++    });
++
++    output = output.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (match, rawKey: string) => {
++      const key = String(rawKey);
++      const value = this.getTemplateValue(key, context);
++      return value ?? '';
++    });
++
++    return output;
++  }
++
++  private buildPresenceCache(context: TemplateContext) {
++    const map = new Map<string, boolean>();
++    const email = context.email?.trim();
++    const brand = context.brand?.trim();
++    map.set('email', Boolean(email));
++    map.set('brand', Boolean(brand));
++    map.set('email_domain', Boolean(email && email.includes('@') && email.split('@')[1]));
++    map.set('email_local', Boolean(email && email.includes('@') && email.split('@')[0]));
++    return map;
++  }
++
++  private hasContextValue(
++    key: string,
++    context: TemplateContext,
++    presence?: Map<string, boolean>,
++  ) {
++    const map = presence ?? this.buildPresenceCache(context);
++    return map.get(key) ?? false;
++  }
++
++  private getTemplateValue(key: string, context: TemplateContext) {
++    const email = context.email?.trim();
++    const brand = context.brand?.trim();
++    const lowerEmail = email ? email.toLowerCase() : '';
++    const lowerBrand = brand ? brand.toLowerCase() : '';
++    const [localPart, domain] = email && email.includes('@') ? email.split('@', 2) : [undefined, undefined];
++
++    const values: Record<string, string> = {
++      email: email ? encodeURIComponent(email) : '',
++      email_raw: email ?? '',
++      email_lower: lowerEmail ? encodeURIComponent(lowerEmail) : '',
++      email_lower_raw: lowerEmail ?? '',
++      email_local: localPart ? encodeURIComponent(localPart) : '',
++      email_local_raw: localPart ?? '',
++      email_domain: domain ? encodeURIComponent(domain) : '',
++      email_domain_raw: domain ?? '',
++      brand: brand ? encodeURIComponent(brand) : '',
++      brand_raw: brand ?? '',
++      brand_lower: lowerBrand ? encodeURIComponent(lowerBrand) : '',
++      brand_lower_raw: lowerBrand ?? '',
++      brand_slug: brand ? encodeURIComponent(brand.replace(/\s+/g, '-').toLowerCase()) : '',
++      brand_slug_raw: brand ? brand.replace(/\s+/g, '-').toLowerCase() : '',
++    };
++
++    if (brand) {
++      values['brand_query_raw'] = `from:${brand}`;
++      values['brand_query'] = encodeURIComponent(`from:${brand}`);
++    } else {
++      values['brand_query_raw'] = '';
++      values['brand_query'] = '';
++    }
++
++    switch (key) {
++      case 'email':
++      case 'email_raw':
++      case 'email_lower':
++      case 'email_lower_raw':
++      case 'email_local':
++      case 'email_local_raw':
++      case 'email_domain':
++      case 'email_domain_raw':
++      case 'brand':
++      case 'brand_raw':
++      case 'brand_lower':
++      case 'brand_lower_raw':
++      case 'brand_slug':
++      case 'brand_slug_raw':
++      case 'brand_query':
++      case 'brand_query_raw':
++        return values[key];
++      default:
++        return '';
++    }
++  }
++}
+diff --git a/src/portal/mail-clients.controller.ts b/src/portal/mail-clients.controller.ts
+new file mode 100644
+index 0000000..bcfc556
+--- /dev/null
++++ b/src/portal/mail-clients.controller.ts
+@@ -0,0 +1,26 @@
++import { Body, Controller, Headers, Post } from '@nestjs/common';
++import { MailClientsService } from '../mail-clients/mail-clients.service';
++
++interface SuggestionRequestBody {
++  email?: string;
++  brand?: string;
++  userAgent?: string;
++}
++
++@Controller('mail-clients')
++export class PortalMailClientsController {
++  constructor(private readonly mailClients: MailClientsService) {}
++
++  @Post('suggestions')
++  async suggestions(@Body() body: SuggestionRequestBody, @Headers('user-agent') headerUa?: string) {
++    const email = typeof body?.email === 'string' ? body.email.trim() : undefined;
++    const brand = typeof body?.brand === 'string' ? body.brand.trim() : undefined;
++    const overrideUa = typeof body?.userAgent === 'string' && body.userAgent.trim().length > 0 ? body.userAgent : null;
++
++    return this.mailClients.getSuggestions({
++      email: email || undefined,
++      brand: brand || undefined,
++      userAgent: overrideUa ?? headerUa ?? null,
++    });
++  }
++}
+diff --git a/src/portal/portal-api.module.ts b/src/portal/portal-api.module.ts
+index 5312718..d5f52e4 100644
+--- a/src/portal/portal-api.module.ts
++++ b/src/portal/portal-api.module.ts
+@@ -2,9 +2,11 @@ import { Module } from '@nestjs/common';
+ import { UsersModule } from '../users/users.module';
+ import { AuthModule } from '../auth/auth.module';
+ import { MeController } from './me.controller';
++import { MailClientsModule } from '../mail-clients/mail-clients.module';
++import { PortalMailClientsController } from './mail-clients.controller';
+ 
+ @Module({
+-  imports: [UsersModule, AuthModule],
+-  controllers: [MeController],
++  imports: [UsersModule, AuthModule, MailClientsModule],
++  controllers: [MeController, PortalMailClientsController],
+ })
+ export class PortalApiModule {}
+diff --git a/src/scripts/sync-mail-clients.ts b/src/scripts/sync-mail-clients.ts
+new file mode 100644
+index 0000000..4f74ac3
+--- /dev/null
++++ b/src/scripts/sync-mail-clients.ts
+@@ -0,0 +1,212 @@
++import { config as loadEnv } from 'dotenv';
++import { readFileSync } from 'fs';
++import path from 'path';
++import process from 'process';
++import {
++  MailClientCategory,
++  MailClientDeviceTarget,
++  MailClientPlatformTarget,
++  PrismaClient,
++  Prisma,
++} from '@prisma/client';
++
++loadEnv();
++
++const prisma = new PrismaClient();
++
++type ProviderInput = {
++  slug: string;
++  displayName: string;
++  description?: string;
++  iconKey?: string;
++  websiteUrl?: string;
++  sortOrder?: number;
++  isActive?: boolean;
++  tags?: string[];
++  channels: ChannelInput[];
++};
++
++type ChannelInput = {
++  label: string;
++  category: string;
++  deviceTargets?: string[];
++  platformTargets?: string[];
++  urlTemplate?: string;
++  fallbackUrl?: string;
++  instructions?: string;
++  alwaysVisible?: boolean;
++  builderConfig?: unknown;
++  metadata?: unknown;
++  sortOrder?: number;
++  isActive?: boolean;
++};
++
++type CatalogFile = {
++  providers: ProviderInput[];
++};
++
++function usage() {
++  console.log('Usage: ts-node src/scripts/sync-mail-clients.ts [--file path] [--prune]');
++  process.exit(1);
++}
++
++function resolveFilePath(filePath: string) {
++  if (!filePath) return filePath;
++  return path.isAbsolute(filePath) ? filePath : path.join(process.cwd(), filePath);
++}
++
++function asCategory(value: string): MailClientCategory {
++  const normalized = String(value || '').trim();
++  const found = (Object.values(MailClientCategory) as string[]).find((item) => item === normalized);
++  if (!found) {
++    throw new Error(`Unknown MailClientCategory: ${value}`);
++  }
++  return found as MailClientCategory;
++}
++
++function asDeviceTargets(values?: string[]): MailClientDeviceTarget[] {
++  if (!Array.isArray(values)) return [];
++  return values.map((value) => {
++    const normalized = String(value || '').trim();
++    const match = (Object.values(MailClientDeviceTarget) as string[]).find((item) => item === normalized);
++    if (!match) {
++      throw new Error(`Unknown MailClientDeviceTarget: ${value}`);
++    }
++    return match as MailClientDeviceTarget;
++  });
++}
++
++function asPlatformTargets(values?: string[]): MailClientPlatformTarget[] {
++  if (!Array.isArray(values)) return [];
++  return values.map((value) => {
++    const normalized = String(value || '').trim();
++    const match = (Object.values(MailClientPlatformTarget) as string[]).find((item) => item === normalized);
++    if (!match) {
++      throw new Error(`Unknown MailClientPlatformTarget: ${value}`);
++    }
++    return match as MailClientPlatformTarget;
++  });
++}
++
++async function main() {
++  const args = process.argv.slice(2);
++  let filePath = 'data/mail-clients/catalog.json';
++  let prune = false;
++
++  for (let i = 0; i < args.length; i += 1) {
++    const arg = args[i];
++    if (arg === '--file' || arg === '-f') {
++      filePath = args[i + 1];
++      i += 1;
++      continue;
++    }
++    if (arg === '--prune') {
++      prune = true;
++      continue;
++    }
++    if (arg === '--help' || arg === '-h') {
++      usage();
++    }
++  }
++
++  if (!filePath) {
++    console.error('Missing file path');
++    usage();
++    return;
++  }
++
++  const fullPath = resolveFilePath(filePath);
++  const fileRaw = readFileSync(fullPath, 'utf8');
++  const parsed = JSON.parse(fileRaw) as CatalogFile;
++  if (!parsed || !Array.isArray(parsed.providers)) {
++    throw new Error('Invalid catalog file: providers array is required');
++  }
++
++  const seenSlugs = new Set<string>();
++  for (const providerInput of parsed.providers) {
++    if (!providerInput?.slug || !providerInput.displayName) {
++      throw new Error('Provider must include slug and displayName');
++    }
++    seenSlugs.add(providerInput.slug);
++
++    const provider = await prisma.mailClientProvider.upsert({
++      where: { slug: providerInput.slug },
++      update: {
++        displayName: providerInput.displayName,
++        description: providerInput.description ?? null,
++        iconKey: providerInput.iconKey ?? null,
++        websiteUrl: providerInput.websiteUrl ?? null,
++        sortOrder: providerInput.sortOrder ?? 0,
++        isActive: providerInput.isActive ?? true,
++        tags: Array.isArray(providerInput.tags) ? providerInput.tags : [],
++      },
++      create: {
++        slug: providerInput.slug,
++        displayName: providerInput.displayName,
++        description: providerInput.description ?? null,
++        iconKey: providerInput.iconKey ?? null,
++        websiteUrl: providerInput.websiteUrl ?? null,
++        sortOrder: providerInput.sortOrder ?? 0,
++        isActive: providerInput.isActive ?? true,
++        tags: Array.isArray(providerInput.tags) ? providerInput.tags : [],
++      },
++    });
++
++    await prisma.mailClientChannel.deleteMany({ where: { providerId: provider.id } });
++
++    const channels = Array.isArray(providerInput.channels) ? providerInput.channels : [];
++    let orderIndex = 0;
++    for (const channelInput of channels) {
++      if (!channelInput?.label || !channelInput?.category) {
++        throw new Error(`Channel must include label and category for provider ${providerInput.slug}`);
++      }
++
++      await prisma.mailClientChannel.create({
++        data: {
++          providerId: provider.id,
++          label: channelInput.label,
++          category: asCategory(channelInput.category),
++          deviceTargets: asDeviceTargets(channelInput.deviceTargets),
++          platformTargets: asPlatformTargets(channelInput.platformTargets),
++          urlTemplate: channelInput.urlTemplate ?? null,
++          fallbackUrl: channelInput.fallbackUrl ?? null,
++          instructions: channelInput.instructions ?? null,
++          alwaysVisible: channelInput.alwaysVisible ?? false,
++          builderConfig:
++            channelInput.builderConfig && typeof channelInput.builderConfig === 'object'
++              ? (channelInput.builderConfig as Prisma.JsonObject)
++              : undefined,
++          metadata:
++            channelInput.metadata && typeof channelInput.metadata === 'object'
++              ? (channelInput.metadata as Prisma.JsonObject)
++              : undefined,
++          sortOrder: channelInput.sortOrder ?? orderIndex,
++          isActive: channelInput.isActive ?? true,
++        },
++      });
++      orderIndex += 1;
++    }
++
++    console.log(`Synced provider ${provider.slug} (${channels.length} channels)`);
++  }
++
++  if (prune) {
++    const inactive = await prisma.mailClientProvider.updateMany({
++      where: { slug: { notIn: Array.from(seenSlugs) } },
++      data: { isActive: false },
++    });
++    console.log(`Pruned ${inactive.count} providers (set isActive=false)`);
++  }
++}
++
++main()
++  .then(() => {
++    console.log('Mail client catalog sync completed.');
++  })
++  .catch((error) => {
++    console.error('Failed to sync mail clients:', error);
++    process.exitCode = 1;
++  })
++  .finally(async () => {
++    await prisma.$disconnect();
++  });
+diff --git a/web/user-portal/app.js b/web/user-portal/app.js
+index 5cc6519..c58da10 100644
+--- a/web/user-portal/app.js
++++ b/web/user-portal/app.js
+@@ -2,6 +2,7 @@ const STORAGE_KEY = 'onetapinbox_portal_token';
+ const API_BASE = window.API_BASE || computeApiBase();
+ const appEl = document.getElementById('app');
+ const view = window.location.pathname.startsWith('/billing/stub') ? 'stub' : 'main';
++const PORTAL_BRAND = window.PORTAL_BRAND || 'InboxJump';
+ 
+ const state = {
+   view,
+@@ -13,6 +14,10 @@ const state = {
+   flash: null,
+   loading: false,
+   loginDebug: null,
++  lastLoginEmail: null,
++  clientSuggestions: null,
++  clientSuggestionsLoading: false,
++  mailLauncherVariant: 'light',
+ };
+ 
+ const stubState = {
+@@ -123,6 +128,7 @@ function renderLogin() {
+         <button type="submit" class="primary">Получить ссылку</button>
+       </form>
+       ${state.loginDebug ? `<div class="notice success"><strong>Ссылка для разработки:</strong><br/><a href="${escapeHtml(state.loginDebug.url)}">${escapeHtml(state.loginDebug.url)}</a></div>` : ''}
++      ${renderClientSuggestions()}
+     </div>
+   `;
+ 
+@@ -134,6 +140,308 @@ function renderLogin() {
+     if (!email) return;
+     await requestMagicLink(email, form.querySelector('button[type="submit"]'));
+   });
++
++  setupMailLauncherVariantControls();
++}
++
++const MAIL_GROUP_TITLES = {
++  web: 'Открыть в браузере',
++  mobile: 'Мобильные приложения',
++  desktop: 'Настольные клиенты',
++  universal: 'Другие варианты',
++};
++
++const DEFAULT_MAIL_CLIENTS = [
++  { id: 'gmail', label: 'Gmail', url: 'https://mail.google.com/', fallback: true },
++  { id: 'outlook', label: 'Outlook', url: 'https://outlook.live.com/', fallback: true },
++  { id: 'yandex', label: 'Яндекс Почта', url: 'https://mail.yandex.ru/', fallback: true },
++  { id: 'mailru', label: 'Mail.ru', url: 'https://e.mail.ru/', fallback: true },
++  { id: 'icloud', label: 'iCloud Mail', url: 'https://www.icloud.com/mail', fallback: true },
++  { id: 'hey', label: 'HEY', url: 'https://app.hey.com/', fallback: true },
++];
++
++function renderClientSuggestions() {
++  const loading = state.clientSuggestionsLoading;
++  const rawGroups = Array.isArray(state.clientSuggestions?.groups)
++    ? state.clientSuggestions.groups
++    : [];
++  const groups = rawGroups.filter((group) => Array.isArray(group.items) && group.items.length);
++  const shouldRender = loading || groups.length || Boolean(state.lastLoginEmail);
++  if (!shouldRender) {
++    return '';
++  }
++
++  const leadParts = [];
++  if (loading) {
++    leadParts.push('Подготавливаем быстрые ссылки, чтобы помочь найти письмо.');
++  } else if (groups.length) {
++    const envDescription = formatEnvironmentDescription(state.clientSuggestions?.environment);
++    if (envDescription) {
++      leadParts.push(`Мы подобрали ссылки для ${escapeHtml(envDescription)}.`);
++    } else {
++      leadParts.push('Мы подобрали ссылки, чтобы быстрее найти письмо.');
++    }
++  } else {
++    leadParts.push('Подготовили популярные почтовые сервисы для быстрого доступа.');
++  }
++  if (state.lastLoginEmail) {
++    leadParts.push(`Письмо отправлено на <strong>${escapeHtml(state.lastLoginEmail)}</strong>.`);
++  }
++  const leadText = leadParts.join(' ');
++
++  const groupsHtml = loading
++    ? renderMailLauncherSkeletonGroups()
++    : renderMailLauncherGroups(groups);
++
++  return `
++      <div class="mail-launchers ${loading ? 'is-loading' : ''}" data-mail-variant="${escapeHtml(
++        state.mailLauncherVariant || 'light',
++      )}">
++        <div class="mail-launcher-head">
++          <h3>Где искать письмо</h3>
++          ${renderMailLauncherVariantControls()}
++        </div>
++        <p class="muted">${leadText}</p>
++        ${renderMailLauncherButtons(groups, { loading })}
++        ${groupsHtml}
++        <p class="mail-launcher-help muted">Откройте ссылку на нужном устройстве или скопируйте адрес, чтобы поделиться им с собой в мессенджере.</p>
++      </div>
++    `;
++}
++
++function renderMailLauncherVariantControls() {
++  const variants = [
++    { id: 'light', label: 'Светлая' },
++    { id: 'dark', label: 'Тёмная' },
++    { id: 'blur', label: 'Blur' },
++  ];
++  const current = state.mailLauncherVariant || 'light';
++  const buttons = variants
++    .map((variant) => {
++      const isActive = current === variant.id;
++      return `<button type="button" class="mail-launcher-variant ${
++        isActive ? 'is-active' : ''
++      }" data-mail-variant="${variant.id}" aria-pressed="${isActive}">${variant.label}</button>`;
++    })
++    .join('');
++  return `<div class="mail-launcher-variants" role="group" aria-label="Оформление кнопок">${buttons}</div>`;
++}
++
++function renderMailLauncherButtons(groups, { loading } = {}) {
++  const variant = state.mailLauncherVariant || 'light';
++  if (loading) {
++    const placeholders = Array.from({ length: 6 })
++      .map(() => '<span class="mail-launcher-button mail-launcher-button--skeleton" aria-hidden="true"></span>')
++      .join('');
++    return `<div class="mail-launcher-buttons mail-launcher-buttons--loading">${placeholders}</div>`;
++  }
++  const items = normalizeMailLauncherItems(groups);
++  const dataset = items.length ? items : DEFAULT_MAIL_CLIENTS;
++  const buttons = dataset
++    .slice(0, 9)
++    .map((item) => renderMailLauncherButton(item, variant))
++    .filter(Boolean)
++    .join('');
++  return `<div class="mail-launcher-buttons" role="list">${buttons}</div>`;
++}
++
++function renderMailLauncherButton(item, variant) {
++  const url = item.url || item.href;
++  if (!url) return '';
++  const safeVariant = ['light', 'dark', 'blur'].includes(variant) ? variant : 'light';
++  const label = formatMailClientLabel(item) || 'Почта';
++  const fallbackAttr = item.fallback ? ' data-fallback="true"' : '';
++  return `
++    <a
++      class="mail-launcher-button mail-launcher-button--${safeVariant}"
++      data-client="${escapeHtml(item.id || label)}"
++      data-variant="${safeVariant}"
++      href="${escapeHtml(url)}"
++      target="_blank"
++      rel="noopener noreferrer"
++      role="listitem"
++      ${fallbackAttr}
++    >
++      <span class="mail-launcher-button__label">${escapeHtml(label)}</span>
++    </a>
++  `;
++}
++
++function normalizeMailLauncherItems(groups) {
++  const items = [];
++  const seen = new Set();
++  (groups || []).forEach((group) => {
++    (group?.items || []).forEach((item) => {
++      if (!item || (!item.url && !item.href)) return;
++      const id = item.id || item.slug || item.url || item.href;
++      if (!id || seen.has(id)) return;
++      seen.add(id);
++      items.push(item);
++    });
++  });
++  return items;
++}
++
++function formatMailClientLabel(item) {
++  if (!item) return '';
++  const label = item.label || item.title || item.name || item.client;
++  if (label) return String(label);
++  const url = item.url || item.href;
++  if (!url) return '';
++  try {
++    const parsed = new URL(url, window.location.origin);
++    const host = parsed.hostname.replace(/^www\./, '');
++    const [first] = host.split('.');
++    return first ? first.charAt(0).toUpperCase() + first.slice(1) : host;
++  } catch {
++    return '';
++  }
++}
++
++function renderMailLauncherSkeletonGroups() {
++  const placeholders = Array.from({ length: 3 })
++    .map(
++      () => `
++        <div class="mail-launcher-group mail-launcher-group--skeleton">
++          <div class="mail-launcher-skeleton-title"></div>
++          <div class="mail-launcher-skeleton-line"></div>
++          <div class="mail-launcher-skeleton-line"></div>
++        </div>
++      `,
++    )
++    .join('');
++  return `<div class="mail-launcher-groups mail-launcher-groups--loading">${placeholders}</div>`;
++}
++
++function renderMailLauncherGroups(groups) {
++  if (!groups.length) {
++    return '<p class="mail-launcher-empty muted">Пока нет готовых ссылок, но письмо уже в пути.</p>';
++  }
++  const content = groups
++    .map((group) => {
++      const title = MAIL_GROUP_TITLES[group.id] || group.label || 'Дополнительно';
++      const itemsHtml = (group.items || [])
++        .map((item) => renderLauncherItem(item))
++        .filter(Boolean)
++        .join('');
++      if (!itemsHtml) return '';
++      return `<div class="mail-launcher-group"><h4>${escapeHtml(title)}</h4><ul>${itemsHtml}</ul></div>`;
++    })
++    .filter(Boolean)
++    .join('');
++  if (!content) {
++    return '<p class="mail-launcher-empty muted">Пока нет готовых ссылок, но письмо уже в пути.</p>';
++  }
++  return `<div class="mail-launcher-groups">${content}</div>`;
++}
++
++function setupMailLauncherVariantControls() {
++  const buttons = document.querySelectorAll('[data-mail-variant]');
++  buttons.forEach((button) => {
++    button.addEventListener('click', () => {
++      const variant = button.getAttribute('data-mail-variant');
++      if (!variant || state.mailLauncherVariant === variant) {
++        return;
++      }
++      state.mailLauncherVariant = variant;
++      render();
++    });
++  });
++}
++
++function renderLauncherItem(item) {
++  if (!item || !item.url) {
++    return '';
++  }
++  const metadata = item && typeof item.metadata === 'object' ? item.metadata : {};
++  const badgeText = metadata.badge || item.badge;
++  const badge = badgeText ? `<span class="mail-launcher-badge">${escapeHtml(badgeText)}</span>` : '';
++  const shouldOpenInNewTab = metadata.openInNewTab ?? item.openInNewTab ?? item.category !== 'mobile';
++  const targetAttr = shouldOpenInNewTab ? ' target="_blank" rel="noopener noreferrer"' : '';
++  const note = buildLauncherNote(item, metadata);
++  const label = metadata.label || item.label;
++  return `<li class="mail-launcher-item"><a href="${escapeHtml(item.url)}"${targetAttr}>${escapeHtml(label)}${badge}</a>${note}</li>`;
++}
++
++function buildLauncherNote(item, metadata = {}) {
++  const notes = [];
++  const primaryNote = metadata.note || item?.instructions || item?.note;
++  if (primaryNote) {
++    notes.push(String(primaryNote));
++  }
++  const matchesEnvironment =
++    metadata.matchesEnvironment ?? (item ? item.matchesEnvironment : undefined);
++  if (matchesEnvironment === false) {
++    const cross = formatCrossDeviceNote(metadata.deviceTypes || item?.deviceTypes, metadata.platforms || item?.platforms);
++    if (cross) notes.push(cross);
++  }
++  if (!notes.length) {
++    return '';
++  }
++  const cls = matchesEnvironment === false ? 'mail-launcher-note alt' : 'mail-launcher-note';
++  return `<span class="${cls}">${escapeHtml(notes.join(' '))}</span>`;
++}
++
++function formatCrossDeviceNote(deviceTargets, platformTargets) {
++  const platforms = Array.isArray(platformTargets) ? platformTargets : [];
++  const devices = Array.isArray(deviceTargets) ? deviceTargets : [];
++  if (!platforms.length && !devices.length) return '';
++  const platformMap = {
++    ios: 'iOS',
++    android: 'Android',
++    macos: 'macOS',
++    windows: 'Windows',
++    linux: 'Linux',
++    web: 'браузера',
++  };
++  const deviceMap = {
++    mobile: 'мобильных устройств',
++    tablet: 'планшетов',
++    desktop: 'компьютеров',
++  };
++  const platformNames = platforms
++    .map((platform) => platformMap[String(platform).toLowerCase()] || platform)
++    .filter(Boolean);
++  if (platformNames.length === 1) {
++    return `Подходит для ${platformNames[0]}.`;
++  }
++  if (platformNames.length > 1) {
++    return `Подходит для ${platformNames.join(', ')}.`;
++  }
++  const deviceNames = devices
++    .map((device) => deviceMap[String(device).toLowerCase()] || device)
++    .filter(Boolean);
++  if (deviceNames.length === 1) {
++    return `Подходит для ${deviceNames[0]}.`;
++  }
++  if (deviceNames.length > 1) {
++    return `Подходит для ${deviceNames.join(', ')}.`;
++  }
++  return 'Подходит для другого устройства.';
++}
++
++function formatEnvironmentDescription(environment) {
++  if (!environment) return '';
++  const deviceMap = {
++    mobile: 'смартфона',
++    tablet: 'планшета',
++    desktop: 'компьютера',
++  };
++  const platformMap = {
++    ios: 'iOS',
++    android: 'Android',
++    macos: 'macOS',
++    windows: 'Windows',
++    linux: 'Linux',
++    web: 'браузера',
++  };
++  const platformKey = environment.platform ? String(environment.platform).toLowerCase() : '';
++  const platformName = platformMap[platformKey] || environment.osName || '';
++  const device = deviceMap[environment.deviceType] || 'устройства';
++  if (platformName) {
++    return `${platformName} ${device}`;
++  }
++  return device;
+ }
+ 
+ function currentPlansSet() {
+@@ -333,25 +641,67 @@ function renderKeyCard(key) {
+ }
+ 
+ async function requestMagicLink(email, button) {
++  const trimmedEmail = String(email || '').trim();
++  if (!trimmedEmail) return;
+   try {
+-    button.disabled = true;
++    if (button) button.disabled = true;
+     showFlash(null, '');
+-    const res = await fetch(`${API_BASE}/auth/magic/request`, {
++    const result = await fallbackMagicLinkRequest(trimmedEmail);
++    const debugValue =
++      (result && (result.debug || result?.response?.debug || result?.debugData)) || null;
++    state.loginDebug = debugValue;
++    state.lastLoginEmail = trimmedEmail;
++    await loadMailClientSuggestions(trimmedEmail);
++    showFlash('success', 'Письмо отправлено! Проверьте почту.');
++  } catch (error) {
++    state.clientSuggestions = null;
++    state.clientSuggestionsLoading = false;
++    showFlash('error', error.message || 'Не удалось отправить письмо.');
++  } finally {
++    if (button) button.disabled = false;
++  }
++}
++
++async function fallbackMagicLinkRequest(email) {
++  const res = await fetch(`${API_BASE}/auth/magic/request`, {
++    method: 'POST',
++    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
++    body: JSON.stringify({ email }),
++  });
++  const data = await res.json().catch(() => ({}));
++  if (!res.ok) {
++    throw new Error(data?.message || 'Не удалось отправить письмо.');
++  }
++  return data;
++}
++
++async function loadMailClientSuggestions(email) {
++  const trimmed = String(email || '').trim();
++  state.clientSuggestionsLoading = true;
++  render();
++  if (!trimmed) {
++    state.clientSuggestions = null;
++    state.clientSuggestionsLoading = false;
++    render();
++    return;
++  }
++  try {
++    const res = await fetch(`${API_BASE}/mail-clients/suggestions`, {
+       method: 'POST',
+       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+-      body: JSON.stringify({ email }),
++      body: JSON.stringify({ email: trimmed, brand: PORTAL_BRAND }),
+     });
+-    const data = await res.json().catch(() => ({}));
++    const data = await res.json().catch(() => null);
+     if (!res.ok) {
+-      throw new Error(data?.message || 'Не удалось отправить письмо.');
++      throw new Error((data && (data.message || data.error)) || 'Не удалось получить подсказки.');
+     }
+-    state.loginDebug = data?.debug || null;
+-    showFlash('success', 'Письмо отправлено! Проверьте почту.');
++    state.clientSuggestions = data && typeof data === 'object' ? data : null;
+   } catch (error) {
+-    showFlash('error', error.message || 'Не удалось отправить письмо.');
+-  } finally {
+-    button.disabled = false;
++    console.error('mail client suggestions error', error);
++    state.clientSuggestions = null;
+   }
++  state.clientSuggestionsLoading = false;
++  render();
+ }
+ 
+ async function loadDashboardData() {
+@@ -518,6 +868,10 @@ function doLogout() {
+   state.user = null;
+   state.keys = [];
+   state.usages = {};
++  state.clientSuggestions = null;
++  state.clientSuggestionsLoading = false;
++  state.lastLoginEmail = null;
++  state.mailLauncherVariant = 'light';
+   showFlash('success', 'Вы вышли из аккаунта.');
+ }
+ 
+diff --git a/web/user-portal/styles.css b/web/user-portal/styles.css
+index 3aab45e..62d38b3 100644
+--- a/web/user-portal/styles.css
++++ b/web/user-portal/styles.css
+@@ -128,6 +128,255 @@ button.danger {
+   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+ }
+ 
++.mail-launchers {
++  margin-top: 28px;
++  padding: 20px 22px;
++  border-radius: 16px;
++  border: 1px solid rgba(27, 92, 255, 0.18);
++  background: rgba(27, 92, 255, 0.06);
++}
++
++.mail-launchers.is-loading {
++  opacity: 0.9;
++}
++
++.mail-launchers h3 {
++  margin: 0 0 10px;
++  font-size: 1.05rem;
++}
++
++.mail-launchers p {
++  margin: 0 0 16px;
++  line-height: 1.45;
++}
++
++.mail-launcher-head {
++  display: flex;
++  justify-content: space-between;
++  align-items: center;
++  gap: 12px;
++  flex-wrap: wrap;
++}
++
++.mail-launcher-variants {
++  display: flex;
++  align-items: center;
++  gap: 8px;
++  flex-wrap: wrap;
++}
++
++.mail-launcher-variant {
++  border: 1px solid rgba(27, 92, 255, 0.28);
++  background: rgba(27, 92, 255, 0.12);
++  color: var(--accent);
++  border-radius: 999px;
++  padding: 4px 12px;
++  font-size: 0.75rem;
++  font-weight: 600;
++  cursor: pointer;
++  transition: all 0.2s ease;
++}
++
++.mail-launcher-variant.is-active {
++  background: var(--accent);
++  color: #fff;
++  border-color: var(--accent);
++  box-shadow: 0 12px 30px rgba(27, 92, 255, 0.25);
++}
++
++.mail-launcher-variant:focus-visible {
++  outline: 2px solid var(--accent);
++  outline-offset: 2px;
++}
++
++.mail-launcher-buttons {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 12px;
++  margin: 18px 0 14px;
++  min-height: 88px;
++}
++
++.mail-launcher-button,
++.mail-launcher-button--skeleton {
++  width: 76px;
++  height: 76px;
++  border-radius: 18px;
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  text-decoration: none;
++  border: 1px solid transparent;
++  transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
++}
++
++.mail-launcher-button {
++  cursor: pointer;
++}
++
++.mail-launcher-button--skeleton {
++  cursor: default;
++}
++
++.mail-launcher-button__label {
++  padding: 0 6px;
++  font-weight: 600;
++  font-size: 0.78rem;
++  text-align: center;
++  line-height: 1.2;
++}
++
++.mail-launcher-button--light {
++  background: linear-gradient(145deg, #ffffff, rgba(27, 92, 255, 0.08));
++  color: var(--text);
++  border-color: rgba(17, 19, 34, 0.08);
++}
++
++.mail-launcher-button--light:hover,
++.mail-launcher-button--light:focus-visible {
++  transform: translateY(-2px) scale(1.02);
++  box-shadow: 0 18px 32px rgba(27, 92, 255, 0.18);
++}
++
++.mail-launcher-button--dark {
++  background: linear-gradient(140deg, #111322, #1b5cff);
++  color: #f5f7ff;
++  border-color: rgba(255, 255, 255, 0.16);
++  box-shadow: 0 18px 40px rgba(11, 19, 43, 0.4);
++}
++
++.mail-launcher-button--dark:hover,
++.mail-launcher-button--dark:focus-visible {
++  transform: translateY(-2px) scale(1.02);
++  box-shadow: 0 22px 50px rgba(11, 19, 43, 0.55);
++}
++
++.mail-launcher-button--blur {
++  background: rgba(255, 255, 255, 0.3);
++  color: #101828;
++  border: 1px solid rgba(255, 255, 255, 0.6);
++  backdrop-filter: blur(18px);
++  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.25);
++}
++
++.mail-launcher-button--blur:hover,
++.mail-launcher-button--blur:focus-visible {
++  transform: translateY(-2px) scale(1.02);
++  box-shadow: 0 26px 58px rgba(15, 23, 42, 0.32);
++}
++
++.mail-launcher-button--skeleton {
++  background: rgba(27, 92, 255, 0.12);
++  border-color: rgba(27, 92, 255, 0.18);
++  animation: pulse 1.4s infinite alternate;
++}
++
++.mail-launcher-groups--loading {
++  display: grid;
++  gap: 16px;
++}
++
++.mail-launcher-group--skeleton {
++  min-height: 92px;
++  border-radius: 14px;
++  padding: 4px 0;
++}
++
++.mail-launcher-skeleton-title {
++  width: 60%;
++  height: 12px;
++  border-radius: 999px;
++  background: rgba(27, 92, 255, 0.18);
++  animation: pulse 1.4s infinite alternate;
++}
++
++.mail-launcher-skeleton-line {
++  width: 100%;
++  height: 10px;
++  border-radius: 999px;
++  background: rgba(27, 92, 255, 0.12);
++  margin-top: 10px;
++  animation: pulse 1.4s infinite alternate;
++}
++
++.mail-launcher-empty {
++  margin-top: 12px;
++}
++
++.mail-launcher-groups {
++  display: grid;
++  gap: 16px;
++}
++
++@media (min-width: 720px) {
++  .mail-launcher-groups {
++    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
++  }
++}
++
++.mail-launcher-group h4 {
++  margin: 0 0 8px;
++  font-size: 0.95rem;
++}
++
++.mail-launcher-group ul {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: flex;
++  flex-direction: column;
++  gap: 8px;
++}
++
++.mail-launchers.is-loading .mail-launcher-button {
++  pointer-events: none;
++}
++
++.mail-launcher-item {
++  display: flex;
++  flex-direction: column;
++  gap: 2px;
++}
++
++.mail-launcher-item a {
++  font-weight: 600;
++  text-decoration: none;
++  color: var(--accent);
++}
++
++.mail-launcher-item a:hover {
++  text-decoration: underline;
++}
++
++.mail-launcher-note {
++  font-size: 0.8rem;
++  color: var(--muted);
++}
++
++.mail-launcher-note.alt {
++  color: rgba(17, 19, 34, 0.6);
++}
++
++.mail-launcher-badge {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  gap: 4px;
++  margin-left: 8px;
++  padding: 2px 8px;
++  border-radius: 999px;
++  background: rgba(27, 92, 255, 0.14);
++  color: var(--accent);
++  font-size: 0.7rem;
++  text-transform: uppercase;
++  letter-spacing: 0.02em;
++}
++
++.mail-launcher-help {
++  margin-top: 18px;
++  font-size: 0.82rem;
++}
++
+ .auth-card h2 {
+   margin-top: 0;
+ }

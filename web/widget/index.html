@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InboxJump Widget Preview</title>
+    <link rel="stylesheet" href="widget.css" />
+    <style>
+      :root {
+        font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #f3f4f8;
+        color: #1b1f33;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 48px 16px 96px;
+        gap: 32px;
+      }
+
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+      }
+
+      .demo-wrapper {
+        max-width: 580px;
+        width: 100%;
+      }
+
+      .theming-note {
+        max-width: 580px;
+        width: 100%;
+        font-size: 0.9rem;
+        color: rgba(17, 23, 41, 0.7);
+        line-height: 1.5;
+      }
+
+      pre {
+        background: #1f2937;
+        color: #f8fafc;
+        padding: 18px;
+        border-radius: 16px;
+        overflow-x: auto;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>InboxJump Email Widget</h1>
+    <div class="demo-wrapper" id="widget-preview"></div>
+    <section class="theming-note">
+      <h2 style="margin: 0 0 12px; font-size: 1.1rem;">Кастомизация</h2>
+      <p>
+        Виджет наследует стили через CSS-переменные. Чтобы переопределить тему, задайте нужные значения на контейнере
+        <code>.ij-widget</code> или родителе. Ниже пример с изменением основных цветов:
+      </p>
+      <pre><code>.custom-theme {
+  --ij-widget-accent: #ff6b4a;
+  --ij-widget-accent-hover: #e15133;
+  --ij-widget-secondary: rgba(255, 107, 74, 0.18);
+  --ij-widget-card-radius: 28px;
+}</code></pre>
+    </section>
+    <script type="module">
+      import { createInboxWidget } from './widget.js';
+
+      const preview = document.getElementById('widget-preview');
+      const demoContainer = document.createElement('div');
+      demoContainer.className = 'custom-theme';
+      preview.appendChild(demoContainer);
+
+      createInboxWidget({
+        target: demoContainer,
+        email: 'polina@bk.ru',
+      });
+    </script>
+  </body>
+</html>
