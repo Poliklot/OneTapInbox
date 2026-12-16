@@ -11,7 +11,7 @@ async function openPreview(fragment) {
   const key = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, [
     "decrypt",
   ]);
-  const response = await fetch("./preview.bin?v=2");
+  const response = await fetch("./preview.bin?v=3");
   if (!response.ok) throw new Error("Missing preview");
   const data = new Uint8Array(await response.arrayBuffer());
   const plain = await crypto.subtle.decrypt(
@@ -27,37 +27,30 @@ async function openPreview(fragment) {
   const file = URL.createObjectURL(
     new Blob([php], { type: "application/octet-stream" }),
   );
-  $("#download").href = $("#file").href = file;
-  $("#how").onclick = () => $("#code").showModal();
-  $(".dismiss").onclick = () => $("#code").close();
+  $("#download").href = file;
   $(".brand").insertAdjacentHTML("afterbegin", post);
-  $("#result").insertAdjacentHTML("afterbegin", post);
   const domain = $("#domain");
   for (const name of Object.keys(pages))
-    domain.add(new Option("@" + name, name));
-  const intro = $(".pitch p").textContent;
-  const registration = () => !$("#fields").hidden;
+    domain.add(new Option("gonshik@" + name, name));
+  const signupHint = $("#mail-hint").textContent;
+  const intro = $("#notice").textContent;
   function showResult(show) {
+    const signup = !$("#fields").hidden;
     $("#start").hidden = show;
     $("#result").hidden = !show;
-    const signup = registration();
     $("#notice").textContent = show
       ? pages[domain.value]
-        ? "Кнопка откроет настоящую почту в новой вкладке."
-        : "Неизвестный домен. Кнопка не показывается."
-      : "Это демо. Аккаунт не создаётся, письмо не отправляется.";
-    $(".pitch p").textContent = show
-      ? pages[domain.value]
-        ? "Игрок может сразу открыть входящие и найти письмо."
-        : "Если сервис неизвестен, игрок увидит обычную подсказку без кнопки."
+        ? "Письмо не отправлялось. Кнопка откроет настоящую почту в новой вкладке."
+        : "Для неизвестного домена останется обычное сообщение без кнопки."
       : signup
         ? intro
-        : "Попробуйте восстановить пароль. Выберите почту игрока и нажмите «Готово».";
+        : "Выберите почту и нажмите «Готово». Письмо не отправляется.";
     if (show) {
       $("#message").textContent = signup
-        ? "Письмо со ссылкой для активации отправлено на адрес"
-        : "Если аккаунт существует, ссылка для восстановления придёт на адрес";
-      $("#email-sample").textContent = "gonshik@" + domain.value;
+        ? "На адрес " +
+          domain.selectedOptions[0].text +
+          " отправлено письмо со ссылкой для активации аккаунта."
+        : "Если адрес привязан к аккаунту, на почту придёт ссылка для восстановления пароля.";
       $("article").innerHTML = pages[domain.value];
       $("#result h2").focus({ preventScroll: true });
     } else domain.focus({ preventScroll: true });
@@ -65,43 +58,34 @@ async function openPreview(fragment) {
   $("#done").onclick = () => showResult(true);
   $("#back").onclick = () => showResult(false);
   $("#change").onclick = () => {
-    $("#fields").hidden = registration();
-    $("#start h2").textContent = registration()
+    const signup = $("#fields").hidden;
+    $("#fields").hidden = !signup;
+    $("#intro").hidden = !signup;
+    $("#mail-hint").textContent = signup
+      ? signupHint
+      : "Введите почту, указанную при регистрации.";
+    $("#start h2").textContent = signup
       ? "Регистрация"
       : "Восстановление пароля";
-    $("#change").textContent = registration()
-      ? "Восстановление пароля"
-      : "Регистрация";
+    $("#change").textContent = signup ? "Восстановление пароля" : "Регистрация";
     showResult(false);
+    $(".stage").scrollIntoView({ block: "nearest" });
   };
-  const system = matchMedia("(prefers-color-scheme: dark)");
-  let mode = "auto";
-  function theme() {
-    const resolved =
-      mode === "auto" ? (system.matches ? "dark" : "light") : mode;
-    document.documentElement.dataset.theme = resolved;
-    for (const icon of document.querySelectorAll("#theme [data-mode]"))
-      icon.toggleAttribute("hidden", icon.dataset.mode !== resolved);
-    for (const option of $("#themes").children)
-      option.setAttribute("aria-pressed", option.dataset.mode === mode);
-  }
-  for (const option of $("#themes").children)
-    option.onclick = () => {
-      mode = option.dataset.mode;
-      theme();
-      $("#themes").hidePopover();
-    };
-  system.onchange = theme;
-  theme();
-  window.addEventListener(
-    "scroll",
-    () =>
-      $(".sky").style.setProperty(
-        "--drift",
-        Math.min(140, scrollY * 0.5) + "px",
-      ),
-    { passive: true },
-  );
+  $("#how").onclick = (event) => {
+    event.preventDefault();
+    $("#install-php").scrollIntoView({ block: "start" });
+    $("#download").focus({ preventScroll: true });
+  };
+  $("#copy").onclick = async () => {
+    const code = $("pre");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      $("#copy").textContent = "Скопировано";
+    } catch {
+      getSelection().selectAllChildren(code);
+      $("#copy").textContent = "Скопируйте выделенный код";
+    }
+  };
 }
 window.addEventListener("hashchange", () => location.reload());
 openPreview(location.hash.slice(1)).catch(() => {

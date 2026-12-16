@@ -1,200 +1,321 @@
 #status {
   grid-row: 2;
+  text-align: center;
   align-self: center;
-  text-align: center;
 }
-h1 {
-  font-size: min(6.6vw, 86px);
-}
-.sample {
-  position: relative;
-  overflow: hidden;
-  padding: 28px 32px;
-  width: 100%;
-  border-radius: 26px;
-  background: var(--paper);
-  box-shadow:
-    0 20px 50px -12px #203b792b,
-    0 3px 6px #203b790d;
-}
-.sample::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 5px;
-  background: repeating-linear-gradient(
-    -55deg,
-    var(--blue) 0 13px,
-    transparent 13px 23px,
-    color-mix(in srgb, var(--blue) 45%, transparent) 23px 36px,
-    transparent 36px 46px
-  );
-}
-.sample h2 {
-  font-size: 27px;
-  letter-spacing: -0.04em;
-  margin: 0 0 14px;
-  text-align: center;
-}
-.line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--subtle);
-  padding: 10px 0;
-  color: var(--muted);
-  font-size: 15px;
-}
-.line b {
-  color: var(--ink);
-}
-.sample label {
+body {
   display: block;
-  color: var(--muted);
-  font-size: 14px;
-  margin: 17px 0 6px;
+  min-height: 100svh;
+  padding: 0 3% 26px;
+  background: linear-gradient(#c5e1ff, #eaf5ff 75%, #fff);
 }
-.mail {
+header,
+main,
+footer {
+  max-width: 1220px;
+  margin: auto;
+  width: 100%;
+}
+header {
+  height: 86px;
+}
+.brand b {
+  color: #dc550f;
+}
+.brand span {
+  color: #7087a6;
+}
+#how,
+#change,
+#back {
+  color: #2456bc;
+  font-weight: 700;
+  font-size: 15px;
+  min-height: 40px;
+}
+main {
+  display: block;
+  padding: 0;
+}
+.stage {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px #274a8021;
+}
+.guide {
+  background: #162b50;
+  color: white;
   display: flex;
   align-items: center;
-  padding: 0 14px;
-  background: var(--subtle);
-  border-radius: 11px;
-  font-weight: 700;
+  gap: 14px;
+  padding: 12px 24px;
+  font-size: 14px;
 }
-select {
+.guide b {
+  color: #ffda65;
+  font-weight: 800;
+}
+.site {
+  font:
+    13.33px Tahoma,
+    sans-serif;
+  color: #222;
+  text-align: center;
+}
+.track {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.content {
+  padding: 23px 30px 34px;
+  min-height: 321px;
+}
+.site h2 {
+  color: #444;
+  font:
+    400 22px/1.1 "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  margin: 0 0 7px;
+  letter-spacing: normal;
+}
+.site p {
+  margin: 0 0 10px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 302px 1.02fr;
+  gap: 6px;
+  align-items: center;
+  min-height: 35px;
+  font-size: 16px;
+}
+.row span,
+.row label {
+  text-align: right;
+  padding-right: 6px;
+}
+.row div,
+.row select {
+  box-sizing: border-box;
   font: inherit;
-  color: var(--ink);
-  background: transparent;
-  border: none;
-  height: 48px;
-  flex: 1;
+  width: 100%;
+  border: 1px solid #ccc;
+  padding: 0 3px;
+  height: 23px;
+  line-height: 21px;
+  text-align: left;
+  background: white;
+  color: #111;
   min-width: 0;
+}
+.row select {
   cursor: pointer;
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, #427600 50%) calc(100% - 17px)
+      center/6px 6px no-repeat,
+    linear-gradient(135deg, #427600 50%, transparent 50%) calc(100% - 11px)
+      center/6px 6px no-repeat;
+  border-color: #94af61;
 }
-option {
-  background: var(--paper);
-}
-select:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 1px;
+.row small {
+  font-size: 13px;
+  text-align: left;
+  color: #666;
 }
 #done {
-  width: 100%;
-  margin-top: 20px;
-  min-height: 50px;
-  border-radius: 14px;
-  font-weight: 750;
-  background: var(--blue);
-  color: var(--paper);
+  margin: 22px auto 0;
+  height: 40px;
+  width: 120px;
+  font-size: 16px;
+  background: #f4f4f4;
+  border: 2px outset #ddd;
 }
 #done:hover {
-  filter: brightness(0.93);
+  background: #e8f4d0;
 }
-#change,
-#back,
-#how {
-  font-weight: 750;
-  min-height: 44px;
-}
-#change {
-  margin: 10px 0 0;
-}
-#back,
-#how {
-  color: var(--blue);
-}
-#change:hover,
-#back:hover,
-#how:hover {
-  text-decoration: underline;
-}
-#notice {
-  font-size: 13px;
-  color: var(--muted);
-  text-align: center;
-  text-wrap: balance;
-}
-#result {
-  text-align: center;
-}
-#result .post {
-  width: 148px;
-  height: auto;
-}
-#result p {
-  margin: 0 0 6px;
-  text-wrap: balance;
-}
-#result h2:focus {
-  outline: none;
+#done:active {
+  border-style: inset;
 }
 #back {
-  margin: 14px auto 0;
-  font-size: 14px;
+  color: #468000;
+  text-decoration: underline;
+  font:
+    14px Tahoma,
+    sans-serif;
+  margin: 10px auto 0;
 }
-#code pre {
+.msg {
+  max-width: 450px;
+  margin: 18px auto 0;
+  font:
+    14px/1.5 Arial,
+    sans-serif;
+  text-align: left;
+  background: #efefef;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #0001;
+}
+.msg p:last-child {
+  margin: 14px 0 0;
+  color: #555;
+  font-size: 13px;
+}
+.msg a {
+  display: inline-flex;
+}
+.bottom {
+  padding: 6px;
+  border-top: 1px dotted #bbb;
+}
+.scenario {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 10px 6px;
+}
+#install-php {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 7%;
+  padding: 38px 4%;
+  margin: 16px auto 34px;
+  border-radius: 20px;
+  background: white;
+}
+#install-php h2 {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+#install-php p {
+  margin: 12px 0 20px;
+  color: var(--muted);
+}
+#download {
+  width: fit-content;
+}
+.codebox {
+  background: #142644;
+  color: #fff;
+  border-radius: 14px;
+  padding: 12px 18px 22px;
+}
+#copy {
+  margin-left: auto;
+  font-size: 13px;
+  min-height: 32px;
+  color: #b9daff;
+}
+.codebox pre {
+  padding: 0;
+  background: none;
+  margin: 8px 0 0;
+  font: 14px/1.7 monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.tip {
   font-size: 14px;
 }
-#code .dismiss {
-  font-size: 24px;
+#how:hover,
+#change:hover,
+#copy:hover {
+  text-decoration: underline;
 }
-@media (max-width: 740px) {
-  h1 {
-    font-size: clamp(39px, 12vw, 65px);
+select:focus-visible {
+  outline: 3px solid #2555eb;
+  outline-offset: 3px;
+}
+@media (max-width: 850px) {
+  .row {
+    grid-template-columns: 1fr 240px 1fr;
   }
-  .pitch {
-    display: contents;
+  #install-php {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
-  .pitch p {
-    grid-row: 2;
+  header {
+    height: 74px;
   }
-  .actions {
-    grid-row: 4;
-    margin: 0;
+  .brand {
+    font-size: 18px;
   }
-  main {
-    gap: 17px;
-    text-align: center;
+}
+@media (max-width: 680px) {
+  header {
+    height: auto;
+    min-height: 66px;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 10px 2px;
   }
-  .sample {
-    padding: 21px;
-    text-align: left;
+  .brand {
+    font-size: clamp(15px, 4.7vw, 21px);
   }
-  .sample h2 {
-    font-size: 23px;
-    margin-bottom: 8px;
+  #how {
+    font-size: 13px;
+    min-height: 28px;
   }
-  .line {
-    padding: 7px 0;
+  .track {
+    height: 44vw;
+    object-fit: cover;
+    object-position: left;
+  }
+  .guide {
+    font-size: 12px;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .content {
+    padding: 18px 14px;
+  }
+  .row {
+    grid-template-columns: auto 1fr;
+    gap: 4px;
     font-size: 14px;
+    margin: 10px 0;
   }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  #result .left {
-    transform-origin: 60px 75px;
-    --beat: -29deg;
+  .row div,
+  .row select {
+    height: 32px;
+    line-height: 30px;
   }
-  #result .right {
-    transform-origin: 160px 70px;
-    --beat: 29deg;
+  .row small {
+    grid-column: 1/-1;
+    font-size: 12px;
   }
-  #result :is(.left, .right) {
-    animation: wings 4.8s ease-in-out infinite;
+  .row span,
+  .row label {
+    min-width: 108px;
+    padding: 0;
   }
-  @keyframes wings {
-    0%,
-    12%,
-    24%,
-    100% {
-      transform: rotate(0);
-    }
-    6%,
-    18% {
-      transform: rotate(var(--beat));
-    }
+  #done {
+    margin-top: 14px;
+  }
+  .scenario {
+    flex-direction: column;
+    font-size: 13px;
+  }
+  #install-php {
+    padding: 22px 16px;
+  }
+  #install-php h2 {
+    font-size: 24px;
+  }
+  #install-php > div {
+    min-width: 0;
+  }
+  .codebox pre {
+    padding: 0;
+    background: none;
+    font-size: 12px;
   }
 }
