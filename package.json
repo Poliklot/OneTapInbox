@@ -23,7 +23,8 @@
   "scripts": {
     "test": "node --test",
     "start": "node server.js",
-    "icons": "node demo/icons.js"
+    "icons": "node demo/icons.js",
+    "guide": "node install/build.js"
   },
   "homepage": "https://poliklot.github.io/OneTapInbox/",
   "keywords": [
@@ -47,5 +48,9 @@
   "author": "Igor Mayorov (https://poliklot.ru/)",
   "bugs": {
     "url": "https://github.com/Poliklot/OneTapInbox/issues"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "shiki": "4.6.1"
   }
 }

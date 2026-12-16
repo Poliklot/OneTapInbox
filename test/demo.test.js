@@ -64,12 +64,19 @@ test("both installation guides link directly to every translated example", async
       .filter((match) => match[1] === lang)
       .map((match) => match[2]);
     assert.deepEqual(stacks.sort(), Object.keys(examples).sort());
-    for (const example of Object.values(examples)) {
-      assert.ok(example[lang]);
-      assert.match(
-        example.code,
-        example.npm ? /onetapinbox\/element/ : /onetapinbox\/src\/element\.js/,
-      );
-    }
   }
+});
+
+test("installation examples are formatted and highlighted before deployment", async () => {
+  const { renderExamples } = await import("../install/build.js");
+  const html = await readFile(
+    new URL("../install/index.html", import.meta.url),
+    "utf8",
+  );
+  const rendered = html
+    .split("<!-- examples -->")[1]
+    .split("<!-- end examples -->")[0]
+    .trim();
+  assert.equal(rendered, await renderExamples(), "Run npm run guide");
+  assert.doesNotMatch(html, /<details/);
 });

@@ -30,8 +30,8 @@
             : "light";
     </script>
     <link rel="stylesheet" href="../demo/style.css?v=install1" />
-    <link rel="stylesheet" href="./install.css" />
-    <script type="module" src="./install.js"></script>
+    <link rel="stylesheet" href="./install.css?v=2" />
+    <script type="module" src="./install.js?v=2"></script>
   </head>
   <body>
     <div class="sky" aria-hidden="true"></div>
@@ -91,52 +91,165 @@
       <h1 data-t="title">Install OneTapInbox</h1>
       <p data-t="intro"></p>
       <div class="workspace">
-        <div id="stacks" role="group"></div>
+        <div id="stacks" role="navigation"></div>
         <article>
-          <h2 id="platform"></h2>
-          <p id="setup"></p>
-          <a
-            class="download"
-            href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.5.1/OneTapInbox-0.5.1.zip"
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
-            ><span data-t="zip"></span
-          ></a>
-          <div id="command" class="codebox">
-            <code>npm install onetapinbox</code
-            ><button type="button" data-t="copy"></button>
-          </div>
-          <p id="instructions"></p>
-          <div class="codebox">
-            <div class="filename">
-              <span></span><button type="button" data-t="copy"></button>
+          <section id="basics">
+            <h2><a href="#basics" data-t="basics">Getting started</a></h2>
+            <div class="overview">
+              <div>
+                <h3 data-t="what"></h3>
+                <p data-t="answer"></p>
+                <h3 data-t="method"></h3>
+                <p data-t="choose"></p>
+                <h3 data-t="other"></h3>
+                <p data-t="generic"></p>
+              </div>
+              <aside>
+                <one-tap-inbox
+                  email="hello@gmail.com"
+                  address="masked"
+                ></one-tap-inbox>
+                <a href="../#builder" class="guide-link" data-site
+                  ><span data-t="builder"></span
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+                ></a>
+              </aside>
             </div>
-            <pre tabindex="0"><code id="snippet"></code></pre>
-          </div>
-          <details>
-            <summary data-t="privacy"></summary>
+            <h3 data-t="privacy"></h3>
             <p data-t="safety"></p>
-          </details>
-          <details>
-            <summary data-t="test"></summary>
+            <h3 data-t="test"></h3>
             <p data-t="check"></p>
-          </details>
-          <details>
-            <summary data-t="other"></summary>
-            <p data-t="generic"></p>
-          </details>
+          </section>
+          <section id="local">
+            <h2><a href="#local" data-t="local">Self-hosting</a></h2>
+            <p data-t="hosting"></p>
+            <a
+              class="download"
+              href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.5.1/OneTapInbox-0.5.1.zip"
+              data-t="zip"
+            ></a>
+          </section>
+          <!-- prettier-ignore-start -->
+          <!-- examples -->
+<section id="html"><h2><a href="#html">HTML</a></h2><p data-t="html"></p><div class="codebox"><div class="filename"><span>sent.html</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">script</span></span>
+<span class="line"><span style="color:#B392F0">  type</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"module"</span></span>
+<span class="line"><span style="color:#B392F0">  referrerpolicy</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"no-referrer"</span></span>
+<span class="line"><span style="color:#B392F0">  src</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"https://cdn.jsdelivr.net/npm/onetapinbox@0.5.1/src/element.js"</span></span>
+<span class="line"><span style="color:#E1E4E8">>&#x3C;/</span><span style="color:#85E89D">script</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">one-tap-inbox</span></span>
+<span class="line"><span style="color:#B392F0">  email</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"hello@gmail.com"</span></span>
+<span class="line"><span style="color:#B392F0">  address</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"masked"</span></span>
+<span class="line"><span style="color:#E1E4E8">>&#x3C;/</span><span style="color:#85E89D">one-tap-inbox</span><span style="color:#E1E4E8">></span></span></code></pre></div></section>
+<section id="php"><h2><a href="#php">PHP</a></h2><p data-t="php"></p><div class="codebox"><div class="filename"><span>sent.php</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#F97583">&#x3C;</span><span style="color:#79B8FF">script</span></span>
+<span class="line"><span style="color:#79B8FF">  type</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"module"</span></span>
+<span class="line"><span style="color:#79B8FF">  referrerpolicy</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"no-referrer"</span></span>
+<span class="line"><span style="color:#79B8FF">  src</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"https://cdn.jsdelivr.net/npm/onetapinbox@0.5.1/src/element.js"</span></span>
+<span class="line"><span style="color:#F97583">>&#x3C;/</span><span style="color:#79B8FF">script</span><span style="color:#F97583">></span></span>
+<span class="line"><span style="color:#F97583">&#x3C;</span><span style="color:#79B8FF">one</span><span style="color:#F97583">-</span><span style="color:#79B8FF">tap</span><span style="color:#F97583">-</span><span style="color:#79B8FF">inbox</span></span>
+<span class="line"><span style="color:#79B8FF">  email</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"&#x3C;?= htmlspecialchars(</span><span style="color:#E1E4E8">$email</span><span style="color:#9ECBFF">, ENT_QUOTES, 'UTF-8') ?>"</span></span>
+<span class="line"><span style="color:#79B8FF">  address</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"masked"</span></span>
+<span class="line"><span style="color:#F97583">>&#x3C;/</span><span style="color:#79B8FF">one</span><span style="color:#F97583">-</span><span style="color:#79B8FF">tap</span><span style="color:#F97583">-</span><span style="color:#79B8FF">inbox</span><span style="color:#F97583">></span></span></code></pre></div></section>
+<section id="go"><h2><a href="#go">Go</a></h2><p data-t="go"></p><div class="codebox"><div class="filename"><span>inbox.go</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#F97583">package</span><span style="color:#B392F0"> main</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> (</span></span>
+<span class="line"><span style="color:#9ECBFF">	"</span><span style="color:#B392F0">html/template</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#9ECBFF">	"</span><span style="color:#B392F0">io</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> inboxHTML</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> `&#x3C;script</span></span>
+<span class="line"><span style="color:#9ECBFF">  type="module"</span></span>
+<span class="line"><span style="color:#9ECBFF">  referrerpolicy="no-referrer"</span></span>
+<span class="line"><span style="color:#9ECBFF">  src="https://cdn.jsdelivr.net/npm/onetapinbox@0.5.1/src/element.js"</span></span>
+<span class="line"><span style="color:#9ECBFF">>&#x3C;/script></span></span>
+<span class="line"><span style="color:#9ECBFF">&#x3C;one-tap-inbox</span></span>
+<span class="line"><span style="color:#9ECBFF">  email="{{ . }}"</span></span>
+<span class="line"><span style="color:#9ECBFF">  address="masked"</span></span>
+<span class="line"><span style="color:#9ECBFF">>&#x3C;/one-tap-inbox>`</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">var</span><span style="color:#E1E4E8"> inbox </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> template.</span><span style="color:#B392F0">Must</span><span style="color:#E1E4E8">(</span></span>
+<span class="line"><span style="color:#E1E4E8">	template.</span><span style="color:#B392F0">New</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"inbox"</span><span style="color:#E1E4E8">).</span><span style="color:#B392F0">Parse</span><span style="color:#E1E4E8">(inboxHTML),</span></span>
+<span class="line"><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">func</span><span style="color:#B392F0"> renderInbox</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">w</span><span style="color:#B392F0"> io</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">Writer</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">email</span><span style="color:#F97583"> string</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">error</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">	return</span><span style="color:#E1E4E8"> inbox.</span><span style="color:#B392F0">Execute</span><span style="color:#E1E4E8">(w, email)</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div></section>
+<section id="next"><h2><a href="#next">Next.js</a></h2><p data-t="next"></p><div class="codebox"><div class="filename"><span data-t="terminal">Terminal</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> onetapinbox</span></span></code></pre></div>
+<p data-t="nextConfig"></p>
+<div class="codebox"><div class="filename"><span>next.config.mjs</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { cpSync } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> "node:fs"</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">cpSync</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"node_modules/onetapinbox/src"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"public/onetapinbox"</span><span style="color:#E1E4E8">, {</span></span>
+<span class="line"><span style="color:#E1E4E8">  recursive: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">export</span><span style="color:#F97583"> default</span><span style="color:#E1E4E8"> {};</span></span></code></pre></div>
+<p data-t="nextComponent"></p>
+<div class="codebox"><div class="filename"><span>app/Inbox.tsx</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> Script </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> "next/script"</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { createElement } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> "react"</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">export</span><span style="color:#F97583"> default</span><span style="color:#F97583"> function</span><span style="color:#B392F0"> Inbox</span><span style="color:#E1E4E8">({ </span><span style="color:#FFAB70">email</span><span style="color:#E1E4E8"> }</span><span style="color:#F97583">:</span><span style="color:#E1E4E8"> { </span><span style="color:#FFAB70">email</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> string</span><span style="color:#E1E4E8"> }) {</span></span>
+<span class="line"><span style="color:#F97583">  return</span><span style="color:#E1E4E8"> (</span></span>
+<span class="line"><span style="color:#E1E4E8">    &#x3C;></span></span>
+<span class="line"><span style="color:#E1E4E8">      &#x3C;</span><span style="color:#79B8FF">Script</span><span style="color:#B392F0"> type</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"module"</span><span style="color:#B392F0"> src</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"/onetapinbox/element.js"</span><span style="color:#E1E4E8"> /></span></span>
+<span class="line"><span style="color:#E1E4E8">      {</span><span style="color:#B392F0">createElement</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"one-tap-inbox"</span><span style="color:#E1E4E8">, {</span></span>
+<span class="line"><span style="color:#E1E4E8">        email,</span></span>
+<span class="line"><span style="color:#E1E4E8">        address: </span><span style="color:#9ECBFF">"masked"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">      })}</span></span>
+<span class="line"><span style="color:#E1E4E8">    &#x3C;/></span></span>
+<span class="line"><span style="color:#E1E4E8">  );</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div></section>
+<section id="npm"><h2><a href="#npm">JavaScript</a></h2><p data-t="npm"></p><div class="codebox"><div class="filename"><span data-t="terminal">Terminal</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> onetapinbox</span></span></code></pre></div>
+<div class="codebox"><div class="filename"><span>inbox.js</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#9ECBFF"> "onetapinbox/element"</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">export</span><span style="color:#F97583"> function</span><span style="color:#B392F0"> showInbox</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">email</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> box</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> document.</span><span style="color:#B392F0">createElement</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"one-tap-inbox"</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  box.</span><span style="color:#B392F0">setAttribute</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"email"</span><span style="color:#E1E4E8">, email);</span></span>
+<span class="line"><span style="color:#E1E4E8">  box.</span><span style="color:#B392F0">setAttribute</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"address"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"masked"</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  document.</span><span style="color:#B392F0">querySelector</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"#inbox"</span><span style="color:#E1E4E8">).</span><span style="color:#B392F0">replaceChildren</span><span style="color:#E1E4E8">(box);</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div></section>
+<section id="react"><h2><a href="#react">React</a></h2><p data-t="react"></p><div class="codebox"><div class="filename"><span data-t="terminal">Terminal</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> onetapinbox</span></span></code></pre></div>
+<div class="codebox"><div class="filename"><span>Inbox.jsx</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#9ECBFF"> "onetapinbox/element"</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">export</span><span style="color:#F97583"> default</span><span style="color:#F97583"> function</span><span style="color:#B392F0"> Inbox</span><span style="color:#E1E4E8">({ </span><span style="color:#FFAB70">email</span><span style="color:#E1E4E8"> }) {</span></span>
+<span class="line"><span style="color:#F97583">  return</span><span style="color:#E1E4E8"> &#x3C;</span><span style="color:#79B8FF">one-tap-inbox</span><span style="color:#B392F0"> email</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">{email} </span><span style="color:#B392F0">address</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"masked"</span><span style="color:#E1E4E8"> />;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div></section>
+<section id="vue"><h2><a href="#vue">Vue 3</a></h2><p data-t="vue"></p><div class="codebox"><div class="filename"><span data-t="terminal">Terminal</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> onetapinbox</span></span></code></pre></div>
+<div class="codebox"><div class="filename"><span>Inbox.vue</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">script</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { h } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> "vue"</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">import</span><span style="color:#9ECBFF"> "onetapinbox/element"</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">export</span><span style="color:#F97583"> default</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">  props: { email: { type: String, required: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> } },</span></span>
+<span class="line"><span style="color:#B392F0">  render</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#B392F0"> h</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"one-tap-inbox"</span><span style="color:#E1E4E8">, {</span></span>
+<span class="line"><span style="color:#E1E4E8">      email: </span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">.email,</span></span>
+<span class="line"><span style="color:#E1E4E8">      address: </span><span style="color:#9ECBFF">"masked"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">    });</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#E1E4E8">};</span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">script</span><span style="color:#E1E4E8">></span></span></code></pre></div></section>
+<section id="django"><h2><a href="#django">Django</a></h2><p data-t="django"></p><div class="codebox"><div class="filename"><span>templates/sent.html</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#E1E4E8">&#x3C;script</span></span>
+<span class="line"><span style="color:#E1E4E8">  type="module"</span></span>
+<span class="line"><span style="color:#E1E4E8">  referrerpolicy="no-referrer"</span></span>
+<span class="line"><span style="color:#E1E4E8">  src="https://cdn.jsdelivr.net/npm/onetapinbox@0.5.1/src/element.js"</span></span>
+<span class="line"><span style="color:#E1E4E8">>&#x3C;/script></span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;one-tap-inbox</span></span>
+<span class="line"><span style="color:#E1E4E8">  email="</span><span style="color:#FFAB70">{{ </span><span style="color:#E1E4E8">email</span><span style="color:#FFAB70"> }}</span><span style="color:#E1E4E8">"</span></span>
+<span class="line"><span style="color:#E1E4E8">  address="masked"</span></span>
+<span class="line"><span style="color:#E1E4E8">>&#x3C;/one-tap-inbox></span></span></code></pre></div></section>
+<section id="laravel"><h2><a href="#laravel">Laravel</a></h2><p data-t="laravel"></p><div class="codebox"><div class="filename"><span data-t="terminal">Terminal</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> onetapinbox</span></span></code></pre></div>
+<p data-t="laravelImport"></p>
+<div class="codebox"><div class="filename"><span>resources/js/app.js</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#9ECBFF"> "onetapinbox/element"</span><span style="color:#E1E4E8">;</span></span></code></pre></div>
+<p data-t="laravelView"></p>
+<div class="codebox"><div class="filename"><span>resources/views/sent.blade.php</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">one-tap-inbox</span></span>
+<span class="line"><span style="color:#B392F0">  email</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">{{</span><span style="color:#E1E4E8"> $email</span><span style="color:#79B8FF"> }}</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#B392F0">  address</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"masked"</span></span>
+<span class="line"><span style="color:#E1E4E8">>&#x3C;/</span><span style="color:#85E89D">one-tap-inbox</span><span style="color:#E1E4E8">></span></span></code></pre></div>
+<p data-t="laravelBuild"></p>
+<div class="codebox"><div class="filename"><span data-t="terminal">Terminal</span><button type="button" data-t="copy">Copy</button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> build</span></span></code></pre></div></section>
+<!-- end examples -->
+          <!-- prettier-ignore-end -->
         </article>
-        <aside>
-          <one-tap-inbox
-            email="hello@gmail.com"
-            address="masked"
-          ></one-tap-inbox>
-          <a href="../#builder" class="guide-link" data-site
-            ><span data-t="builder"></span
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 12h16m-6-6 6 6-6 6" /></svg
-          ></a>
-        </aside>
       </div>
     </main>
     <footer>
