@@ -1,10 +1,36 @@
 # OneTapInbox
 
-[Конструктор виджета](https://poliklot.github.io/OneTapInbox/?lang=ru#builder) · [Попробовать в браузере](https://poliklot.github.io/OneTapInbox/?lang=ru)
+[![npm](https://img.shields.io/npm/v/onetapinbox)](https://www.npmjs.com/package/onetapinbox) [![ISC](https://img.shields.io/npm/l/onetapinbox)](https://github.com/Poliklot/OneTapInbox/blob/main/LICENSE) [![Zero dependencies](https://img.shields.io/badge/dependencies-0-168158)](https://github.com/Poliklot/OneTapInbox/blob/main/package.json) [![41 providers](https://img.shields.io/badge/providers-41-2555eb)](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js)
 
-После регистрации, сброса пароля или отправки ссылки для входа покажите человеку кнопку «Открыть почту». Виджет знает 366 доменов 41 почтового сервиса. Определение работает в браузере без запросов к серверу. Нет регистрации, тарифов, аналитики и внешних зависимостей.
+После регистрации покажите человеку кнопку **«Открыть Gmail»**, если он указал адрес на gmail.com. Для других адресов OneTapInbox подберёт нужную почту. Так можно сразу перейти во входящие за ссылкой для входа или сброса пароля.
+
+[Попробовать](https://poliklot.github.io/OneTapInbox/?lang=ru) · [Настроить виджет](https://poliklot.github.io/OneTapInbox/?lang=ru#builder) · [npm](https://www.npmjs.com/package/onetapinbox) · [English](https://github.com/Poliklot/OneTapInbox#readme)
+
+[![Сайт отправляет письмо на Gmail. Человек нажимает «Открыть Gmail» и переходит во входящие.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-ru.png)](https://poliklot.github.io/OneTapInbox/?lang=ru)
+
+OneTapInbox определяет сервис в браузере по 366 доменам. Письмо отправляет ваш сайт. Виджет не читает почту и не требует ключей API.
 
 Проект [Игоря Майорова / Poliklot](https://poliklot.ru/).
+
+## Быстрый старт
+
+Добавьте виджет на страницу, которую человек видит после отправки письма. Замените адрес в примере на адрес получателя.
+
+```html
+<script type="module" referrerpolicy="no-referrer"
+  src="https://poliklot.github.io/OneTapInbox/src/element.js"></script>
+<one-tap-inbox email="hello@gmail.com" lang="ru"></one-tap-inbox>
+```
+
+С npm установите пакет и импортируйте компонент в клиентском коде. Оставьте тот же тег `<one-tap-inbox>` без внешнего скрипта.
+
+```sh
+npm install onetapinbox
+```
+
+```js
+import 'onetapinbox/element'
+```
 
 ## Настроить под свой сайт
 
@@ -23,15 +49,7 @@
 
 Сервис определяется по точному совпадению домена. Иногда сначала открывается страница входа или портал провайдера. Списки дополнительных доменов публикуют [Fastmail](https://www.fastmail.help/hc/en-us/articles/6239365719055-What-domains-can-I-use-with-Fastmail), [mail.com](https://www.mail.com/mail/domains/) и [Tuta](https://tuta.com/support/general).
 
-## Готовый виджет для сайта
-
-Вставьте этот HTML на страницу подтверждения **после отправки письма вашим сервисом**. Ниже описано, что передать в атрибут email. Виджет открывает почту, сам он писем не отправляет.
-
-```html
-<script type="module" referrerpolicy="no-referrer"
-  src="https://poliklot.github.io/OneTapInbox/src/element.js"></script>
-<one-tap-inbox email="hello@gmail.com" lang="ru"></one-tap-inbox>
-```
+## Параметры виджета
 
 Атрибут `compact` оставит только кнопки. Язык задаётся через `lang="ru"` или `lang="en"`. Для корпоративных адресов результат определения по MX можно передать в `provider-id`. Меняйте адрес через `element.setAttribute('email', recipient)`, чтобы не вставлять пользовательский ввод в HTML. Цвета задаются на элементе через `--oti-accent`, `--oti-ink`, `--oti-surface` и `--oti-text`.
 
@@ -50,7 +68,7 @@
 
 Встроенный виджет запрашивает только [логотип выбранного сервиса](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) с хостинга скрипта. В примере это GitHub Pages. В пути к изображению виден сервис, адрес в запрос не попадает. Для неизвестного домена или при `no-logo` запросов за картинками нет. Общий файл используется только на демо. Знаки принадлежат их владельцам.
 
-Для автономной установки скопируйте папку src вместе с `icons/` на свой сервер и укажите путь к element.js. Файл демо `logos.svg` можно пропустить. При использовании сборщика установите `onetapinbox` и подключите `import 'onetapinbox/element'` в браузере вместо тега script.
+Для автономной установки скопируйте папку src вместе с `icons/` на свой сервер и укажите путь к element.js. Файл демо `logos.svg` можно пропустить.
 
 ## Попробовать
 

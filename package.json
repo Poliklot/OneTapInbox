@@ -1,7 +1,7 @@
 {
   "name": "onetapinbox",
-  "version": "0.5.0",
-  "description": "Open the right inbox after sign-up or password reset. Local detection and optional self-hosted MX lookup.",
+  "version": "0.5.1",
+  "description": "A one-tap inbox button for email verification, password resets and magic links. Detects the mail provider locally, with no runtime dependencies.",
   "type": "module",
   "license": "ISC",
   "repository": {
@@ -29,9 +29,23 @@
   "keywords": [
     "email",
     "inbox",
+    "email-verification",
+    "password-reset",
     "magic-link",
+    "webmail",
+    "web-component",
+    "javascript",
+    "email-provider",
+    "widget",
+    "passwordless",
+    "zero-dependencies",
     "verification",
-    "webmail"
+    "gmail",
+    "outlook",
+    "mx-lookup"
   ],
-  "author": "Igor Mayorov (https://poliklot.ru/)"
+  "author": "Igor Mayorov (https://poliklot.ru/)",
+  "bugs": {
+    "url": "https://github.com/Poliklot/OneTapInbox/issues"
+  }
 }

@@ -109,7 +109,7 @@ const messages = {
     manual: "Copy the selected text",
   },
   ru: {
-    author: "Проект Игоря Майорова",
+    author: "Игорь Майоров",
     first: "В почту",
     second: "в один тап.",
     intro:

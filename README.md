@@ -1,10 +1,36 @@
 # OneTapInbox
 
-[Widget builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder) · [Live demo](https://poliklot.github.io/OneTapInbox/?lang=en) · [По-русски](https://github.com/Poliklot/OneTapInbox/blob/main/README.ru.md)
+[![npm](https://img.shields.io/npm/v/onetapinbox)](https://www.npmjs.com/package/onetapinbox) [![ISC](https://img.shields.io/npm/l/onetapinbox)](https://github.com/Poliklot/OneTapInbox/blob/main/LICENSE) [![Zero dependencies](https://img.shields.io/badge/dependencies-0-168158)](https://github.com/Poliklot/OneTapInbox/blob/main/package.json) [![41 providers](https://img.shields.io/badge/providers-41-2555eb)](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js)
 
-Give people a shortcut to their inbox after sign-up, a password reset or a magic link. The browser recognizes 366 domains across 41 providers without making a network request. No runtime dependencies, tracking, API keys or subscription.
+Give people an **Open Gmail** button right after they sign up with a Gmail address. OneTapInbox picks the right inbox for each address so users can find a verification email, magic link or password reset without hunting for their mail app.
+
+[Live demo](https://poliklot.github.io/OneTapInbox/?lang=en) · [Widget builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder) · [npm](https://www.npmjs.com/package/onetapinbox) · [По-русски](https://github.com/Poliklot/OneTapInbox/blob/main/README.ru.md)
+
+[![Your site sends a verification email. The user taps Open Gmail and reaches their inbox.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-en.png)](https://poliklot.github.io/OneTapInbox/?lang=en)
+
+Your site sends the email. OneTapInbox matches 366 domains locally in the browser. It never reads mail and needs no API keys.
 
 Created by [Igor Mayorov / Poliklot](https://poliklot.ru/en/).
+
+## Quick start
+
+Add the widget to the page users see after you send the email. Replace the sample address with the recipient’s address.
+
+```html
+<script type="module" referrerpolicy="no-referrer"
+  src="https://poliklot.github.io/OneTapInbox/src/element.js"></script>
+<one-tap-inbox email="hello@gmail.com" lang="en"></one-tap-inbox>
+```
+
+Using npm? Install the package and import the component in your client code. Keep the same `<one-tap-inbox>` tag and omit the hosted script.
+
+```sh
+npm install onetapinbox
+```
+
+```js
+import 'onetapinbox/element'
+```
 
 ## Customize your widget
 
@@ -23,15 +49,7 @@ The demo follows the browser language and system theme. To share a particular vi
 
 The directory matches exact domains. Some providers open a sign-in page or web portal first. Availability of native links depends on the provider and platform. Domain aliases include the lists published by [Fastmail](https://www.fastmail.help/hc/en-us/articles/6239365719055-What-domains-can-I-use-with-Fastmail), [mail.com](https://www.mail.com/mail/domains/) and [Tuta](https://tuta.com/support/general).
 
-## Embed the widget
-
-Paste this into the confirmation page **after your service sends the email**. Choose what to pass in the email attribute as described below. The widget opens the inbox and never sends mail itself.
-
-```html
-<script type="module" referrerpolicy="no-referrer"
-  src="https://poliklot.github.io/OneTapInbox/src/element.js"></script>
-<one-tap-inbox email="hello@gmail.com" lang="en"></one-tap-inbox>
-```
+## Widget options
 
 Add the `compact` attribute for buttons only. Set `lang="ru"` for Russian. An optional `provider-id` supplies the result of your own MX lookup. For dynamic data, use `element.setAttribute('email', recipient)` to avoid interpolating addresses into markup. Customize `--oti-accent`, `--oti-ink`, `--oti-surface` and `--oti-text` on the element.
 
@@ -50,7 +68,7 @@ These settings control the display. A full email in HTML remains readable in the
 
 The embedded widget requests only the selected [service mark](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) from the script host (GitHub Pages in this example). The image path identifies the service but contains no address. Unknown providers and `no-logo` make no icon request. Only the demo uses the shared sheet. Marks belong to their respective owners.
 
-To self-host, serve the contents of src/ including `icons/` and point the script at your own element.js. You can omit the demo file `logos.svg`. With a bundler, install `onetapinbox` and use `import 'onetapinbox/element'` in the browser instead of the hosted script. The main entry point remains safe to import on the server.
+To self-host, serve the contents of src/ including `icons/` and point the script at your own element.js. You can omit the demo file `logos.svg`. The main entry point remains safe to import on the server.
 
 ## Try it locally
 
