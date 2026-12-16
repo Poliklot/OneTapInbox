@@ -86,3 +86,59 @@ test("MX priority, boundary matching, null and error handling", async () => {
     /timeout/,
   );
 });
+
+test("all provider names are localized independently of the address", () => {
+  for (const [domain, en, ru] of [
+    ["rambler.ru", "Rambler Mail", "Рамблер Почта"],
+    ["ya.ru", "Yandex Mail", "Яндекс Почта"],
+    ["vk.com", "VK Mail", "VK Почта"],
+    ["xmail.ru", "Mail.ru", "Mail.ru Почта"],
+  ]) {
+    const email = "hi@" + domain;
+    const base = getInbox({ email });
+    assert.equal(base.name, en);
+    assert.equal(getInbox({ email, lang: "en-US" }).name, en);
+    assert.deepEqual(getInbox({ email, lang: "ru-RU" }), { ...base, name: ru });
+  }
+  assert.equal(
+    getInbox({ email: "hi@example.org", providerId: "rambler", lang: "en" })
+      .name,
+    "Rambler Mail",
+  );
+  for (const p of providers)
+    assert.doesNotMatch(p.name, /\p{Script=Cyrillic}/u);
+});
+
+test("domains with shared or regional mailboxes use the correct destination", () => {
+  for (const [domain, host] of [
+    ["fastmail.fm", "app.fastmail.com"],
+    ["email.com", "www.mail.com"],
+    ["protonmail.ch", "mail.proton.me"],
+    ["tutanota.com", "app.tuta.com"],
+    ["gmx.de", "www.gmx.net"],
+    ["gmx.com", "www.gmx.com"],
+    ["126.com", "mail.126.com"],
+    ["yeah.net", "mail.yeah.net"],
+    ["yahoo.co.jp", "mail.yahoo.co.jp"],
+    ["naver.com", "mail.naver.com"],
+  ]) {
+    assert.equal(
+      new URL(getInbox({ email: "demo@" + domain }).webUrl).hostname,
+      host,
+    );
+    assert.equal(getInbox({ email: "demo@sub." + domain }), null);
+  }
+});
+
+test("catalog IDs and web aliases are unambiguous", () => {
+  assert.equal(new Set(providers.map((p) => p.id)).size, providers.length);
+  for (const p of providers) {
+    for (const domain of Object.keys(p.webByDomain ?? {}))
+      assert.ok(p.domains.includes(domain));
+    for (const domain of p.domains) {
+      const info = getInbox({ email: "demo@" + domain, target: "web" });
+      assert.equal(info.appUrl, null);
+      assert(!info.webUrl.includes("demo@"));
+    }
+  }
+});

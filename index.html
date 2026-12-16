@@ -11,7 +11,7 @@
       name="description"
       content="Try a ready-to-use email confirmation widget. OneTapInbox opens the right inbox after sign-up or a password reset. A free project by Igor Mayorov."
     />
-    <link rel="icon" href="./demo/mark.svg?v=0.2.0" />
+    <link rel="icon" href="./demo/mark.svg?v=0.3.0" />
     <link
       rel="preload"
       href="./demo/fonts/manrope-cyrillic-wght-normal.woff2"
@@ -19,8 +19,18 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./demo/style.css?v=0.2.0" />
-    <script type="module" src="./demo/demo.js?v=0.2.0-2"></script>
+    <link rel="stylesheet" href="./demo/style.css?v=0.3.0" />
+    <script type="importmap">
+      {
+        "imports": {
+          "./src/index.js": "./src/index.js?v=0.3.0",
+          "./src/providers.js": "./src/providers.js?v=0.3.0",
+          "./src/element.js": "./src/element.js?v=0.3.0",
+          "./demo/builder.js": "./demo/builder.js?v=0.3.0"
+        }
+      }
+    </script>
+    <script type="module" src="./demo/demo.js?v=0.3.0"></script>
   </head>
   <body>
     <div class="sky" aria-hidden="true">
@@ -45,7 +55,12 @@
     <header>
       <div class="identity">
         <div class="brand">
-          <img src="./demo/mark.svg?v=0.2.0" width="44" height="44" alt="" />OneTapInbox
+          <img
+            src="./demo/mark.svg?v=0.3.0"
+            width="44"
+            height="44"
+            alt=""
+          />OneTapInbox
         </div>
         <a
           class="by"
@@ -96,9 +111,11 @@
         <div class="actions">
           <button id="get" class="primary" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16" />
+              <path d="M3 7h3m6 0h9M3 17h9m6 0h3" />
+              <circle cx="9" cy="7" r="3" />
+              <circle cx="15" cy="17" r="3" />
             </svg>
-            <span data-t="get">Get the widget</span>
+            <span data-t="get">Customize widget</span>
           </button>
           <button id="install" type="button">
             <code>npm i onetapinbox</code>
@@ -157,6 +174,12 @@
         <p id="hint" data-t="hint">
           Pick a service or edit the address. No mail is sent.
         </p>
+        <button id="browse" type="button">
+          <span></span
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </button>
         <noscript>Enable JavaScript to try OneTapInbox.</noscript>
       </section>
     </main>
@@ -178,52 +201,137 @@
         ><span data-t="privacy">Your address stays in your browser</span></span
       >
     </footer>
-    <dialog aria-labelledby="modal-heading">
+    <dialog id="directory" aria-labelledby="directory-title">
       <div class="top">
-        <h2 id="modal-heading" data-t="modal">Add to your site</h2>
-        <button id="close" type="button" aria-label="Close">
+        <h2 id="directory-title" data-t="directory">Mail services</h2>
+        <button class="dismiss" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M6 18 18 6" />
+          </svg>
+        </button>
+      </div>
+      <input
+        id="find"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        autofocus
+      />
+      <div id="results"></div>
+      <p data-t="missing" id="missing" hidden>No matching providers.</p>
+    </dialog>
+    <dialog id="builder" aria-labelledby="modal-heading">
+      <div class="top">
+        <h2 id="modal-heading" data-t="modal">Widget builder</h2>
+        <button type="button" id="reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4v6h6M4 10a8.2 8.2 0 1 1 .8 6" />
+          </svg>
+          <span data-t="reset">Reset</span>
+        </button>
+        <button id="close" class="dismiss" type="button" aria-label="Close">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m6 6 12 12M6 18 18 6" />
           </svg>
         </button>
       </div>
       <div class="embed">
-        <div>
-          <div class="options">
-            <button type="button" id="full" aria-pressed="true" data-t="card">
-              Full widget
+        <section class="editor">
+          <div class="tabs">
+            <button
+              type="button"
+              data-panel="appearance"
+              data-t="design"
+              aria-pressed="true"
+            >
+              Design
             </button>
             <button
               type="button"
-              id="compact"
+              data-panel="texts"
+              data-t="texts"
               aria-pressed="false"
-              data-t="button"
             >
-              Button only
+              Text
+            </button>
+            <button
+              type="button"
+              data-panel="code"
+              data-t="code"
+              aria-pressed="false"
+            >
+              HTML
             </button>
           </div>
-          <p data-t="instructions">
-            Paste this HTML after sending your email. Replace hello@gmail.com
-            with the recipient’s address.
-          </p>
-          <pre tabindex="0"><code id="snippet"></code></pre>
-          <div class="tools">
-            <button id="copy" class="primary" type="button" data-t="copy">
-              Copy HTML
-            </button>
-            <a
-              href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.2.0/OneTapInbox-0.2.0.zip"
-              data-t="download"
-              >Download ZIP ↓</a
+          <div id="appearance" class="panel">
+            <div class="options">
+              <button type="button" id="full" aria-pressed="true" data-t="card">
+                Full widget
+              </button>
+              <button
+                type="button"
+                id="compact"
+                aria-pressed="false"
+                data-t="button"
+              >
+                Button only
+              </button>
+            </div>
+            <div id="colors"></div>
+            <div id="corners"></div>
+            <label id="decoration" class="card-only"
+              ><input type="checkbox" checked id="art" /><span data-t="art"
+                >Envelope & stripes</span
+              ></label
             >
+            <p id="contrast" role="status" data-t="contrast" hidden>
+              Low contrast. Try a darker text or a lighter background.
+            </p>
           </div>
-        </div>
-        <div class="example">
-          <one-tap-inbox id="example" email="hello@gmail.com"></one-tap-inbox>
-        </div>
+          <div id="texts" class="panel" hidden></div>
+          <div id="code" class="panel" hidden>
+            <p data-t="instructions">
+              Paste the HTML on your confirmation page and replace the sample
+              email with the recipient's address.
+            </p>
+            <pre tabindex="0"><code id="snippet"></code></pre>
+            <div class="files">
+              <button id="download" type="button" data-t="download">
+                Save HTML ↓
+              </button>
+              <a
+                href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.3.0/OneTapInbox-0.3.0.zip"
+                data-t="source"
+                >Source ZIP ↓</a
+              >
+            </div>
+          </div>
+        </section>
+        <section class="example">
+          <div class="previewbar">
+            <label for="service" data-t="preview">Preview</label>
+            <select id="service"></select>
+          </div>
+          <div class="canvas">
+            <one-tap-inbox id="example" email="hello@gmail.com"></one-tap-inbox>
+          </div>
+        </section>
+      </div>
+      <div class="tools">
+        <span data-t="tip">Use your own recipient address in the code.</span>
+        <button id="copy" class="primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="13" rx="2" />
+            <path
+              d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"
+            />
+          </svg>
+          <span data-t="copy">Copy HTML</span>
+        </button>
       </div>
       <div role="status" class="note"></div>
     </dialog>
+
     <div role="status" class="note"></div>
   </body>
 </html>

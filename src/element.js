@@ -1,4 +1,4 @@
-import { createInboxWidget } from "./index.js";
+import { createInboxWidget, widgetText } from "./index.js";
 
 // Static markup only. Recipient addresses are always inserted as text.
 const template = document.createElement("template");
@@ -16,6 +16,7 @@ template.innerHTML = `
     system-ui,
     sans-serif;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 * {
   box-sizing: border-box;
@@ -24,7 +25,7 @@ template.innerHTML = `
   position: relative;
   overflow: hidden;
   padding: 32px clamp(18px, 7%, 36px) 34px;
-  border-radius: 26px;
+  border-radius: var(--oti-radius, 26px);
   background: var(--oti-surface, #fff);
   box-shadow:
     0 20px 50px -12px #203b792b,
@@ -38,7 +39,7 @@ template.innerHTML = `
   height: 7px;
   background: repeating-linear-gradient(
     -55deg,
-    #3563f4 0 15px,
+    var(--oti-accent, #3563f4) 0 15px,
     transparent 15px 26px,
     #fa6652 26px 41px,
     transparent 41px 52px
@@ -91,7 +92,7 @@ p {
   padding: 14px 12px;
   background: var(--oti-accent, #2555eb);
   color: var(--oti-text, #fff);
-  border-radius: 14px;
+  border-radius: var(--oti-button-radius, 14px);
   font-weight: 700;
   text-decoration: none;
   transition: filter 0.15s;
@@ -154,6 +155,8 @@ p {
   background: none;
   overflow: visible;
 }
+:host([plain]) .card::before,
+:host([plain]) img,
 :host([compact]) .card::before,
 :host([compact]) .intro {
   display: none;
@@ -206,7 +209,16 @@ template.content.querySelector("img").src = new URL(
 ).href;
 
 class OneTapInbox extends HTMLElement {
-  static observedAttributes = ["email", "lang", "provider-id"];
+  static observedAttributes = [
+    "email",
+    "lang",
+    "provider-id",
+    "heading",
+    "message",
+    "button-label",
+    "app-label",
+    "fallback",
+  ];
   constructor() {
     super();
     this.attachShadow({ mode: "open" }).append(
@@ -228,28 +240,21 @@ class OneTapInbox extends HTMLElement {
       this.widget.updateEmail(email, providerId);
       return;
     }
-    const ru = (
-      this.lang ||
-      document.documentElement.lang ||
-      navigator.language
-    )
-      .toLowerCase()
-      .startsWith("ru");
-    root.querySelector("h2").textContent = ru
-      ? "Проверьте почту"
-      : "Check your inbox";
-    root.querySelector("p").textContent = ru
-      ? "Мы отправили письмо на адрес"
-      : "We sent an email to";
-    const labels = ru
-      ? {
-          open: "Открыть",
-          app: "В приложении",
-          unknown: "Проверьте входящие и папку «Спам».",
-        }
-      : {};
+    const lang =
+      this.lang || document.documentElement.lang || navigator.language;
+    const text = widgetText(lang);
+    root.querySelector("h2").textContent =
+      this.getAttribute("heading") || text.heading;
+    root.querySelector("p").textContent =
+      this.getAttribute("message") || text.message;
+    const labels = {
+      button: this.getAttribute("button-label")?.trim() || text.button,
+      app: this.getAttribute("app-label")?.trim() || text.app,
+      unknown: this.getAttribute("fallback")?.trim() || text.unknown,
+    };
     this.widget = createInboxWidget({
       target: root.querySelector(".links"),
+      lang,
       email,
       providerId,
       labels,

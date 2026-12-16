@@ -1,4 +1,4 @@
-import { providers } from "./providers.js";
+import { providers, providerName } from "./providers.js";
 
 export function domainOf(email) {
   if (typeof email !== "string") return null;
@@ -33,6 +33,7 @@ export function getInbox({
   target = platform(),
   providerId,
   selectAccount = false,
+  lang = "en",
 }) {
   const domain = domainOf(email);
   if (!domain) return null;
@@ -40,8 +41,8 @@ export function getInbox({
     providers.find((p) => p.domains.includes(domain)) ??
     providers.find((p) => p.id === providerId);
   if (!provider) return null;
-  const { id, name, apps } = provider;
-  let webUrl = provider.webUrl;
+  const { id, apps = {} } = provider;
+  let webUrl = provider.webByDomain?.[domain] ?? provider.webUrl;
   if (id === "gmail") {
     const url = new URL(webUrl);
     url.pathname = "/mail/";
@@ -56,7 +57,7 @@ export function getInbox({
   if (id === "zoho" && domain.endsWith(".eu")) webUrl = "https://mail.zoho.eu/";
   return {
     id,
-    name,
+    name: providerName(provider, lang),
     webUrl,
     appUrl: Object.hasOwn(apps, target) ? apps[target] : null,
   };
@@ -69,7 +70,36 @@ export function openInbox(options) {
   return true;
 }
 
-export function createInboxWidget({ target, device, labels = {}, ...options }) {
+export function widgetText(lang) {
+  return /^ru(?:-|$)/i.test(lang)
+    ? {
+        heading: "Проверьте почту",
+        message: "Мы отправили письмо на адрес",
+        button: "Открыть {provider}",
+        app: "В приложении",
+        unknown: "Проверьте входящие и папку «Спам».",
+      }
+    : {
+        heading: "Check your inbox",
+        message: "We sent an email to",
+        button: "Open {provider}",
+        app: "Open app",
+        unknown: "Check your inbox or spam folder.",
+      };
+}
+
+export function createInboxWidget({
+  target,
+  device,
+  lang = document.documentElement.lang || navigator.language,
+  labels = {},
+  ...options
+}) {
+  const text = widgetText(lang);
+  const button =
+    labels.button ??
+    (labels.open == null ? text.button : labels.open + " {provider}");
+
   const root = document.createElement("div");
   root.className = "oti";
   root.setAttribute("aria-live", "polite");
@@ -84,13 +114,19 @@ export function createInboxWidget({ target, device, labels = {}, ...options }) {
   }
   function updateEmail(email, providerId) {
     root.replaceChildren();
-    const info = getInbox({ ...options, email, providerId, target: device });
+    const info = getInbox({
+      ...options,
+      email,
+      providerId,
+      target: device,
+      lang,
+    });
     if (!info) {
-      root.textContent = labels.unknown ?? "Check your inbox or spam folder.";
+      root.textContent = labels.unknown ?? text.unknown;
       return;
     }
-    link(info.webUrl, (labels.open ?? "Open") + " " + info.name);
-    if (info.appUrl) link(info.appUrl, labels.app ?? "Open app");
+    link(info.webUrl, button.replaceAll("{provider}", info.name));
+    if (info.appUrl) link(info.appUrl, labels.app ?? text.app);
   }
   updateEmail(options.email, options.providerId);
   return { updateEmail, destroy: () => root.remove() };

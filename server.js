@@ -13,6 +13,7 @@ const assets = new Map([
   ["/demo/fonts/manrope-latin-wght-normal.woff2", "font/woff2"],
   ["/demo/mark.svg", "image/svg+xml"],
   ["/demo/demo.js", "text/javascript"],
+  ["/demo/builder.js", "text/javascript"],
   ["/demo/style.css", "text/css"],
   ...providers.map(({ id }) => [`/demo/icons/${id}.svg`, "image/svg+xml"]),
   ["/src/index.js", "text/javascript"],
