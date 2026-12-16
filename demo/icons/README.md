@@ -32,7 +32,7 @@ Use an official brand or app icon, named after the provider ID. Use a static SVG
 | Laposte.net | [aide.laposte.net](https://aide.laposte.net/favicon.ico) |
 | SFR Mail | [webmail.sfr.fr](https://webmail.sfr.fr/favicon.ico) |
 | Orange Mail | [mail.orange.fr](https://mail.orange.fr/favicon.ico) |
-| Libero Mail | [mail1.libero.it](https://mail1.libero.it/appsuite/themes/default/logo_180.png) |
+| Libero Mail | [www.libero.it](https://www.libero.it/public/e/l/img/fi/icon.svg) |
 | UKR.NET | [accounts.ukr.net](https://accounts.ukr.net/login/assets/favicon4x-1l9hgOhj.png) |
 | META | [mail.meta.ua](https://mail.meta.ua/favicon.ico) |
 | WP Poczta | [poczta.wp.pl](https://poczta.wp.pl/login/images/wp/wp-logo.png) |

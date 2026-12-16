@@ -5,7 +5,7 @@ import { validDomain } from "./src/index.js";
 
 const assets = new Map([
   ["/", "text/html"],
-  ["/src/post.svg", "image/svg+xml"],
+  ["/src/post.js", "text/javascript"],
   ["/src/element.js", "text/javascript"],
   ["/demo/author.png", "image/png"],
   ["/demo/fonts/manrope-cyrillic-wght-normal.woff2", "font/woff2"],
@@ -42,6 +42,8 @@ createServer(async (req, res) => {
     }
     return;
   }
+  if (pathname === "/src/logos.svg")
+    res.setHeader("Cache-Control", "public, max-age=600");
   if (!assets.has(pathname)) return error(404, "Not found");
   try {
     const file = await readFile(

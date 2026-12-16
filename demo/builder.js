@@ -162,16 +162,20 @@ function refresh() {
     const property = "--oti-" + key;
     const initial = presets.classic;
     const numeric = radii.includes(key);
-    const value = numeric
-      ? $("#" + key).value + "px"
-      : scheme === "auto"
-        ? `light-dark(${palette.light[key]}, ${palette.dark[key]})`
-        : palette[scheme][key];
-    const unchanged = numeric
-      ? value === initial[key] + "px"
-      : (scheme === "auto" ? ["light", "dark"] : [scheme]).every(
-          (mode) => palette[mode][key] === initial[mode][key],
-        );
+    let value;
+    let unchanged;
+    if (numeric) {
+      value = $("#" + key).value + "px";
+      unchanged = value === initial[key] + "px";
+    } else if (scheme === "auto") {
+      const light = palette.light[key];
+      const dark = palette.dark[key];
+      value = light === dark ? light : `light-dark(${light}, ${dark})`;
+      unchanged = light === initial.light[key] && dark === initial.dark[key];
+    } else {
+      value = palette[scheme][key];
+      unchanged = value === initial[scheme][key];
+    }
     if ((compact && cardOnly.has(key)) || unchanged)
       example.style.removeProperty(property);
     else example.style.setProperty(property, value);
@@ -190,7 +194,6 @@ function refresh() {
         colors.every((key) => palette[mode][key] === preset[mode][key]),
       );
     button.setAttribute("aria-pressed", matches);
-    button.firstChild.classList.toggle("art", layout === "full");
   }
   if (!example.style.length) example.removeAttribute("style");
   const defaults = widgetText(example.lang);
@@ -210,17 +213,24 @@ function refresh() {
   // Automatic settings resolve on the recipient's page, not the author's.
   if (scheme === "auto") copy.removeAttribute("theme");
   if (locale === "auto") copy.removeAttribute("lang");
+  if (copy.style.length) {
+    const declarations = copy.style.cssText.split("; ").join(";\n    ");
+    copy.setAttribute("style", "\n    " + declarations + "\n  ");
+  }
   // The preview uses public samples, never a visitor's typed address.
   snippet.textContent =
-    '<script type="module" referrerpolicy="no-referrer"\nsrc="https://poliklot.github.io/OneTapInbox/src/element.js"></script>\n' +
+    '<script type="module" referrerpolicy="no-referrer"\n  src="https://poliklot.github.io/OneTapInbox/src/element.js"></script>\n' +
     copy.outerHTML;
 }
 
 function showPanel(id) {
   for (const panel of dialog.querySelectorAll(".panel"))
     panel.hidden = panel.id !== id;
-  for (const button of dialog.querySelectorAll("[data-panel]"))
-    button.setAttribute("aria-pressed", button.dataset.panel === id);
+  for (const tab of dialog.querySelectorAll("[role=tab]")) {
+    const active = tab.dataset.panel === id;
+    tab.setAttribute("aria-selected", active);
+    tab.tabIndex = active ? 0 : -1;
+  }
 }
 
 function updateService(domain) {
@@ -374,8 +384,22 @@ export function setupBuilder(copyCode, openDirectory) {
       container.append(hint);
     }
   }
-  for (const button of dialog.querySelectorAll("[data-panel]"))
-    button.onclick = () => showPanel(button.dataset.panel);
+  const tabs = [...dialog.querySelectorAll("[role=tab]")];
+  for (const tab of tabs) tab.onclick = () => showPanel(tab.dataset.panel);
+  $(".tabs").onkeydown = (event) => {
+    const current = tabs.indexOf(event.target);
+    const next = {
+      ArrowRight: current + 1,
+      ArrowLeft: current - 1,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const tab = tabs[(next + tabs.length) % tabs.length];
+    showPanel(tab.dataset.panel);
+    tab.focus();
+  };
   $("#reset").onclick = reset;
   $("#logo").onchange = refresh;
   $("#service").onclick = () => openDirectory(updateService);
@@ -395,7 +419,9 @@ export function setupBuilder(copyCode, openDirectory) {
       locale = button.dataset.locale;
       sync();
     };
-  $("#copy").onclick = () => copyCode(snippet);
+  $("#show-code").onclick = () => $("#code").showModal();
+  $("#code .dismiss").onclick = () => $("#code").close();
+  $("#copy").onclick = $("#copy-snippet").onclick = () => copyCode(snippet);
   $("#download").onclick = () => {
     const file = new Blob(
       [

@@ -17,11 +17,11 @@ export async function makeSheet() {
           new URL("./icons/" + id + ".png", import.meta.url),
         );
       }
-      // A small gutter prevents adjacent marks bleeding into fractional pixels.
-      return `  <image id="${id}" x="${64 * i + 2}" y="2" width="60" height="60" href="data:${mime};base64,${data.toString("base64")}"/>`;
+      const x = 64 * i;
+      return `  <view id="${id}" viewBox="${x} 0 64 64"/>\n  <image x="${x}" width="64" height="64" href="data:${mime};base64,${data.toString("base64")}"/>`;
     }),
   );
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${images.length * 64}" height="64" viewBox="0 0 ${images.length * 64} 64">\n${images.join("\n")}\n</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">\n${images.join("\n")}\n</svg>\n`;
 }
 
 if (import.meta.main)

@@ -1,3 +1,4 @@
+import { post } from "./post.js";
 import { createInboxWidget, widgetText } from "./index.js";
 
 // Static markup only. Recipient addresses are always inserted as text.
@@ -43,18 +44,20 @@ template.innerHTML = `
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 7px;
+  height: 5px;
+  color: var(--oti-accent, light-dark(#2555eb, #a4c4ff));
+  opacity: 0.82;
   background: repeating-linear-gradient(
     -55deg,
-    var(--oti-accent, light-dark(#3563f4, #a4c4ff)) 0 15px,
-    transparent 15px 26px,
-    #fa6652 26px 41px,
-    transparent 41px 52px
+    currentColor 0 13px,
+    transparent 13px 23px,
+    color-mix(in srgb, currentColor 45%, transparent) 23px 36px,
+    transparent 36px 46px
   );
 }
-.intro img {
+.post {
   display: block;
-  width: 155px;
+  width: 164px;
   max-width: 63%;
   height: auto;
   margin: 0 auto 10px;
@@ -105,12 +108,26 @@ p {
   transition: filter 0.15s;
 }
 .oti .oti-logo {
+  box-sizing: border-box;
   flex: none;
-  width: 1.65em;
-  height: 1.65em;
-  padding: 0.23em;
-  background: white;
-  border-radius: 30%;
+  width: 1.75em;
+  height: 1.75em;
+  padding: 0.16em;
+  background: #fff;
+  border-radius: 29%;
+  box-shadow: 0 1px 3px #0816321a;
+}
+.oti .oti-tile,
+.oti .oti-round {
+  padding: 0;
+  background: transparent;
+  border-radius: 24%;
+  box-shadow: none;
+}
+.oti .oti-round {
+  border-radius: 50%;
+  background: #fff;
+  padding: 1px;
 }
 .oti a:first-child:after {
   flex: none;
@@ -173,7 +190,7 @@ p {
   overflow: visible;
 }
 :host([plain]) .card::before,
-:host([plain]) .intro img,
+:host([plain]) .post,
 :host([compact]) .card::before,
 :host([compact]) .intro {
   display: none;
@@ -186,8 +203,8 @@ p {
     padding-top: 22px;
     padding-bottom: 24px;
   }
-  .intro img {
-    width: 128px;
+  .post {
+    width: 136px;
     margin-bottom: 6px;
   }
   h2 {
@@ -198,7 +215,7 @@ p {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .intro img {
+  .post {
     animation: deliver 0.5s ease-out;
   }
   @keyframes deliver {
@@ -209,22 +226,82 @@ p {
       transform: translate(3px, -4px) rotate(4deg);
     }
   }
+  .left {
+    transform-origin: 60px 75px;
+    animation: beat-left 4.8s ease-in-out infinite;
+  }
+  .right {
+    transform-origin: 160px 70px;
+    animation: beat-right 4.8s ease-in-out infinite;
+  }
+  .letter {
+    animation: float 4.8s ease-in-out infinite;
+  }
+}
+@keyframes beat-left {
+  0%,
+  28%,
+  100% {
+    transform: rotate(0deg);
+  }
+  6%,
+  18% {
+    transform: rotate(-31deg);
+  }
+  12%,
+  24% {
+    transform: rotate(6deg);
+  }
+  58% {
+    transform: rotate(-9deg);
+  }
+}
+@keyframes beat-right {
+  0%,
+  28%,
+  100% {
+    transform: rotate(0deg);
+  }
+  6%,
+  18% {
+    transform: rotate(31deg);
+  }
+  12%,
+  24% {
+    transform: rotate(-6deg);
+  }
+  58% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  10% {
+    transform: translateY(-3px);
+  }
+  15% {
+    transform: translateY(-1px);
+  }
+  23% {
+    transform: translateY(-5px);
+  }
+  62% {
+    transform: translateY(3px);
+  }
 }
 </style>
 <div class="card">
   <div class="intro">
-    <img alt="" referrerpolicy="no-referrer" width="220" height="140"/>
+    ${post}
     <h2></h2>
     <p></p>
     <div class="email"><slot name="address"></slot></div>
   </div>
   <div class="links"></div>
 </div>`;
-template.content.querySelector("img").src = new URL(
-  "./post.svg",
-  import.meta.url,
-).href;
-
 class OneTapInbox extends HTMLElement {
   static observedAttributes = [
     "email",

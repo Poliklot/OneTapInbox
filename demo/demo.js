@@ -1,3 +1,4 @@
+import { post } from "../src/post.js";
 import "../src/element.js";
 import { domainOf, getInbox } from "../src/index.js";
 import { providers, providerName } from "../src/providers.js";
@@ -12,6 +13,14 @@ const order = ["gmail", "outlook", "yandex", "icloud", "proton", "mailru"];
 const samples = [...providers].sort(
   (a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99),
 );
+const sky = $(".sky");
+function moveClouds() {
+  const offset = Math.min(140, Math.max(0, window.scrollY) * 0.5);
+  sky.style.setProperty("--drift", offset + "px");
+}
+window.addEventListener("scroll", moveClouds, { passive: true });
+moveClouds();
+
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 let language;
 let chooseService;
@@ -58,7 +67,11 @@ const messages = {
     iris: "Iris",
     midnight: "Midnight",
     texts: "Text",
-    code: "HTML",
+    code: "Code & files",
+    language: "Language",
+    installTitle: "Install widget",
+    hosting:
+      "The script loads from GitHub Pages. To self-host, unpack the source ZIP and change the script URL to ./src/element.js.",
     surface: "Card color",
     ink: "Text color",
     accent: "Button color",
@@ -82,7 +95,7 @@ const messages = {
     card: "Illustrated card",
     button: "Button only",
     instructions:
-      "Paste this HTML on the confirmation page. The script loads from GitHub Pages. To self-host, use the source ZIP and change the script URL to ./src/element.js.",
+      "Replace the sample email with the recipient’s address and paste this HTML on the confirmation page.",
     close: "Close",
     copy: "Copy HTML",
     download: "Save HTML ↓",
@@ -129,7 +142,11 @@ const messages = {
     iris: "Ирис",
     midnight: "Полночь",
     texts: "Тексты",
-    code: "HTML",
+    code: "Код и файлы",
+    language: "Язык",
+    installTitle: "Установка виджета",
+    hosting:
+      "Скрипт загружается с GitHub Pages. Для своего хостинга распакуйте ZIP и замените путь к скрипту на ./src/element.js.",
     surface: "Фон карточки",
     ink: "Цвет текста",
     accent: "Фон кнопки",
@@ -153,7 +170,7 @@ const messages = {
     card: "С иллюстрацией",
     button: "Только кнопка",
     instructions:
-      "Вставьте HTML на страницу подтверждения. Скрипт загружается с GitHub Pages. Для своего хостинга скачайте исходники и укажите в коде путь ./src/element.js.",
+      "Замените адрес из примера на почту получателя и вставьте HTML на страницу подтверждения.",
     close: "Закрыть",
     copy: "Скопировать HTML",
     download: "Скачать HTML ↓",
@@ -163,6 +180,8 @@ const messages = {
 };
 
 const builder = setupBuilder(copy, openDirectory);
+for (const el of document.querySelectorAll(".brand, .mini.art"))
+  el.insertAdjacentHTML("afterbegin", post);
 $("#get").onclick = () => {
   const domain = domainOf(input.value);
   builder.open(
@@ -260,7 +279,7 @@ function render() {
 function select(domain) {
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     preview.shadowRoot
-      .querySelector("img")
+      .querySelector(".post")
       .animate(
         [
           { transform: "none" },
@@ -283,8 +302,10 @@ function translate() {
   preview.lang = language;
   $("#scheme").setAttribute("aria-label", text.theme);
   $("#locale").setAttribute("aria-label", text.locale);
-  $("#theme").setAttribute("aria-label", text.theme);
-  $("#theme").title = text.theme;
+  const mode = $("#themes [aria-pressed=true]").dataset.mode;
+  const title = text.theme + " · " + text[mode === "auto" ? "system" : mode];
+  $("#theme").setAttribute("aria-label", title);
+  $("#theme").title = title;
   $(".by").href =
     language === "ru" ? "https://poliklot.ru/" : "https://poliklot.ru/en/";
   $(".by").hreflang = language;
@@ -296,7 +317,8 @@ function translate() {
   $("#browse span").textContent = text.browse + " (" + samples.length + ")";
   $("#find").placeholder = text.search;
   $("#find").setAttribute("aria-label", text.search);
-  $("#directory .dismiss").setAttribute("aria-label", text.close);
+  for (const button of document.querySelectorAll(".dismiss"))
+    button.setAttribute("aria-label", text.close);
   const toggle = $("#language");
   toggle.lang = language === "ru" ? "en" : "ru";
   toggle.textContent = toggle.lang.toUpperCase();
@@ -306,7 +328,7 @@ function translate() {
   );
   for (const el of document.querySelectorAll("[data-t]"))
     el.textContent = text[el.dataset.t];
-  for (const id of ["prev", "next", "install", "close"])
+  for (const id of ["prev", "next", "install"])
     $("#" + id).setAttribute("aria-label", text[id]);
   input.setAttribute("aria-label", text.address);
 }
@@ -328,8 +350,8 @@ function applyPreferences() {
   $('meta[name="theme-color"]').content =
     resolved === "dark" ? "#101b36" : "#dceeff";
   preview.setAttribute("theme", resolved);
-  for (const icon of document.querySelectorAll("#theme svg"))
-    icon.toggleAttribute("hidden", icon.dataset.mode !== mode);
+  for (const icon of document.querySelectorAll("#theme [data-mode]"))
+    icon.toggleAttribute("hidden", icon.dataset.mode !== resolved);
   for (const button of document.querySelectorAll("#themes button"))
     button.setAttribute("aria-pressed", button.dataset.mode === mode);
   translate();
@@ -378,21 +400,28 @@ let timer;
 let lastNote;
 async function copy(code) {
   if (lastNote) lastNote.textContent = "";
-  const note = $("#builder").open ? $("#builder .note") : $("body > .note");
-  lastNote = note;
   const text = messages[language];
+  let message;
   try {
     await navigator.clipboard.writeText(code.textContent);
-    note.textContent = text.copied;
+    message =
+      code.id === "snippet" ? text.copied + " " + text.tip : text.copied;
   } catch {
-    if (code.id === "snippet") $('[data-panel="code"]').click();
+    if (code.id === "snippet" && !$("#code").open) $("#code").showModal();
     window.getSelection().selectAllChildren(code);
-    note.textContent = text.manual;
+    message = text.manual;
   }
+  const note =
+    $("#code[open] .note") || $("#builder[open] .note") || $("body > .note");
+  note.textContent = message;
+  lastNote = note;
   clearTimeout(timer);
-  timer = setTimeout(() => {
-    note.textContent = "";
-  }, 1900);
+  timer = setTimeout(
+    () => {
+      note.textContent = "";
+    },
+    code.id === "snippet" ? 3500 : 1900,
+  );
 }
 $("#install").onclick = () => copy($("#install code"));
 

@@ -8,12 +8,25 @@
 }
 .oti .oti-logo {
   box-sizing: border-box;
-  width: 1.55em;
-  height: 1.55em;
-  padding: 0.22em;
-  border-radius: 30%;
-  background: white;
   flex: none;
+  width: 1.75em;
+  height: 1.75em;
+  padding: 0.16em;
+  background: #fff;
+  border-radius: 29%;
+  box-shadow: 0 1px 3px #0816321a;
+}
+.oti .oti-tile,
+.oti .oti-round {
+  padding: 0;
+  background: transparent;
+  border-radius: 24%;
+  box-shadow: none;
+}
+.oti .oti-round {
+  border-radius: 50%;
+  background: #fff;
+  padding: 1px;
 }
 .oti a {
   display: inline-flex;

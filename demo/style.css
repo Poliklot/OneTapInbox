@@ -58,8 +58,35 @@ body {
   left: 0;
   bottom: -1px;
   width: 100%;
-  height: min(41%, 460px);
+  height: min(44%, 460px);
   stroke: none;
+  fill: #fff;
+}
+.sky .far {
+  opacity: 0.25;
+}
+.sky .middle {
+  opacity: 0.46;
+}
+.sky .low {
+  opacity: 0.72;
+}
+.sky .near {
+  fill: url(#cloud);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky path {
+    transition: transform 0.32s ease-out;
+  }
+  .sky .far {
+    transform: translateY(var(--drift, 0px));
+  }
+  .sky .middle {
+    transform: translateY(calc(var(--drift, 0px) * 0.58));
+  }
+  .sky .low {
+    transform: translateY(calc(var(--drift, 0px) * 0.24));
+  }
 }
 svg {
   width: 1.2em;
@@ -126,8 +153,8 @@ footer,
   font-weight: 800;
   line-height: 1.2;
 }
-.brand img {
-  width: 1.65em;
+.brand .post {
+  width: 2.6em;
   height: auto;
 }
 .identity {
@@ -172,9 +199,19 @@ nav {
   height: 21px;
 }
 #theme {
-  border-radius: 50%;
-  width: 38px;
+  border-radius: 99px;
+  border: 1px solid #2f4d7747;
   height: 38px;
+  font-size: 14px;
+  gap: 8px;
+  padding: 0 12px;
+}
+#theme .chevron {
+  width: 14px;
+  height: 14px;
+}
+#theme [data-mode="dark"] {
+  color: #ffdc81;
 }
 #theme svg {
   width: 20px;
@@ -570,35 +607,50 @@ h2 {
   align-items: center;
 }
 .tabs {
-  gap: clamp(14px, 2vw, 26px);
+  gap: 10px;
   box-shadow: inset 0 -1px var(--subtle);
   margin-bottom: 18px;
 }
 .tabs button {
+  flex: 1;
+  gap: 7px;
   font-size: 15px;
   min-height: 44px;
   padding: 0 2px;
   font-weight: 700;
   color: var(--muted);
 }
-.tabs [aria-pressed="true"] {
+.tabs [aria-selected="true"] {
   color: var(--blue);
   box-shadow: inset 0 -3px var(--blue);
 }
 .tabs button:hover {
   color: var(--blue);
 }
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+#appearance .setting-row {
+  margin-bottom: 12px;
+}
 .options {
-  margin: 0 0 12px;
-  gap: 4px;
+  flex: 0 1 74%;
+  gap: 2px;
   border-radius: 14px;
   background: var(--subtle);
   padding: 4px;
 }
 .options button {
   flex: 1;
-  min-height: 39px;
-  font-size: 14px;
+  min-height: 34px;
+  font-size: 13px;
+  padding: 0 6px;
   font-weight: 750;
   border-radius: 11px;
 }
@@ -642,9 +694,6 @@ h2 {
 #formats .mini {
   flex: none;
 }
-#locale {
-  margin-bottom: 0;
-}
 #presets {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -687,13 +736,13 @@ h2 {
   align-items: center;
   justify-content: end;
   gap: 11px;
-  padding-bottom: 8px;
+  padding-bottom: 10px;
   border-radius: calc(var(--radius) / 4);
   background: var(--surface);
   color: var(--ink);
   box-shadow:
     0 2px 6px #1536611a,
-    0 0 0 1px #17365b0d;
+    0 0 0 1px color-mix(in srgb, currentColor 12%, transparent);
   overflow: hidden;
 }
 .mini::before {
@@ -713,17 +762,26 @@ h2 {
   background: linear-gradient(var(--text) 0 0) center / 43% 2px no-repeat
     var(--accent);
 }
+.mini .post {
+  display: none;
+}
+.mini.art .post {
+  display: block;
+  position: absolute;
+  top: 6px;
+  width: 25px;
+  height: auto;
+}
 .mini.art {
-  background:
-    repeating-linear-gradient(
-        -55deg,
-        var(--accent) 0 4px,
-        transparent 4px 7px,
-        #fa6652 7px 11px,
-        transparent 11px 14px
-      )
-      top / 100% 2px no-repeat,
-    url("../src/post.svg") center 6px / 25px auto no-repeat var(--surface);
+  position: relative;
+  background: repeating-linear-gradient(
+      -55deg,
+      var(--accent) 0 4px,
+      transparent 4px 7px,
+      color-mix(in srgb, var(--accent) 45%, transparent) 7px 11px,
+      transparent 11px 14px
+    )
+    top / 100% 2px no-repeat var(--surface);
 }
 .mini.art::before {
   box-shadow: none;
@@ -886,10 +944,43 @@ input[type="range"] {
 .compact #colors .field:nth-child(2) {
   order: 1;
 }
+#code {
+  width: min(660px, 96%);
+}
 #code p {
   font-size: 14px;
-  margin: 0 0 14px;
+  margin: 16px 0;
   color: var(--muted);
+  overflow-wrap: anywhere;
+}
+#code p:last-of-type {
+  font-size: 13px;
+  padding-top: 14px;
+  margin-bottom: 0;
+  border-top: 1px solid var(--subtle);
+}
+#code .tools {
+  position: static;
+  padding: 16px 0 0;
+  margin: 0;
+  border: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 580px) {
+  #code .tools {
+    flex-direction: column-reverse;
+  }
+  #code .tools .primary,
+  .files {
+    width: 100%;
+  }
+  #code .files {
+    justify-content: space-around;
+  }
+  #code p {
+    margin-top: 10px;
+  }
 }
 pre {
   background: #132448;
@@ -910,7 +1001,6 @@ pre code {
 }
 .files {
   gap: 20px;
-  margin-top: 8px;
 }
 .files button,
 .files a {
@@ -1000,10 +1090,20 @@ pre code {
   padding-top: 16px;
   gap: 20px;
 }
-.tools > span {
-  font-size: 13px;
-  color: var(--muted);
-  text-wrap: balance;
+#show-code {
+  min-height: 44px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 750;
+  padding: 0 5px;
+}
+#show-code svg {
+  width: 21px;
+  height: 21px;
+}
+#show-code:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .tools .primary {
   font-size: 15px;
@@ -1011,9 +1111,12 @@ pre code {
   flex: none;
   border-radius: 14px;
 }
-#builder .note:not(:empty) {
-  bottom: 8px;
+dialog .note:not(:empty) {
+  width: max-content;
+  max-width: min(90%, 560px);
+  bottom: 12px;
   background: #13765b;
+  color: white;
 }
 @media (min-width: 861px) {
   .example {
@@ -1108,8 +1211,15 @@ pre code {
   .style-bar {
     margin-bottom: 6px;
   }
+  #appearance .setting-row {
+    margin-bottom: 6px;
+  }
+  .setting-row {
+    font-size: 14px;
+    gap: 6px;
+  }
   .options {
-    margin-bottom: 7px;
+    flex-basis: 77%;
   }
   #corners {
     margin-top: 15px;
@@ -1159,8 +1269,13 @@ pre code {
     bottom: -12px;
     gap: 8px;
   }
-  .tools > span {
-    font-size: 11px;
+  #show-code {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .tabs button {
+    font-size: 14px;
+    gap: 5px;
   }
   .tools .primary {
     font-size: 14px;
@@ -1221,18 +1336,35 @@ pre code {
   #customize {
     font-size: 12px;
   }
-  .tools > span {
+  #show-code,
+  .tools .primary {
+    font-size: 13px;
+    padding: 8px;
+  }
+  #show-code svg,
+  #copy svg {
     display: none;
   }
-  .tools .primary {
-    width: 100%;
+  .tabs button {
+    gap: 4px;
+  }
+  .tabs svg {
+    width: 15px;
+    height: 15px;
+  }
+  .options button {
+    padding: 0 3px;
+  }
+  .setting-row,
+  .style-bar h3 {
+    font-size: 13px;
   }
   .color-control input[type="color"] {
     width: 20px;
     height: 22px;
   }
   .options button {
-    font-size: 13px;
+    font-size: 12px;
   }
 }
 
@@ -1315,7 +1447,7 @@ pre code {
   .sky svg {
     width: 150%;
     left: -25%;
-    height: 27%;
+    height: 38%;
   }
   .brand {
     font-size: 21px;
@@ -1328,6 +1460,15 @@ pre code {
   nav {
     align-self: flex-start;
     gap: 6px;
+  }
+  #theme {
+    padding: 0;
+    width: 38px;
+    border: none;
+  }
+  #theme span,
+  #theme .chevron {
+    display: none;
   }
   #themes {
     top: 66px;
@@ -1399,8 +1540,18 @@ pre code {
     width: 34px;
     height: 34px;
   }
+  .by {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .by img {
+    margin: 0;
+  }
+  .by svg {
+    display: none;
+  }
   .brand {
-    font-size: 18px;
+    font-size: 17px;
   }
   nav {
     gap: 4px;
@@ -1420,7 +1571,7 @@ pre code {
     width: 40px;
   }
   .options button {
-    font-size: 13px;
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1448,14 +1599,67 @@ pre code {
   background: radial-gradient(ellipse at 68% 63%, #254e83 0, transparent 56%),
     linear-gradient(170deg, #0d162d, #182f56 74%, #21395a);
 }
-[data-theme="dark"] .sky {
+[data-theme="dark"] .sky::before,
+[data-theme="dark"] .sky::after {
+  position: absolute;
+  inset: -6px;
+  mask-image: linear-gradient(black 51%, transparent 86%);
+  content: "";
+  opacity: 0.72;
   background:
-    radial-gradient(circle, #ffffff60 1px, transparent 1.5px) 57px 12px / 181px
-      189px,
-    radial-gradient(circle, #cff1ff80 1px, transparent 1.5px) 0 0 / 279px 233px;
+    radial-gradient(circle at 30% 14%, #dcecffb0 1px, transparent 1.6px) 0 0/347px
+      293px,
+    radial-gradient(circle at 89% 78%, #cfeaff80 0.8px, transparent 1.4px) 0 0/321px
+      373px,
+    radial-gradient(circle at 63% 48%, #cee4ff7a 0.8px, transparent 1.3px) 0 0/233px
+      189px;
+}
+[data-theme="dark"] .sky::after {
+  background:
+    radial-gradient(
+        circle at 17% 72%,
+        #ffffffb0 1.2px,
+        #bcdaff29 2px,
+        transparent 4px
+      )
+      0 0/521px 327px,
+    radial-gradient(circle at 87% 33%, #ecf6ffcc 1px, transparent 1.6px) 0 0/359px
+      247px,
+    radial-gradient(circle at 10% 12%, #b4d7ffa3 0.7px, transparent 1.4px) 0 0/237px
+      314px;
 }
 [data-theme="dark"] .sky svg {
-  opacity: 0.08;
+  z-index: 1;
+}
+[data-theme="dark"] .sky .far {
+  opacity: 0.035;
+}
+[data-theme="dark"] .sky .middle {
+  opacity: 0.045;
+}
+[data-theme="dark"] .sky .low {
+  opacity: 0.056;
+}
+[data-theme="dark"] .sky .near {
+  opacity: 0.07;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="dark"] .sky::before {
+    animation: twinkle 5.2s ease-in-out infinite alternate;
+  }
+  [data-theme="dark"] .sky::after {
+    animation: twinkle 7.3s -4s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes twinkle {
+    from {
+      opacity: 0.32;
+      transform: translateY(2px);
+    }
+    to {
+      opacity: 0.95;
+      transform: translateY(-2px);
+    }
+  }
 }
 [data-theme="dark"] .flight,
 [data-theme="dark"] .pitch p {
@@ -1464,7 +1668,7 @@ pre code {
 [data-theme="dark"] .by::before {
   background: var(--edge);
 }
-[data-theme="dark"] #language {
+[data-theme="dark"] :is(#theme, #language) {
   border-color: #97b3df85;
 }
 [data-theme="dark"] .primary,
@@ -1491,21 +1695,31 @@ pre code {
 [data-theme="dark"] #contrast {
   color: #ffc881;
 }
-[data-theme="dark"] #results img,
-[data-theme="dark"] #service img {
+#service img {
+  width: 23px;
+  height: 23px;
+}
+:is(#results, #service) .oti-round {
+  border-radius: 50%;
+}
+[data-theme="dark"] :is(#results, #service) .oti-logo:not(.oti-tile) {
   background: white;
-  box-shadow: 0 0 0 3px white;
+  box-shadow: 0 0 0 2px white;
+}
+[data-theme="dark"] :is(#results, #service) .oti-round {
+  box-shadow: none;
 }
 [data-theme="dark"] #code pre {
   background: #101d35;
 }
-[data-theme="dark"] #builder .note:not(:empty) {
+[data-theme="dark"] dialog .note:not(:empty) {
+  background: #13765b;
   color: white;
 }
 @media (forced-colors: active) {
   :is(#presets, #formats) [aria-pressed="true"],
   .options [aria-pressed="true"],
-  .tabs [aria-pressed="true"] {
+  .tabs [aria-selected="true"] {
     text-decoration: underline;
   }
   .mini {

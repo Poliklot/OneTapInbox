@@ -8,12 +8,12 @@ Created by [Igor Mayorov / Poliklot](https://poliklot.ru/en/).
 
 ## Customize your widget
 
-Open the [builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder), choose a card or just the buttons, then pick one of six styles. You can also fine-tune colors and corners or edit the text. Try the result with another provider. Copy HTML or save the configured HTML file, then replace the sample email with the actual recipient. The source ZIP contains the default widget files. To use your design offline, keep your generated markup and point its script to the local module.
+Open the [builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder), choose a card or just the buttons, then pick one of six styles. You can also fine-tune colors and corners or edit the text. Try the result with another provider. Use **Copy HTML** from any settings tab, or open **Code & files** to review the snippet, save the configured page or get the source ZIP. Replace the sample address with the actual recipient. The source ZIP contains the default widget files. To use your design offline, keep your generated markup and point its script to the local module.
 
 The demo follows the browser language and system theme. To share a particular view, use `?lang=ru` or `?lang=en` and `theme=light` or `theme=dark`, for example [English in dark mode](https://poliklot.github.io/OneTapInbox/?lang=en&theme=dark#builder).
 
 - **Style** includes a light and a dark palette for every preset. Edit them separately and switch back to Auto to export both. The automatic colors use CSS `light-dark()`.
-- **Layout** switches between an illustrated card, a plain card and buttons only. The provider logo appears by default. Hide it with `no-logo` or pass `logo: false` to `createInboxWidget`.
+- **Layout** switches between an illustrated card, a plain card and buttons only. The envelope flaps its wings on illustrated cards unless reduced motion is enabled. The provider logo appears by default. Hide it with `no-logo` or pass `logo: false` to `createInboxWidget`.
 - **Text** defaults to the language of the surrounding page, then the browser. Russian and English are supported, with English as the fallback. Custom labels stay as written.
 - The widget follows the system theme unless you set `theme="light"` or `theme="dark"`. The demo URL controls only the demo. In Auto mode the copied HTML omits the corresponding override.
 - `heading` and `message` change the card text. Set `plain` to hide the illustration and postal stripe.
