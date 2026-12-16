@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet" />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src data: blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>OneTapInbox · Предпросмотр</title>
+  <style>
+    body {
+      margin: 0;
+      color: #3e454b;
+      background: #fafbf8;
+      font: 16px/1.5 system-ui;
+    }
+    #status {
+      margin: 32vh auto;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+  <body>
+    <p id="status" role="status">
+      Для просмотра откройте полную ссылку из сообщения.
+    </p>
+    <script type="module" src="open.js"></script>
+  </body>
+</html>
