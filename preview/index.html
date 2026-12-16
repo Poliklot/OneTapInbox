@@ -9,12 +9,24 @@
     content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
   />
   <title>OneTapInbox · Предпросмотр</title>
-  <link rel="stylesheet" href="../demo/style.css?v=0.5.0-1" />
+  <link
+    rel="preload"
+    href="../demo/fonts/manrope-cyrillic-wght-normal.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="../demo/fonts/manrope-latin-wght-normal.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link rel="stylesheet" href="../demo/style.css?v=stable1" />
   <link rel="stylesheet" href="./sample.css?v=4" />
   <body>
-    <p id="status" role="status">
-      Для просмотра откройте полную ссылку из сообщения.
-    </p>
-    <script type="module" src="open.js?v=4"></script>
+    <p id="status" role="status">Загружаем пример…</p>
+    <script type="module" src="open.js?v=5"></script>
   </body>
 </html>

@@ -67,16 +67,19 @@ test("both installation guides link directly to every translated example", async
   }
 });
 
-test("installation examples are formatted and highlighted before deployment", async () => {
-  const { renderExamples } = await import("../install/build.js");
-  const html = await readFile(
-    new URL("../install/index.html", import.meta.url),
-    "utf8",
-  );
-  const rendered = html
-    .split("<!-- examples -->")[1]
-    .split("<!-- end examples -->")[0]
-    .trim();
-  assert.equal(rendered, await renderExamples(), "Run npm run guide");
-  assert.doesNotMatch(html, /<details/);
+test("the published pages match their prerendered sources", async () => {
+  const { execFileSync } = await import("node:child_process");
+  execFileSync(process.execPath, ["demo/build.js", "--check"], {
+    stdio: "inherit",
+  });
+  for (const file of ["index.html", "install/index.html"]) {
+    const html = await readFile(new URL("../" + file, import.meta.url), "utf8");
+    assert.match(html, /<template shadowrootmode="open">/);
+    assert.match(html, /<button[^>]*id="theme"/);
+    assert.match(html, /<span data-copy="ru">Проверьте почту/);
+    if (file.startsWith("install")) {
+      assert.match(html, /<a href="#next">Next.js/);
+      assert.doesNotMatch(html, /<details/);
+    }
+  }
 });

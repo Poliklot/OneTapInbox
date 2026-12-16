@@ -4,7 +4,11 @@ const $ = (selector) => document.querySelector(selector);
 // The fragment stays in the browser. Authenticate the entire preview before
 // rendering any markup or making the attached file available for download.
 async function openPreview(fragment) {
-  if (!/^[\w-]{43}$/.test(fragment)) return;
+  if (!/^[\w-]{43}$/.test(fragment)) {
+    $("#status").textContent =
+      "Для просмотра откройте полную ссылку из сообщения.";
+    return;
+  }
   const bytes = Uint8Array.from(
     atob(fragment.replaceAll("-", "+").replaceAll("_", "/") + "="),
     (c) => c.charCodeAt(0),

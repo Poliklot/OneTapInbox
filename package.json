@@ -24,7 +24,7 @@
     "test": "node --test",
     "start": "node server.js",
     "icons": "node demo/icons.js",
-    "guide": "node install/build.js"
+    "guide": "node demo/build.js"
   },
   "homepage": "https://poliklot.github.io/OneTapInbox/",
   "keywords": [
@@ -50,6 +50,7 @@
     "url": "https://github.com/Poliklot/OneTapInbox/issues"
   },
   "devDependencies": {
+    "linkedom": "0.18.15",
     "prettier": "3.10.3",
     "shiki": "4.6.1"
   }

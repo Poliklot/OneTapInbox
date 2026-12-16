@@ -318,6 +318,7 @@ class OneTapInbox extends HTMLElement {
   ];
   constructor() {
     super();
+    if (this.shadowRoot) return; // Upgrade an existing declarative shadow tree in place.
     this.attachShadow({ mode: "open" }).append(
       template.content.cloneNode(true),
     );

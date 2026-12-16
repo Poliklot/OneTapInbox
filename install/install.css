@@ -42,7 +42,7 @@ main.guide {
 }
 #stacks a {
   justify-content: flex-start;
-  padding: 9px 16px;
+  padding: 9px 12px;
   font-weight: 750;
   border-radius: 12px;
 }
@@ -54,9 +54,13 @@ main.guide {
   background: var(--paper);
   box-shadow: 0 4px 16px #1324480c;
 }
-#stacks [aria-current]::after {
+#stacks a::after {
   content: "→";
   margin-left: auto;
+  visibility: hidden;
+}
+#stacks [aria-current]::after {
+  visibility: visible;
 }
 #stacks a:nth-child(2) {
   margin-bottom: 12px;
@@ -206,7 +210,7 @@ footer a:hover,
     padding: 9px;
     font-size: 15px;
   }
-  #stacks [aria-current]::after {
+  #stacks a::after {
     content: none;
   }
   #stacks a:nth-child(2) {

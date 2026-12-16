@@ -147,6 +147,8 @@ docker run --rm -p 127.0.0.1:3000:3000 onetapinbox
 
 ## Contribute
 
+The site is prerendered for GitHub Pages. Edit the templates and messages under `demo/` and `install/`, then run `npm run guide` and commit both generated HTML pages. Run the same command after changing the default widget, artwork or provider list. `npm test` checks that the output is current.
+
 Add public aliases and inbox links in [providers.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js), a local [service logo](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) with its source, regenerate the sheet with `npm run icons`, then add MX rules in [mx.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/mx.js) and regression tests in test/. Run npm test. For app links please include the OS and mail app version you tested. Never include real mailbox data or keys.
 
 The [2025 prototype](https://github.com/Poliklot/OneTapInbox/tree/prototype-2025) includes the old NestJS service, admin UI, dashboard and catalog experiment for historical reference. Its API differs from this release. Do not deploy the prototype.

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="author" content="Игорь Майоров / Poliklot" />
+    <meta name="theme-color" content="#dceeff" />
+    <title>OneTapInbox — One tap to your inbox</title>
+    <meta
+      name="description"
+      content="Try a ready-to-use email confirmation widget. OneTapInbox opens the right inbox after sign-up or a password reset. A free project by Igor Mayorov."
+    />
+    <link rel="icon" href="./demo/mark.svg?v=0.5.0" />
+    <link rel="preload" href="./demo/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="./demo/fonts/manrope-cyrillic-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- initial preferences -->
+    <link rel="stylesheet" href="./demo/style.css?v=stable1" />
+    <script type="importmap">
+      {
+        "imports": {
+          "./src/index.js": "./src/index.js?v=0.5.0",
+          "./src/providers.js": "./src/providers.js?v=0.5.0",
+          "./src/element.js": "./src/element.js?v=stable1",
+          "./src/post.js": "./src/post.js?v=0.5.0",
+          "./src/logo-url.js": "./demo/logo-url.js?v=0.5.0",
+          "./src/logos.js": "./src/logos.js?v=0.5.0",
+          "./demo/builder.js": "./demo/builder.js?v=0.5.0"
+        }
+      }
+    </script>
+    <link rel="modulepreload" href="./demo/site.js?v=stable1" />
+    <link rel="modulepreload" href="./demo/messages.js" />
+    <link rel="modulepreload" href="./demo/samples.js" />
+    <link rel="modulepreload" href="./src/element.js?v=stable1" />
+    <link rel="modulepreload" href="./demo/builder.js?v=0.5.0" />
+    <script type="module" src="./demo/demo.js?v=stable1"></script>
+  </head>
+  <body>
+    <!-- header -->
+    <main>
+      <section class="pitch">
+        <h1>
+          <span data-t="first">One tap to</span><br /><span
+            class="ink"
+            data-t="second"
+            >your inbox.</span
+          >
+        </h1>
+        <p data-t="intro">
+          After sign-up or a password reset, give people a button that opens the
+          right inbox.
+        </p>
+        <div class="actions">
+          <button id="get" class="primary" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h3m6 0h9M3 17h9m6 0h3" />
+              <circle cx="9" cy="7" r="3" />
+              <circle cx="15" cy="17" r="3" />
+            </svg>
+            <span data-t="get">Customize widget</span>
+          </button>
+          <button id="install" type="button">
+            <code>npm i onetapinbox</code>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="12" height="13" rx="2" />
+              <path
+                d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"
+              />
+            </svg>
+          </button>
+        </div>
+        <a class="guide-link" href="./install/" data-site>
+          <span data-t="guide">Installation guide</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h16m-6-6 6 6-6 6" />
+          </svg>
+        </a>
+      </section>
+      <section class="demo" aria-label="Demo">
+        <svg class="flight" viewBox="0 0 240 136" aria-hidden="true">
+          <path
+            stroke-dasharray="6 7"
+            d="M6 96C36 105 93 98 105 50C116 5 61 19 78 53C97 98 149 81 198 47"
+          />
+          <path class="plane" d="M184 45 234 19 217 66 206 48 197 56 196 45Z" />
+          <path d="m196 45 38-26-28 29" />
+        </svg>
+        <one-tap-inbox id="preview" email="hello@gmail.com">
+          <label class="address" slot="address">
+            <span id="measure" aria-hidden="true">hello@gmail.com</span>
+            <input
+              id="email"
+              type="email"
+              aria-label="Try an email address"
+              placeholder="you@example.com"
+              value="hello@gmail.com"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="254"
+            />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="m15 5 4 4M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z"
+              />
+            </svg>
+          </label>
+        </one-tap-inbox>
+        <div class="picker">
+          <button type="button" id="prev" aria-label="Previous provider">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 5-7 7 7 7" />
+            </svg>
+          </button>
+          <div id="providers"></div>
+          <button type="button" id="next" aria-label="Next provider">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+        <p id="hint" data-t="hint">
+          Pick a service or edit the address. No mail is sent.
+        </p>
+        <button
+          id="browse"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="directory"
+        >
+          <span data-t="browse"></span
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </button>
+        <noscript>Enable JavaScript to try OneTapInbox.</noscript>
+      </section>
+    </main>
+    <footer>
+      <a
+        href="https://github.com/Poliklot/OneTapInbox/blob/main/LICENSE"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5" />
+        </svg>
+        <span data-t="free">Free &amp; open source</span>
+      </a>
+      <span
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="11" rx="3" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" /></svg
+        ><span data-t="privacy">Your address stays in your browser</span></span
+      >
+    </footer>
+    <dialog id="directory" aria-labelledby="directory-title">
+      <div class="top">
+        <h2 id="directory-title" data-t="directory">Mail services</h2>
+        <button class="dismiss" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M6 18 18 6" />
+          </svg>
+        </button>
+      </div>
+      <input
+        id="find"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        autofocus
+      />
+      <div id="results"></div>
+      <button id="other" type="button" data-t="other" hidden>
+        Other domain
+      </button>
+      <p data-t="missing" id="missing" hidden>No matching providers.</p>
+    </dialog>
+    <dialog id="builder" aria-labelledby="modal-heading">
+      <div class="top">
+        <h2 id="modal-heading" data-t="modal">Widget builder</h2>
+        <button type="button" id="reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4v6h6M4 10a8.2 8.2 0 1 1 .8 6" />
+          </svg>
+          <span data-t="reset">Reset</span>
+        </button>
+        <button id="close" class="dismiss" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M6 18 18 6" />
+          </svg>
+        </button>
+      </div>
+      <div class="embed">
+        <section class="editor">
+          <div class="tabs" role="tablist" aria-labelledby="modal-heading">
+            <button
+              type="button"
+              role="tab"
+              id="style-tab"
+              data-panel="appearance"
+              aria-controls="appearance"
+              aria-selected="true"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M13 21a9 9 0 1 1 8-9c0 3-2 4-4 4h-3c-2 0-2 1-1 2s1 3 0 3Z"
+                />
+                <circle cx="7" cy="12" r="0.8" />
+                <circle cx="10" cy="8" r="0.8" />
+                <circle cx="15" cy="8" r="0.8" />
+              </svg>
+              <span data-t="design">Style</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="layout-tab"
+              data-panel="layout"
+              aria-controls="layout"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <path d="M3 10h18M10 10v10" />
+              </svg>
+              <span data-t="layout">Layout</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="texts-tab"
+              data-panel="texts"
+              aria-controls="texts"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 8V5h12v3M9 5v14m-3 0h6M14 12v-2h8v2m-4-2v9m-2 0h4"
+                />
+              </svg>
+              <span data-t="texts">Text</span>
+            </button>
+          </div>
+          <div
+            id="appearance"
+            class="panel"
+            role="tabpanel"
+            aria-labelledby="style-tab"
+          >
+            <div class="setting-row">
+              <span data-t="theme">Theme</span>
+              <div
+                class="options"
+                id="scheme"
+                role="group"
+                aria-label="Widget theme"
+              >
+                <button type="button" data-scheme="auto" data-t="auto">
+                  Auto
+                </button>
+                <button type="button" data-scheme="light" data-t="light">
+                  Light
+                </button>
+                <button type="button" data-scheme="dark" data-t="dark">
+                  Dark
+                </button>
+              </div>
+            </div>
+            <div class="style-bar">
+              <h3 id="styles-title">
+                <span class="sliders" data-t="styles">Presets</span>
+                <span class="back" data-t="colorsAndShape"
+                  >Colors and shape</span
+                >
+              </h3>
+              <button
+                id="customize"
+                type="button"
+                aria-controls="custom"
+                aria-expanded="false"
+              >
+                <svg class="sliders" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 7h3m6 0h9M3 17h9m6 0h3" />
+                  <circle cx="9" cy="7" r="3" />
+                  <circle cx="15" cy="17" r="3" />
+                </svg>
+                <span class="sliders" data-t="customize">Fine-tune</span>
+                <svg class="back" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 12H4m7-7-7 7 7 7" />
+                </svg>
+                <span class="back" data-t="styles">Presets</span>
+              </button>
+            </div>
+            <div id="presets" role="group" aria-labelledby="styles-title"></div>
+            <div id="custom" hidden>
+              <p id="palette-tip" data-t="paletteTip">
+                Edit each palette separately. Choose Auto to use both.
+              </p>
+              <div id="colors"></div>
+              <div id="corners"></div>
+            </div>
+            <p id="contrast" role="status" data-t="contrast" hidden>
+              Low contrast. Try a darker text or a lighter background.
+            </p>
+          </div>
+          <div
+            id="layout"
+            class="panel"
+            role="tabpanel"
+            aria-labelledby="layout-tab"
+            hidden
+          >
+            <div id="formats">
+              <button type="button" id="full">
+                <span class="mini art" aria-hidden="true"></span>
+                <span data-t="card">Illustrated card</span>
+              </button>
+              <button type="button" id="plain">
+                <span class="mini" aria-hidden="true"></span>
+                <span data-t="plain">Simple card</span>
+              </button>
+              <button type="button" id="compact">
+                <span class="mini" aria-hidden="true"></span>
+                <span data-t="button">Button only</span>
+              </button>
+            </div>
+            <div class="setting-row card-only">
+              <span id="address-label" data-t="addressLabel">Email</span>
+              <div
+                class="options"
+                id="address-mode"
+                role="group"
+                aria-labelledby="address-label"
+              >
+                <button type="button" data-address="full" data-t="showFull">
+                  Full
+                </button>
+                <button type="button" data-address="masked" data-t="showMasked">
+                  Masked
+                </button>
+                <button type="button" data-address="hidden" data-t="showNone">
+                  Hidden
+                </button>
+              </div>
+            </div>
+            <label id="decoration"
+              ><input type="checkbox" checked id="logo" /><span data-t="logo"
+                >Show service logo</span
+              ></label
+            >
+          </div>
+          <div
+            id="texts"
+            class="panel"
+            role="tabpanel"
+            aria-labelledby="texts-tab"
+            hidden
+          >
+            <div class="setting-row">
+              <span data-t="language">Language</span>
+              <div
+                class="options"
+                id="locale"
+                role="group"
+                aria-label="Widget language"
+              >
+                <button type="button" data-locale="auto" data-t="auto">
+                  Auto
+                </button>
+                <button type="button" data-locale="en" lang="en">
+                  English
+                </button>
+                <button type="button" data-locale="ru" lang="ru">
+                  Русский
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="example">
+          <div class="previewbar">
+            <label for="service" data-t="preview">Preview</label>
+            <button
+              id="service"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="directory"
+            >
+              <span></span
+              ><svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m4 6 4 4 4-4" />
+              </svg>
+            </button>
+          </div>
+          <div class="canvas">
+            <one-tap-inbox id="example" email="hello@gmail.com"></one-tap-inbox>
+          </div>
+        </section>
+      </div>
+      <div class="tools">
+        <button
+          id="show-code"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="code"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16" />
+          </svg>
+          <span data-t="code">Code &amp; files</span>
+        </button>
+        <button id="copy" class="primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="13" rx="2" />
+            <path
+              d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"
+            />
+          </svg>
+          <span data-t="copy">Copy HTML</span>
+        </button>
+      </div>
+      <div role="status" class="note"></div>
+    </dialog>
+
+    <dialog id="code" aria-labelledby="code-title">
+      <div class="top">
+        <h2 id="code-title" data-t="installTitle">Install widget</h2>
+        <button class="dismiss" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M6 18 18 6" />
+          </svg>
+        </button>
+      </div>
+      <p id="instructions" data-t="instructions">
+        Replace the sample email and paste this HTML on your confirmation page.
+      </p>
+      <pre tabindex="0"><code id="snippet"></code></pre>
+      <div class="tools">
+        <div class="files">
+          <button id="download" type="button" data-t="download">
+            Save HTML ↓
+          </button>
+          <a
+            href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.5.1/OneTapInbox-0.5.1.zip"
+            data-t="source"
+            >Source ZIP ↓</a
+          >
+        </div>
+        <button id="copy-snippet" class="primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="13" rx="2" />
+            <path
+              d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"
+            />
+          </svg>
+          <span data-t="copy">Copy HTML</span>
+        </button>
+      </div>
+      <p data-t="hosting">
+        For self-hosting, use the source ZIP and change the script URL to
+        ./src/element.js.
+      </p>
+      <div role="status" class="note"></div>
+    </dialog>
+    <div role="status" class="note"></div>
+  </body>
+</html>

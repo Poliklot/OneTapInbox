@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="author" content="Игорь Майоров / Poliklot" />
+    <meta name="theme-color" content="#dceeff" />
+    <title>OneTapInbox — Installation</title>
+    <meta
+      name="description"
+      content="Install OneTapInbox with HTML, npm, PHP, Go, Next.js, React, Vue, Django or Laravel."
+    />
+    <link rel="icon" href="../demo/mark.svg?v=0.5.0" />
+    <link rel="preload" href="../demo/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../demo/fonts/manrope-cyrillic-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- initial preferences -->
+    <link rel="stylesheet" href="../demo/style.css?v=stable1" />
+    <link rel="stylesheet" href="./install.css?v=stable1" />
+    <link rel="modulepreload" href="../demo/site.js?v=stable1" />
+    <link rel="modulepreload" href="../src/element.js?v=stable1" />
+    <script type="module" src="./install.js?v=stable1"></script>
+  </head>
+  <body>
+    <!-- header -->
+    <main class="guide">
+      <h1 data-t="title">Install OneTapInbox</h1>
+      <p data-t="intro"></p>
+      <div class="workspace">
+        <div id="stacks" role="navigation"></div>
+        <article>
+          <section id="basics">
+            <h2><a href="#basics" data-t="basics">Getting started</a></h2>
+            <div class="overview">
+              <div>
+                <h3 data-t="what"></h3>
+                <p data-t="answer"></p>
+                <h3 data-t="method"></h3>
+                <p data-t="choose"></p>
+                <h3 data-t="other"></h3>
+                <p data-t="generic"></p>
+              </div>
+              <aside>
+                <one-tap-inbox
+                  email="hello@gmail.com"
+                  address="masked"
+                ></one-tap-inbox>
+                <a href="../#builder" class="guide-link" data-site
+                  ><span data-t="builder"></span
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+                ></a>
+              </aside>
+            </div>
+            <h3 data-t="privacy"></h3>
+            <p data-t="safety"></p>
+            <h3 data-t="test"></h3>
+            <p data-t="check"></p>
+          </section>
+          <section id="local">
+            <h2><a href="#local" data-t="local">Self-hosting</a></h2>
+            <p data-t="hosting"></p>
+            <a
+              class="download"
+              href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.5.1/OneTapInbox-0.5.1.zip"
+              data-t="zip"
+            ></a>
+          </section>
+          <!-- examples -->
+        </article>
+      </div>
+    </main>
+    <script>
+      // Resolve deep links as soon as the article exists, before deferred modules.
+      const links = document.querySelectorAll("#stacks a");
+      const current = Array.from(links).find(link => link.hash === location.hash);
+      (current || links[0]).setAttribute("aria-current", "location");
+      if (location.hash) {
+        const section = document.getElementById(location.hash.slice(1));
+        if (section?.matches("article section")) section.scrollIntoView();
+      }
+    </script>
+    <footer>
+      <a href="../" data-site data-t="home"></a
+      ><a
+        id="docs"
+        href="https://github.com/Poliklot/OneTapInbox#readme"
+        data-t="docs"
+      ></a>
+    </footer>
+    <div role="status" class="note"></div>
+    <noscript
+      ><a href="https://github.com/Poliklot/OneTapInbox#readme"
+        >Installation instructions on GitHub</a
+      ></noscript
+    >
+  </body>
+</html>

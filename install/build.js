@@ -1,10 +1,9 @@
-import { readFile, writeFile } from "node:fs/promises";
 import { format } from "prettier";
 import { codeToHtml } from "shiki";
 import { examples } from "./examples.js";
 
 // Commit the rendered examples so Pages needs no build or client-side tokenizer.
-const page = new URL("index.html", import.meta.url);
+
 const parsers = {
   js: "babel",
   jsx: "babel",
@@ -42,15 +41,4 @@ export async function renderExamples() {
     );
   }
   return sections.join("\n");
-}
-if (import.meta.main) {
-  const html = await readFile(page, "utf8");
-  const rendered = await renderExamples();
-  await writeFile(
-    page,
-    html.replace(
-      /<!-- examples -->[^]*?<!-- end examples -->/,
-      () => `<!-- examples -->\n${rendered}\n<!-- end examples -->`,
-    ),
-  );
 }
