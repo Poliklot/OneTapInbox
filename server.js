@@ -2,9 +2,14 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { lookupProvider } from "./src/mx.js";
 import { validDomain } from "./src/index.js";
+import { providers } from "./src/providers.js";
 
 const assets = new Map([
   ["/", "text/html"],
+  ["/demo/mark.svg", "image/svg+xml"],
+  ["/demo/demo.js", "text/javascript"],
+  ["/demo/style.css", "text/css"],
+  ...providers.map(({ id }) => [`/demo/icons/${id}.svg`, "image/svg+xml"]),
   ["/src/index.js", "text/javascript"],
   ["/src/providers.js", "text/javascript"],
   ["/src/widget.css", "text/css"],

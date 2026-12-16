@@ -1,6 +1,6 @@
 # OneTapInbox
 
-[По-русски](README.ru.md)
+[Live demo](https://poliklot.github.io/OneTapInbox/) · [По-русски](https://github.com/Poliklot/OneTapInbox/blob/main/README.ru.md)
 
 Give people a shortcut to their inbox after sign-up, a password reset or a magic link. The browser recognizes 42 domains across 11 providers without making a network request. No runtime dependencies, tracking, API keys or subscription.
 
@@ -15,7 +15,7 @@ npm test
 npm start
 ```
 
-The demo never sends mail. Type an address to preview the button. Only clicking a link navigates to a mail provider.
+The demo never sends mail. Type an address to preview the button. Click the button or press Enter in the field to open webmail.
 
 ## Add it to a site
 
@@ -37,7 +37,7 @@ const widget = createInboxWidget({
 // Call widget.destroy() on unmount.
 ```
 
-For plain HTML, copy src/ to your site and follow [the demo](index.html). Customize the CSS variables `--oti-accent`, `--oti-text` and `--oti-focus`. Translate the widget with `labels: { open, app, unknown }`.
+For plain HTML, copy src/ to your site and load the CSS with a link tag and import createInboxWidget from ./src/index.js in a module script. Customize the CSS variables `--oti-accent`, `--oti-text` and `--oti-focus`. Translate the widget with `labels: { open, app, unknown }`.
 
 ### Bring your own UI
 
@@ -77,7 +77,7 @@ docker run --rm -p 127.0.0.1:3000:3000 onetapinbox
 
 ## Contribute
 
-Add public aliases and inbox links in [providers.js](src/providers.js), MX rules in [mx.js](src/mx.js) and regression tests in test/. Run npm test. For app links please include the OS and mail app version you tested. Never include real mailbox data or keys.
+Add public aliases and inbox links in [providers.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js), a matching SVG in demo/icons, MX rules in [mx.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/mx.js) and regression tests in test/. Run npm test. For app links please include the OS and mail app version you tested. Never include real mailbox data or keys.
 
 The [2025 prototype](https://github.com/Poliklot/OneTapInbox/tree/prototype-2025) includes the old NestJS service, admin UI, dashboard and catalog experiment for historical reference. Its API differs from this release. Do not deploy the prototype.
 

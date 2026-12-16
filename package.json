@@ -1,10 +1,13 @@
 {
   "name": "onetapinbox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Open the right inbox after sign-up or password reset. Local detection and optional self-hosted MX lookup.",
   "type": "module",
   "license": "ISC",
-  "repository": "github:Poliklot/OneTapInbox",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Poliklot/OneTapInbox.git"
+  },
   "exports": {
     ".": "./src/index.js",
     "./mx": "./src/mx.js",
@@ -12,11 +15,18 @@
   },
   "files": [
     "src",
-    "server.js",
-    "index.html"
+    "README.ru.md"
   ],
   "scripts": {
     "test": "node --test",
     "start": "node server.js"
-  }
+  },
+  "homepage": "https://poliklot.github.io/OneTapInbox/",
+  "keywords": [
+    "email",
+    "inbox",
+    "magic-link",
+    "verification",
+    "webmail"
+  ]
 }
