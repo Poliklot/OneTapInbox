@@ -1,0 +1,33 @@
+name: Publish Python release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Released version without the v prefix
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    environment: pypi
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch and verify the two tested release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          mkdir dist
+          cd dist
+          for file in "onetapinbox-$VERSION-py3-none-any.whl" "onetapinbox-$VERSION.tar.gz"; do
+            gh release download "v$VERSION" -R "$GITHUB_REPOSITORY" -p "$file"
+            hash=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$VERSION" \
+              | jq -er --arg file "$file" '.assets[] | select(.name == $file) | .digest | ltrimstr("sha256:")')
+            echo "$hash  $file" | shasum -a 256 -c -
+          done
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
