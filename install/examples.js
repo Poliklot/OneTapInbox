@@ -1,5 +1,3 @@
-const release =
-  "https://github.com/Poliklot/OneTapInbox/releases/download/v0.6.0";
 const npm = [
   "Terminal",
   "bash",
@@ -125,11 +123,7 @@ defineProps({ email: { type: String, required: true } });
   ],
   django: [
     "Django",
-    [
-      "Terminal",
-      "bash",
-      `python -m pip install ${release}/onetapinbox-0.6.0-py3-none-any.whl`,
-    ],
+    ["Terminal", "bash", "python -m pip install onetapinbox"],
     ["settings.py", "python", 'INSTALLED_APPS += ["onetapinbox"]'],
     [
       "templates/sent.html",
