@@ -9,7 +9,7 @@
     <title>OneTapInbox — One tap to your inbox</title>
     <meta
       name="description"
-      content="Try a ready-to-use email confirmation widget. OneTapInbox opens the right inbox after sign-up or a password reset. A free project by Igor Mayorov."
+      content="Turn “Check your email” into an “Open Gmail” or “Open Outlook” button. A free, open-source widget for sign-ups, magic links and password resets."
     />
     <link rel="icon" href="./demo/mark.svg?v=0.5.0" />
     <link rel="expect" href="#site-footer" blocking="render" />

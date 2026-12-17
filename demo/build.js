@@ -86,6 +86,40 @@ function previewMarkup(host, docs) {
  }
  </script>`;
 }
+// Crawlers read the prerendered head without running the language switcher.
+function socialPreview(page, docs) {
+  const root = "https://poliklot.github.io/OneTapInbox/";
+  const url = docs ? root + "install/" : root;
+  const image = root + "demo/onetapinbox-social-v1.jpg";
+  const alt = "OneTapInbox shows an Open Gmail button for a Gmail address.";
+  const title = page.title;
+  const description = page.querySelector('meta[name="description"]').content;
+  const tags = {
+    "og:type": "website",
+    "og:site_name": "OneTapInbox",
+    "og:url": url,
+    "og:title": title,
+    "og:description": description,
+    "og:image": image,
+    "og:image:type": "image/jpeg",
+    "og:image:width": "1200",
+    "og:image:height": "630",
+    "og:image:alt": alt,
+    "twitter:card": "summary_large_image",
+    "twitter:title": title,
+    "twitter:description": description,
+    "twitter:image": image,
+    "twitter:image:alt": alt,
+  };
+  const icon = page.querySelector('link[rel="icon"]');
+  for (const [key, value] of Object.entries(tags)) {
+    const meta = page.createElement("meta");
+    meta.setAttribute("content", value);
+    meta.setAttribute(key.startsWith("og:") ? "property" : "name", key);
+    icon.before(meta, "\n    ");
+  }
+}
+
 async function render(docs) {
   const messages = docs ? guide : home;
   const prefix = docs ? "../" : "./";
@@ -98,6 +132,7 @@ async function render(docs) {
     )
     .replace("<!-- examples -->", () => examples);
   const page = parseHTML(source).document;
+  socialPreview(page, docs);
   const $ = (s) => page.querySelector(s);
   $(".brand").insertAdjacentHTML("afterbegin", post);
   $("#language").innerHTML = localized("RU", "EN");

@@ -84,6 +84,33 @@ test("the published pages match their prerendered sources", async () => {
   }
 });
 
+test("the demo and install guide share a large social image before scripts run", async () => {
+  const { parseHTML } = await import("linkedom");
+  const base = "https://poliklot.github.io/OneTapInbox/";
+  for (const dir of ["", "install/"]) {
+    const html = await readFile(
+      new URL(`../${dir}index.html`, import.meta.url),
+      "utf8",
+    );
+    const { document } = parseHTML(html);
+    const og = (key) =>
+      document.head.querySelector(`meta[property="og:${key}"]`).content;
+    const twitter = (key) =>
+      document.head.querySelector(`meta[name="twitter:${key}"]`).content;
+    assert.equal(og("url"), base + dir);
+    assert.equal(og("title"), document.title);
+    assert.equal(twitter("card"), "summary_large_image");
+    assert.equal(twitter("image"), og("image"));
+    assert.ok(og("image").startsWith(base));
+    assert.equal(og("image:width"), "1200");
+    assert.equal(og("image:height"), "630");
+    const jpg = await readFile(
+      new URL("../" + og("image").slice(base.length), import.meta.url),
+    );
+    assert.equal(jpg.readUInt16BE(), 0xffd8);
+  }
+});
+
 test("site and READMEs share all four registry links and local badges", async () => {
   const read = (file) =>
     readFile(new URL("../" + file, import.meta.url), "utf8");
