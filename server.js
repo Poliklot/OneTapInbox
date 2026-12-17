@@ -8,6 +8,7 @@ import { validDomain } from "./src/index.js";
 const assets = new Map([
   ["/", "text/html"],
   ["/install/", "text/html"],
+  ["/docs/inboxes.json", "application/json"],
   ["/install/install.css", "text/css"],
   ["/install/install.js", "text/javascript"],
   ["/demo/messages.js", "text/javascript"],

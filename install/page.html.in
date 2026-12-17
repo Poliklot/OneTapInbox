@@ -59,6 +59,13 @@
           </section>
           <section id="local">
             <h2><a href="#local" data-t="local">Self-hosting</a></h2>
+            <p data-t="independent"></p>
+            <h3 data-t="nativeTitle"></h3>
+            <p data-t="native"></p>
+            <a class="download" href="../docs/inboxes.json" download="inboxes.json" data-t="catalog"></a>
+            <h3 data-t="networkTitle"></h3>
+            <p data-t="network"></p>
+            <h3 data-t="assetsTitle"></h3>
             <p data-t="hosting"></p>
           </section>
           <!-- examples -->

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "onetapinbox"
-version = "0.6.0"
+version = "0.6.1"
 description = "Pre-rendered inbox buttons for Python and Django"
 readme = "python/README.md"
 requires-python = ">=3.9"

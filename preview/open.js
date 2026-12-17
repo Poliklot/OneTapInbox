@@ -10,9 +10,18 @@ async function openPreview({ id, key: fragment }) {
     decryptPreview(id, fragment),
     renderer,
   ]);
-  if (id) return modules.showPartner(payload);
-  const [{ domainOf, getInbox }, { post }] = modules;
-  showOriginal(payload, domainOf, getInbox, post);
+  if (id) modules.showPartner(payload);
+  else {
+    const [{ domainOf, getInbox }, { post }] = modules;
+    showOriginal(payload, domainOf, getInbox, post);
+  }
+  const link = document.createElement("a");
+  link.href = "../install/?lang=ru#local";
+  link.className = "local-guide";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Как сделать кнопку без стороннего кода ↗";
+  $("#install-php > div")?.append(link);
 }
 
 async function decryptPreview(id, fragment) {

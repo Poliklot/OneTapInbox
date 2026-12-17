@@ -5,7 +5,7 @@ import { createInboxWidget, widgetText } from "../src/index.js";
 import { providers } from "../src/providers.js";
 import { logoFile } from "../src/logo-url.js";
 
-// Run in a separate Node process. Only catalog data reaches the generated PHP.
+// Run in a separate Node process. Only catalog data reaches the generated files.
 globalThis.document = parseHTML("<html></html>").document;
 const target = document.createElement("div");
 function asset(path) {
@@ -16,6 +16,7 @@ function asset(path) {
 const quote = (s) =>
   "'" + s.replaceAll("\\", "\\\\").replaceAll("'", "\\'") + "'";
 const domains = {};
+const links = {};
 const fragments = new Map();
 for (const { id, domains: aliases } of providers) {
   const src = asset("icons/" + logoFile(id));
@@ -32,6 +33,7 @@ for (const { id, domains: aliases } of providers) {
       img.setAttribute("referrerpolicy", "no-referrer");
       return target.innerHTML;
     });
+    links[domain] = target.querySelector("a").getAttribute("href");
     const key = JSON.stringify(pair);
     if (!fragments.has(key)) fragments.set(key, fragments.size);
     domains[domain] = fragments.get(key);
@@ -63,6 +65,20 @@ ${catalog.buttons.map((pair) => "        [" + pair.map(quote).join(", ") + "],")
 `;
 for (const [path, content] of [
   ["php/Catalog.php", data],
+  [
+    "docs/inboxes.json",
+    JSON.stringify(
+      {
+        license: readFileSync(
+          new URL("../LICENSE", import.meta.url),
+          "utf8",
+        ).trim(),
+        domains: links,
+      },
+      null,
+      2,
+    ) + "\n",
+  ],
   ["src/catalog.json", JSON.stringify(catalog, null, 2) + "\n"],
 ]) {
   const file = new URL("../" + path, import.meta.url);

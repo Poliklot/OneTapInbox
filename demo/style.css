@@ -937,13 +937,27 @@ input[type="range"] {
 #layout .setting-row {
   margin-top: 16px;
 }
-#decoration {
+.local-option {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+#code p a {
+  display: inline;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#decoration,
+.local-option {
   margin-top: 14px;
   gap: 9px;
   cursor: pointer;
   min-height: 28px;
 }
-#logo {
+#logo,
+#self-host {
   accent-color: var(--blue);
   width: 18px;
   height: 18px;

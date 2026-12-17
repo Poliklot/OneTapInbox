@@ -1,4 +1,6 @@
 // Package onetapinbox renders inbox buttons without JavaScript or network lookups.
+// Render the link after sending mail. The embedded assets are served by your
+// application. A click goes directly to webmail without a tracking redirect.
 package onetapinbox
 
 import (

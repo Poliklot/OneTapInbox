@@ -8,7 +8,9 @@
 
 [![Сайт отправляет письмо на Gmail. Человек нажимает «Открыть Gmail» и переходит во входящие.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-ru.png)](https://poliklot.github.io/OneTapInbox/?lang=ru)
 
-OneTapInbox определяет сервис в браузере или на сервере по 366 доменам. Письмо отправляет ваш сайт. Виджет не читает почту и не требует ключей API.
+OneTapInbox находит почтовый сервис в локальном справочнике из 366 доменов. Кнопка ведёт прямо в почту. Она не читает письма и не отслеживает клики.
+
+**Для страницы восстановления пароля** можно оставить форму без изменений. После отправки письма покажите готовую ссылку с вашего сервера. При локальном размещении стилей и логотипов запросов к OneTapInbox нет. Можно взять [только справочник ссылок](https://poliklot.github.io/OneTapInbox/install/?lang=ru#local) и обойтись без библиотеки.
 
 Проект [Игоря Майорова / Poliklot](https://poliklot.ru/).
 
@@ -16,12 +18,12 @@ OneTapInbox определяет сервис в браузере или на с
 
 ## Быстрый старт
 
-Добавьте виджет на страницу, которую человек видит после отправки письма. Замените адрес в примере на адрес получателя.
+Добавьте виджет на страницу, которую человек видит после отправки письма. Пример загружает файлы с GitHub Pages. Для кнопки достаточно передать домен в виде `***@gmail.com`.
 
 ```html
 <script type="module" referrerpolicy="no-referrer"
   src="https://poliklot.github.io/OneTapInbox/src/element.js"></script>
-<one-tap-inbox email="hello@gmail.com" lang="ru"></one-tap-inbox>
+<one-tap-inbox email="***@gmail.com" address="hidden" lang="ru"></one-tap-inbox>
 ```
 
 С npm установите пакет и импортируйте компонент в клиентском коде. Оставьте тот же тег `<one-tap-inbox>` без внешнего скрипта.

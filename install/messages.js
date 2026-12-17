@@ -22,7 +22,17 @@ export const messages = {
     test: "Как проверить подключение?",
     check:
       "Проверьте `hello@gmail.com` и `hello@example.org`. В первом случае появится кнопка Gmail, во втором — подсказка. В серверном варианте отключите JavaScript и проверьте ссылку.",
-    local: "Кэш и статика",
+    local: "На своём сайте",
+    independent:
+      "Форму входа можно оставить как есть. После отправки письма ваш сервер выбирает ссылку по домену из локального справочника. Разместите стили и логотипы у себя. Готовой кнопке не нужны JavaScript и связь с OneTapInbox. В почту человек переходит напрямую по нажатию.",
+    nativeTitle: "Можно взять только ссылки?",
+    native:
+      'Да. Скачайте JSON, проверьте его и храните копию в проекте. В объекте `domains` найдите точное совпадение с доменом в нижнем регистре и используйте готовый URL в своей ссылке с `rel="noopener noreferrer"`. При неизвестном домене оставьте обычное сообщение. При сбросе пароля выбирайте ссылку по введённому адресу независимо от наличия аккаунта. Если человек ввёл только логин, не показывайте его почтовый сервис.',
+    catalog: "Скачать справочник ссылок · JSON ↓",
+    networkTitle: "Что видно при загрузке?",
+    network:
+      "Виджет не читает письма и не отслеживает клики. В примере с GitHub Pages хостинг видит запросы файлов, включая название сервиса в пути логотипа. Сам адрес в эти запросы не входит. Дополнительная проверка MX раскрывает домен DNS-серверу. В ссылку Gmail можно явно добавить адрес получателя (`selectAccount`) или отправителя для поиска (`sender`). По умолчанию эти параметры и проверка MX отключены.",
+    assetsTitle: "Кэш и статика",
     hosting:
       "Кэшируйте стили и иконки с учётом версии в URL. После обновления пакета повторите публикацию статики. Браузер запросит логотип только выбранной почты. Персональные страницы оставляйте приватными (`Cache-Control: private, no-store`). В примерах с public/ эта папка соответствует корню сайта.",
     html: "Для заранее известного домена создайте public/inbox.html при сборке с Node.js 22.12+. Замените gmail.com и ru нужными значениями. Команда перезапишет файл.",
@@ -67,7 +77,17 @@ export const messages = {
     test: "How can I test it?",
     check:
       "Try `hello@gmail.com` for Gmail and `hello@example.org` for a fallback hint. Disable JavaScript to check the server-rendered link.",
-    local: "Caching and assets",
+    local: "Self-hosting",
+    independent:
+      "Keep your sign-in form as it is. After sending the email, your server looks up a link in the local domain list. Serve the styles and icons yourself and the button needs no remote scripts, API or requests to OneTapInbox. A click takes the user straight to their mail provider.",
+    nativeTitle: "Can I use just the links?",
+    native:
+      'Download the JSON, review it and keep a copy in your project. Match the lowercase domain exactly in `domains` and use the listed URL in your own link with `rel="noopener noreferrer"`. For unknown domains keep the usual message. For password resets, use the submitted address whether or not an account exists. If the visitor entered only a username, omit the button.',
+    catalog: "Download inbox links · JSON ↓",
+    networkTitle: "What leaves the page?",
+    network:
+      "The widget never reads mail or tracks clicks. In the GitHub Pages example the host sees file requests, including the provider in the logo path. These requests omit the email address. Optional MX lookup sends the domain to a DNS resolver. Gmail links can include a recipient address (`selectAccount`) or a sender search (`sender`). These options and MX lookup are off by default.",
+    assetsTitle: "Caching and assets",
     hosting:
       "Cache CSS and icons using the version in the URL. Republish assets on upgrades. Only the matching logo loads. Keep personalized pages private (`Cache-Control: private, no-store`). Examples using public/ assume it maps to the site root.",
     html: "For a known domain, generate public/inbox.html at build time using Node.js 22.12+. Replace gmail.com and ru with your domain and language. The command overwrites this file.",

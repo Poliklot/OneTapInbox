@@ -37,7 +37,7 @@
 }
 </script>
     <link rel="stylesheet" href="./demo/fonts.css">
-    <link rel="stylesheet" href="./demo/style.css?v=stable2">
+    <link rel="stylesheet" href="./demo/style.css?v=061">
     <script type="importmap">
       {
         "imports": {
@@ -47,16 +47,17 @@
           "./src/post.js": "./src/post.js?v=0.5.0",
           "./src/logo-url.js": "./demo/logo-url.js?v=0.5.0",
           "./src/logos.js": "./src/logos.js?v=0.5.0",
-          "./demo/builder.js": "./demo/builder.js?v=0.5.0"
+          "./demo/messages.js": "./demo/messages.js?v=061",
+          "./demo/builder.js": "./demo/builder.js?v=061"
         }
       }
     </script>
     <link rel="modulepreload" href="./demo/site.js?v=stable1">
-    <link rel="modulepreload" href="./demo/messages.js">
+    <link rel="modulepreload" href="./demo/messages.js?v=061">
     <link rel="modulepreload" href="./demo/samples.js">
     <link rel="modulepreload" href="./src/element.js?v=stable1">
-    <link rel="modulepreload" href="./demo/builder.js?v=0.5.0">
-    <script type="module" src="./demo/demo.js?v=stable1"></script>
+    <link rel="modulepreload" href="./demo/builder.js?v=061">
+    <script type="module" src="./demo/demo.js?v=061"></script>
   </head>
   <body>
         <div class="sky" aria-hidden="true">      <svg viewBox="0 0 1600 540" preserveAspectRatio="none">
@@ -553,9 +554,9 @@ p {
         </svg>
         <span data-t="free"><span data-copy="en">Free &amp; open source</span><span data-copy="ru">Бесплатно, с открытым кодом</span></span>
       </a>
-      <span><svg viewBox="0 0 24 24" aria-hidden="true">
+      <a href="./install/#local" data-site=""><svg viewBox="0 0 24 24" aria-hidden="true">
           <rect x="5" y="10" width="14" height="11" rx="3" />
-          <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" /></svg><span data-t="privacy"><span data-copy="en">Your address stays in your browser</span><span data-copy="ru">Адрес остаётся в браузере</span></span></span>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" /></svg><span data-t="privacy"><span data-copy="en">Your address stays in your browser ↗</span><span data-copy="ru">Адрес остаётся в браузере ↗</span></span></a>
     </footer>
     <dialog id="directory" aria-labelledby="directory-title">
       <div class="top">
@@ -751,13 +752,17 @@ p {
       <p id="instructions" data-t="instructions">
         Replace the sample email and paste this HTML on your confirmation page.
       </p>
+      <label class="local-option">
+        <input type="checkbox" id="self-host">
+        <span data-t="selfHost">Host the widget on my site</span>
+      </label>
       <pre tabindex="0"><code id="snippet"></code></pre>
       <div class="tools">
         <div class="files">
           <button id="download" type="button" data-t="download">
             Save HTML ↓
           </button>
-          <a href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.6.0/OneTapInbox-0.6.0.zip" data-t="source">Source ZIP ↓</a>
+          <a href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.6.1/OneTapInbox-0.6.1.zip" data-t="source">Source ZIP ↓</a>
         </div>
         <button id="copy-snippet" class="primary" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -767,9 +772,9 @@ p {
           <span data-t="copy">Copy HTML</span>
         </button>
       </div>
-      <p data-t="hosting">
-        For self-hosting, use the source ZIP and change the script URL to
-        ./src/element.js.
+      <p>
+        <span id="host-tip" data-t="hosting"></span>
+        <a href="./install/#local" data-site="" data-t="noScript"></a>
       </p>
       <div role="status" class="note"></div>
     </dialog>

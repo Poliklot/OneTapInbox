@@ -11,7 +11,7 @@ export const messages = {
     hint: "Pick a service or edit the address. No mail is sent.",
     unknown:
       "We couldn’t identify your mail provider. Try one of the examples.",
-    privacy: "Your address stays in your browser",
+    privacy: "Your address stays in your browser ↗",
     free: "Free & open source",
     prev: "Previous provider",
     next: "Next provider",
@@ -45,8 +45,12 @@ export const messages = {
     code: "Code & files",
     language: "Language",
     installTitle: "Install widget",
+    selfHost: "Host the widget on my site",
     hosting:
-      "The script loads from GitHub Pages. To self-host, unpack the source ZIP and change the script URL to ./src/element.js.",
+      "This snippet loads the widget files from GitHub Pages. It picks the provider locally.",
+    localHosting:
+      "Copy the src folder from the ZIP next to your HTML page. The widget will load its files from your site.",
+    noScript: "Without JavaScript ↗",
     surface: "Card color",
     ink: "Text color",
     accent: "Button color",
@@ -87,7 +91,7 @@ export const messages = {
     get: "Настроить виджет",
     hint: "Смените адрес или выберите сервис. Демо не отправляет письма.",
     unknown: "Не узнали почтовый сервис. Попробуйте один из примеров.",
-    privacy: "Адрес остаётся в браузере",
+    privacy: "Адрес остаётся в браузере ↗",
     free: "Бесплатно, с открытым кодом",
     prev: "Предыдущая почта",
     next: "Следующая почта",
@@ -121,8 +125,12 @@ export const messages = {
     code: "Код и файлы",
     language: "Язык",
     installTitle: "Установка виджета",
+    selfHost: "Загружать виджет со своего сайта",
     hosting:
-      "Скрипт загружается с GitHub Pages. Для своего хостинга распакуйте ZIP и замените путь к скрипту на ./src/element.js.",
+      "Файлы виджета загружаются с GitHub Pages. Почтовый сервис определяется в браузере.",
+    localHosting:
+      "Положите папку src из ZIP рядом с HTML-страницей. Все файлы виджета будут загружаться с вашего сайта.",
+    noScript: "Как обойтись без JavaScript ↗",
     surface: "Фон карточки",
     ink: "Цвет текста",
     accent: "Фон кнопки",

@@ -38,3 +38,23 @@ test("unknown and invalid addresses produce plain hints", () => {
   ])
     assert.equal(button(input), widgetText("en").unknown);
 });
+
+test("the downloadable list is a standalone map of direct HTTPS destinations", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { domains, license } = JSON.parse(
+    await readFile(new URL("../docs/inboxes.json", import.meta.url), "utf8"),
+  );
+  assert.match(license, /ISC License/);
+  const aliases = providers.flatMap((p) => p.domains);
+  assert.deepEqual(Object.keys(domains).sort(), aliases.sort());
+  for (const domain of aliases) {
+    const url = new URL(domains[domain]);
+    assert.equal(url.protocol, "https:");
+    assert.equal(url.username + url.password, "");
+    assert.equal(
+      url.href,
+      getInbox({ email: "private@" + domain, target: "web" }).webUrl,
+    );
+    assert.doesNotMatch(url.href, /private|authuser|poliklot\.github\.io/);
+  }
+});

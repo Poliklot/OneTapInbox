@@ -50,7 +50,7 @@ use OneTapInbox\\Inbox;
   ],
   go: [
     "Go",
-    ["Terminal", "bash", "go get github.com/Poliklot/OneTapInbox@v0.6.0"],
+    ["Terminal", "bash", "go get github.com/Poliklot/OneTapInbox@v0.6.1"],
     [
       "inbox.go",
       "go",

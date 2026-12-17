@@ -209,6 +209,17 @@ main {
   margin: 12px 0 20px;
   color: var(--muted);
 }
+#install-php .local-guide {
+  display: block;
+  width: fit-content;
+  margin-top: 12px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 650;
+}
+.local-guide:hover {
+  text-decoration: underline;
+}
 #download {
   width: fit-content;
 }

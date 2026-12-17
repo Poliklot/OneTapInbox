@@ -1,5 +1,10 @@
 # OneTapInbox for Django
 
+Add the button to the confirmation page after sending the email. Your login form
+stays unchanged. Django picks the link locally. With same-origin static files,
+the browser needs no third-party scripts or OneTapInbox API. The link opens
+webmail directly without passing the email address or tracking clicks.
+
 Install with `python -m pip install onetapinbox`. Add `"onetapinbox"` to
 `INSTALLED_APPS` alongside `django.contrib.staticfiles` and deploy with
 `python manage.py collectstatic`. Django is only required for template tags.

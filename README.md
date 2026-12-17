@@ -8,7 +8,9 @@ Give people an **Open Gmail** button right after they sign up with a Gmail addre
 
 [![Your site sends a verification email. The user taps Open Gmail and reaches their inbox.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-en.png)](https://poliklot.github.io/OneTapInbox/?lang=en)
 
-Your site sends the email. OneTapInbox matches 366 domains locally in the browser or on your server. It never reads mail and needs no API keys.
+OneTapInbox matches 366 domains locally. The button links directly to the mail provider without reading messages or tracking clicks.
+
+**For password resets**, keep your form unchanged. Render a link on your server after sending the email. Host the CSS and icons yourself to avoid requests to OneTapInbox. You can also use [just the domain list](https://poliklot.github.io/OneTapInbox/install/?lang=en#local) without installing a library.
 
 Created by [Igor Mayorov / Poliklot](https://poliklot.ru/en/).
 
@@ -16,12 +18,12 @@ Created by [Igor Mayorov / Poliklot](https://poliklot.ru/en/).
 
 ## Quick start
 
-Add the widget to the page users see after you send the email. Replace the sample address with the recipient’s address.
+Add the widget to the page users see after you send the email. This example loads files from GitHub Pages. A placeholder such as `***@gmail.com` is enough to select the provider.
 
 ```html
 <script type="module" referrerpolicy="no-referrer"
   src="https://poliklot.github.io/OneTapInbox/src/element.js"></script>
-<one-tap-inbox email="hello@gmail.com" lang="en"></one-tap-inbox>
+<one-tap-inbox email="***@gmail.com" address="hidden" lang="en"></one-tap-inbox>
 ```
 
 Using npm? Install the package and import the component in your client code. Keep the same `<one-tap-inbox>` tag and omit the hosted script.

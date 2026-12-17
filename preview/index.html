@@ -964,13 +964,27 @@ input[type="range"] {
 #layout .setting-row {
   margin-top: 16px;
 }
-#decoration {
+.local-option {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+#code p a {
+  display: inline;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#decoration,
+.local-option {
   margin-top: 14px;
   gap: 9px;
   cursor: pointer;
   min-height: 28px;
 }
-#logo {
+#logo,
+#self-host {
   accent-color: var(--blue);
   width: 18px;
   height: 18px;
@@ -2051,6 +2065,17 @@ main {
   margin: 12px 0 20px;
   color: var(--muted);
 }
+#install-php .local-guide {
+  display: block;
+  width: fit-content;
+  margin-top: 12px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 650;
+}
+.local-guide:hover {
+  text-decoration: underline;
+}
 #download {
   width: fit-content;
 }
@@ -2541,6 +2566,6 @@ main {
         браузере.</noscript
       >
     </main>
-    <script type="module" async src="open.js?v=8"></script>
+    <script type="module" async src="open.js?v=9"></script>
   </body>
 </html>

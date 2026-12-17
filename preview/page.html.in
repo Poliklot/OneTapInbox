@@ -41,6 +41,6 @@
         браузере.</noscript
       >
     </main>
-    <script type="module" async src="open.js?v=8"></script>
+    <script type="module" async src="open.js?v=9"></script>
   </body>
 </html>

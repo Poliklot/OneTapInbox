@@ -1,4 +1,5 @@
 import { getInbox, maskEmail, widgetText } from "../src/index.js";
+import { messages } from "./messages.js";
 import { providerLogo } from "../src/logos.js";
 
 const $ = (selector) => document.querySelector(selector);
@@ -229,8 +230,15 @@ function refresh() {
     copy.setAttribute("style", "\n    " + declarations + "\n  ");
   }
   // The preview uses public samples, never a visitor's typed address.
+  const local = $("#self-host").checked;
+  const source = local
+    ? "./src/element.js"
+    : "https://poliklot.github.io/OneTapInbox/src/element.js";
+  const tip = $("#host-tip");
+  tip.dataset.t = local ? "localHosting" : "hosting";
+  tip.textContent = messages[document.documentElement.lang][tip.dataset.t];
   snippet.textContent =
-    '<script type="module" referrerpolicy="no-referrer"\n  src="https://poliklot.github.io/OneTapInbox/src/element.js"></script>\n' +
+    `<script type="module" referrerpolicy="no-referrer"\n  src="${source}"></script>\n` +
     copy.outerHTML;
 }
 
@@ -308,6 +316,7 @@ function reset() {
   layout = "full";
   address = "full";
   $("#logo").checked = true;
+  $("#self-host").checked = false;
   const defaults = widgetText(example.lang, address);
   for (const key of Object.keys(labels)) $("#" + key).value = defaults[key];
   applyPreset(presets.classic);
@@ -441,6 +450,7 @@ export function setupBuilder(copyCode, openDirectory) {
       locale = button.dataset.locale;
       sync();
     };
+  $("#self-host").onchange = refresh;
   $("#copy").onclick = $("#copy-snippet").onclick = () => copyCode(snippet);
   $("#download").onclick = () => {
     const file = new Blob(
