@@ -1,0 +1,14 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+$root = ($argv[1] ?? 'public') . '/onetapinbox';
+$src = __DIR__ . '/../src/';
+if (!is_dir("$root/icons") && !mkdir("$root/icons", 0755, true)) {
+    exit(1);
+}
+foreach (array_merge([$src . 'widget.css'], glob($src . 'icons/*')) as $file) {
+    if (!copy($file, $root . '/' . substr($file, strlen($src)))) {
+        exit(1);
+    }
+}

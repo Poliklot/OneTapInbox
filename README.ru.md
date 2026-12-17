@@ -8,9 +8,11 @@
 
 [![Сайт отправляет письмо на Gmail. Человек нажимает «Открыть Gmail» и переходит во входящие.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-ru.png)](https://poliklot.github.io/OneTapInbox/?lang=ru)
 
-OneTapInbox определяет сервис в браузере по 366 доменам. Письмо отправляет ваш сайт. Виджет не читает почту и не требует ключей API.
+OneTapInbox определяет сервис в браузере или на сервере по 366 доменам. Письмо отправляет ваш сайт. Виджет не читает почту и не требует ключей API.
 
 Проект [Игоря Майорова / Poliklot](https://poliklot.ru/).
+
+[PHP и Laravel без JavaScript](https://github.com/Poliklot/OneTapInbox/blob/main/php/README.md) · Готовая кнопка в первом HTML-ответе. Адрес остаётся на сервере.
 
 ## Быстрый старт
 
@@ -35,6 +37,24 @@ import 'onetapinbox/element'
 **Примеры с готовым кодом для вашего проекта**
 
 [HTML](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=html) · [PHP](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=php) · [Go](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=go) · [Next.js](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=next) · [JavaScript](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=npm) · [React](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=react) · [Vue 3](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=vue) · [Django](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=django) · [Laravel](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=laravel)
+
+## Серверный рендеринг и статический HTML
+
+Для Node.js 22.12+, Next.js, React и Vue 3 выполните в корне проекта
+
+```sh
+npm install onetapinbox && npx onetapinbox assets
+```
+
+```js
+import { button, stylesheet } from "onetapinbox/server";
+
+export function renderSent(email) {
+  return `<link rel="stylesheet" href="${stylesheet}">${button(email, "en")}`;
+}
+```
+
+Для статического сайта выполните `npx onetapinbox html gmail.com ru`. В React и Next.js импортируйте `InboxButton` из `onetapinbox/react`, в Vue — из `onetapinbox/vue`. Подключите `onetapinbox/widget.css` один раз. В Next.js используйте серверный компонент. Сборка выбирает готовые кнопки из общего каталога. Не передавайте полный адрес в клиентские props. Для статики указывайте версию в ключе кэша, а персональную страницу оставляйте приватной.
 
 ## Настроить под свой сайт
 

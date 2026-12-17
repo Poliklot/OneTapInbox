@@ -51,3 +51,9 @@ uploads/
 docker-compose.override.yml
 *.local.*
 tmp/
+
+# Local PHP dependencies
+/vendor/
+
+__pycache__/
+*.pyc

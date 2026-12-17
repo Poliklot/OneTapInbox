@@ -60,11 +60,6 @@
           <section id="local">
             <h2><a href="#local" data-t="local">Self-hosting</a></h2>
             <p data-t="hosting"></p>
-            <a
-              class="download"
-              href="https://github.com/Poliklot/OneTapInbox/releases/download/v0.5.1/OneTapInbox-0.5.1.zip"
-              data-t="zip"
-            ></a>
           </section>
           <!-- examples -->
         </article>

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "onetapinbox"
+version = "0.6.0"
+description = "Pre-rendered inbox buttons for Python and Django"
+readme = "python/README.md"
+requires-python = ">=3.9"
+license = "ISC"
+authors = [{name = "Igor Mayorov"}]
+
+[project.urls]
+Homepage = "https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=django"
+Source = "https://github.com/Poliklot/OneTapInbox"
+
+[tool.hatch.build.targets.sdist]
+include = ["python", "src/catalog.json", "src/widget.css", "src/icons", "LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/onetapinbox"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/catalog.json" = "onetapinbox/catalog.json"
+"src/icons" = "onetapinbox/static/onetapinbox/icons"
+"src/widget.css" = "onetapinbox/static/onetapinbox/widget.css"

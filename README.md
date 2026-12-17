@@ -8,9 +8,11 @@ Give people an **Open Gmail** button right after they sign up with a Gmail addre
 
 [![Your site sends a verification email. The user taps Open Gmail and reaches their inbox.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-en.png)](https://poliklot.github.io/OneTapInbox/?lang=en)
 
-Your site sends the email. OneTapInbox matches 366 domains locally in the browser. It never reads mail and needs no API keys.
+Your site sends the email. OneTapInbox matches 366 domains locally in the browser or on your server. It never reads mail and needs no API keys.
 
 Created by [Igor Mayorov / Poliklot](https://poliklot.ru/en/).
+
+[Server-rendered PHP and Laravel buttons](https://github.com/Poliklot/OneTapInbox/blob/main/php/README.md) · No client JavaScript. The email stays on your server.
 
 ## Quick start
 
@@ -35,6 +37,24 @@ import 'onetapinbox/element'
 **Ready-to-copy examples for your stack**
 
 [HTML](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=html) · [PHP](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=php) · [Go](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=go) · [Next.js](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=next) · [JavaScript](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=npm) · [React](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=react) · [Vue 3](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=vue) · [Django](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=django) · [Laravel](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=laravel)
+
+## Server rendering and static HTML
+
+For Node.js 22.12+, Next.js, React or Vue 3, run this in the project root.
+
+```sh
+npm install onetapinbox && npx onetapinbox assets
+```
+
+```js
+import { button, stylesheet } from "onetapinbox/server";
+
+export function renderSent(email) {
+  return `<link rel="stylesheet" href="${stylesheet}">${button(email, "en")}`;
+}
+```
+
+Generate a static fragment with `npx onetapinbox html gmail.com en`. Import `InboxButton` from `onetapinbox/react` for React and Next.js or `onetapinbox/vue` for Vue. Import `onetapinbox/widget.css` once. Use a Server Component in Next.js. The server selects a prebuilt button from the catalog. Keep real addresses out of client props. Cache assets by version and keep personalized pages private.
 
 ## Customize your widget
 

@@ -1,6 +1,6 @@
 {
   "name": "onetapinbox",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "A one-tap inbox button for email verification, password resets and magic links. Detects the mail provider locally, with no runtime dependencies.",
   "type": "module",
   "license": "ISC",
@@ -12,19 +12,26 @@
     ".": "./src/index.js",
     "./mx": "./src/mx.js",
     "./widget.css": "./src/widget.css",
-    "./element": "./src/element.js"
+    "./element": "./src/element.js",
+    "./server": "./src/server.js",
+    "./react": "./src/react.js",
+    "./vue": "./src/vue.js"
   },
   "files": [
     "src/*.js",
     "src/widget.css",
     "src/icons",
-    "README.ru.md"
+    "README.ru.md",
+    "src/*.d.ts",
+    "src/catalog.json",
+    "scripts/cli.js"
   ],
   "scripts": {
-    "test": "node --test",
+    "test": "node scripts/catalog.mjs --check && node --test",
     "start": "node server.js",
     "icons": "node demo/icons.js",
-    "guide": "node demo/build.js"
+    "guide": "node demo/build.js",
+    "catalog": "node scripts/catalog.mjs"
   },
   "homepage": "https://poliklot.github.io/OneTapInbox/",
   "keywords": [
@@ -53,5 +60,20 @@
     "linkedom": "0.18.15",
     "prettier": "3.10.3",
     "shiki": "4.6.1"
+  },
+  "bin": {
+    "onetapinbox": "scripts/cli.js"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vue": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
   }
 }

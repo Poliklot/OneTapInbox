@@ -12,40 +12,33 @@ export const messages = {
       "На страницу, которую человек видит после отправки письма. Ваш сайт отправляет письмо, а виджет определяет сервис по домену и открывает входящие по нажатию. Доступ к ящику ему не нужен.",
     method: "Что установить?",
     choose:
-      "OneTapInbox — браузерный компонент. Для проекта со сборкой есть пакет npm. В обычный HTML или серверный шаблон можно вставить тег script. Устанавливать библиотеку на языке бэкенда не нужно.",
+      "Выберите свой стек ниже. Серверный компонент вернёт готовую кнопку с логотипом без JavaScript. Для статической страницы есть генератор HTML. Для формы, где адрес меняется прямо в браузере, подойдёт веб-компонент.",
     other: "Моего фреймворка нет в списке",
     generic:
-      "Начните с HTML. Подставьте адрес через экранирование атрибутов в шаблонизаторе. Если адрес появляется после запроса, используйте пример JavaScript.",
+      "Если шаблонизатор может вставлять HTML, передайте ему результат серверной функции. Если доступен только браузер, используйте второй пример для HTML.",
     privacy: "Как скрыть адрес?",
     safety:
-      'По умолчанию виден весь адрес. Атрибут `address="masked"` скрывает часть имени на экране, но полный адрес остаётся в HTML. Чтобы не передавать имя в браузер, верните с сервера только домен с заглушкой, например `***@gmail.com`, и задайте `address="hidden"`. Если ввели только логин, не раскрывайте домен.',
+      "Сервер выбирает готовую разметку по домену и языку. Адрес в неё не попадает. Не сериализуйте email в клиентские props при гидратации. Для веб-компонента передавайте заглушку, например `***@gmail.com`. Маскировка полного адреса на экране оставляет его в DOM.",
     test: "Как проверить подключение?",
     check:
-      "Для `hello@gmail.com` появится кнопка Gmail, а для `hello@example.org` — подсказка. Если виджет не появился, проверьте в браузере загрузку модуля и его файлов. Для проверки отправлять письмо не нужно.",
-    local: "Без CDN",
+      "Проверьте `hello@gmail.com` и `hello@example.org`. В первом случае появится кнопка Gmail, во втором — подсказка. В серверном варианте отключите JavaScript и проверьте ссылку.",
+    local: "Кэш и статика",
     hosting:
-      "В примерах для HTML, PHP, Go и Django файлы загружает браузер с jsDelivr. Чтобы все запросы шли на ваш сайт, разместите папку `onetapinbox/src` из архива в каталоге статики вместе с `icons`. Замените URL в `src` на локальный путь к `element.js`. В Django используйте `{% load static %}` и `{% static 'onetapinbox/src/element.js' %}`, затем выполните `python manage.py collectstatic`.",
-    zip: "Скачать исходники · ZIP 0.5.1",
-    html: "Замените тестовый адрес на адрес получателя. Подключите модуль один раз на странице. Если на сайте уже есть свой текст подтверждения, добавьте атрибут `compact`, чтобы оставить только кнопки.",
-    php: "Передайте в шаблон `$email` из обработчика отправки. Функция `htmlspecialchars` безопасно подставит адрес в атрибут.",
-    go: "Укажите имя своего пакета. После отправки письма вызовите `renderInbox(w, email)` и обработайте ошибку. Пакет `html/template` экранирует адрес.",
-    next: "Установите пакет в корне приложения.",
-    nextConfig:
-      "Добавьте импорт и вызов `cpSync` в существующий конфиг Next.js, сохранив свои настройки. При запуске и сборке Next.js скопирует модуль и логотипы в `public/onetapinbox`.",
-    nextComponent:
-      "Перезапустите сервер и покажите `<Inbox email={email} />` в App Router. Если задан `basePath`, добавьте его к пути скрипта.",
-    npm: 'Для сборки с Vite добавьте на страницу `<div id="inbox"></div>`. Импортируйте функцию `showInbox` и вызовите `showInbox(email)`, когда сервер подтвердит отправку.',
+      "Кэшируйте стили и иконки с учётом версии в URL. После обновления пакета повторите публикацию статики. Браузер запросит логотип только выбранной почты. Персональные страницы оставляйте приватными (`Cache-Control: private, no-store`). В примерах с public/ эта папка соответствует корню сайта.",
+    html: "Для заранее известного домена создайте public/inbox.html при сборке с Node.js 22.12+. Замените gmail.com и ru нужными значениями. Команда перезапишет файл.",
+    dynamic:
+      "Если адрес определяется на странице, подключите веб-компонент один раз. В этом варианте нужен JavaScript, а модуль и логотип загружаются с GitHub Pages.",
+    php: "PHP 8.1+. В корне приложения выполните команду Composer. Подключите стили один раз и передайте в кнопку адрес из обработчика отправки. Для кэширования каталога включите OPcache.",
+    go: "Выполните команду в каталоге модуля Go 1.20+. Один раз вызовите `registerAssets(mux)` для своего ServeMux. После отправки письма вызовите `renderInbox(w, email)` и обработайте ошибку. Иконки и CSS встроены в бинарник.",
+    next: "App Router, серверный компонент. После отправки письма передайте адрес в `<Sent email={email} />` на сервере. Оставьте компонент серверным, чтобы адрес не попал в клиентский код.",
+    npm: "Для Node.js 22.12+ вызовите `renderSent(email)` в обработчике отправки. Верните результат в HTML и раздавайте public/ из корня сайта.",
     react:
-      "В клиентском приложении с Vite импортируйте компонент и покажите `<Inbox email={email} />` после отправки. Для Next.js используйте пример выше.",
-    vue: 'В клиентском приложении с Vite импортируйте `Inbox.vue` и покажите `<Inbox :email="email" />` после отправки. Функция `h` создаёт тег без настройки компилятора.',
+      "React 18+. Вставьте `<Sent email={email} />` в дерево для SSR или в клиентское приложение. Подключите стили один раз. В браузере используйте адрес с заглушкой.",
+    vue: 'Vue 3. Импортируйте Sent.vue и передайте `<Sent :email="email" />`. Компонент поддерживает SSR. Для гидратации достаточно адреса с заглушкой.',
     django:
-      "Передайте `email` в контекст шаблона. Оставьте автоматическое экранирование включённым. Этот вариант работает без настройки статики.",
-    laravel: "Установите пакет в проекте Laravel с Vite.",
-    laravelImport:
-      "Добавьте импорт в точку входа Vite. В основном шаблоне подключите её один раз через `@vite('resources/js/app.js')`. ",
-    laravelView:
-      "Передайте `$email` в представление. Blade экранирует значение атрибута.",
-    laravelBuild: "Соберите фронтенд перед публикацией.",
+      "Добавьте приложение после списка INSTALLED_APPS. Нужен django.contrib.staticfiles. Передайте email в шаблон. По умолчанию используется текущий язык Django. Для продакшена настройте STATIC_ROOT и соберите статику.",
+    laravel:
+      "Запустите Composer в корне приложения. Вынесите стили в основной макет Blade. Методы возвращают готовый HTML из каталога, не добавляйте пользовательские строки в блоки без экранирования.",
     copy: "Скопировать",
     terminal: "Терминал",
     builder: "Настроить виджет",
@@ -64,39 +57,33 @@ export const messages = {
       "Place it on the page people see after your app sends an email. The widget detects the provider from the domain and opens the inbox on click. It needs no mailbox access.",
     method: "What should I install?",
     choose:
-      "OneTapInbox runs in the browser. Install the npm package if you bundle JavaScript, or add a script tag in HTML or a server template. No backend library is required.",
+      "Choose your stack below. Server components return a working button with one logo and no JavaScript. For static sites, generate HTML at build time. For an address that changes in the browser, use the web component.",
     other: "What if my framework isn’t listed?",
     generic:
-      "Start with HTML. Use your template engine’s attribute escaping for the email. If you get the address after a request, follow the JavaScript example.",
+      "If your template engine accepts HTML, pass it the result of a server helper. For a browser-only integration use the second HTML example.",
     privacy: "How can I hide the address?",
     safety:
-      'The default is the full address. With `address="masked"`, part of the name is hidden on screen but remains in HTML. To keep the name out of the browser, send a placeholder plus the domain from your server, such as `***@gmail.com`, and set `address="hidden"`. If someone entered only a username, keep their domain private.',
+      "Server helpers select static markup by domain and language. They omit the address. Keep the email out of serialized client props during hydration. For the web component, pass a placeholder such as `***@gmail.com`. Visual masking leaves the original value in the DOM.",
     test: "How can I test it?",
     check:
-      "Try `hello@gmail.com` for a Gmail button and `hello@example.org` for a fallback hint. If nothing appears, check the module and asset requests in your browser. You can test without sending email.",
-    local: "Self-hosting",
+      "Try `hello@gmail.com` for Gmail and `hello@example.org` for a fallback hint. Disable JavaScript to check the server-rendered link.",
+    local: "Caching and assets",
     hosting:
-      "The HTML, PHP, Go and Django examples load files from jsDelivr in the browser. To serve them yourself, place the ZIP’s `onetapinbox/src` folder, including `icons`, in your static directory. Change the script’s `src` to the local path of `element.js`. In Django use `{% load static %}` and `{% static 'onetapinbox/src/element.js' %}`, then run `python manage.py collectstatic`.",
-    zip: "Download source · ZIP 0.5.1",
-    html: "Replace the sample address with the recipient. Load the module once per page. If you already have confirmation text, add the `compact` attribute to show just the buttons.",
-    php: "Pass `$email` from the handler that sent the message. Keep `htmlspecialchars` to escape the attribute.",
-    go: "Match your package name. After sending, call `renderInbox(w, email)` and handle the error. The `html/template` package escapes the address.",
-    next: "Install the package in your app root.",
-    nextConfig:
-      "Add the import and `cpSync` call to your existing Next.js config, keeping your other settings. This copies the module and icons to `public/onetapinbox` on startup and build.",
-    nextComponent:
-      "Restart the server and render `<Inbox email={email} />` in the App Router. Prefix the script path if you use `basePath`.",
-    npm: 'For Vite, add `<div id="inbox"></div>` to your page. Import `showInbox` and call `showInbox(email)` when the server confirms the email was sent.',
+      "Cache CSS and icons using the version in the URL. Republish assets on upgrades. Only the matching logo loads. Keep personalized pages private (`Cache-Control: private, no-store`). Examples using public/ assume it maps to the site root.",
+    html: "For a known domain, generate public/inbox.html at build time using Node.js 22.12+. Replace gmail.com and ru with your domain and language. The command overwrites this file.",
+    dynamic:
+      "For dynamic addresses, load the web component once per page. This option requires JavaScript and loads the module and icon from GitHub Pages.",
+    php: "PHP 8.1+. Run Composer in your project root. Add the stylesheet once and supply the email from your send handler. Enable OPcache to reuse the compiled catalog.",
+    go: "Go 1.20+. Run in your module directory. Call `registerAssets(mux)` once on your ServeMux. After sending, call `renderInbox(w, email)` and handle the error. The binary includes the icons and CSS.",
+    next: "Use this App Router Server Component after sending email. Render `<Sent email={email} />` on the server to keep the address out of client code.",
+    npm: "Node.js 22.12+. Call `renderSent(email)` from the send handler. Return the HTML and serve public/ at your site root.",
     react:
-      "In a client app built with Vite, import this component and render `<Inbox email={email} />` after sending. For server rendering, see the Next.js example.",
-    vue: 'In a Vite client app, import `Inbox.vue` and render `<Inbox :email="email" />` after sending. The `h` function creates the tag without extra compiler settings.',
+      "React 18+. Render `<Sent email={email} />` with SSR or in a client app. Import styles once. Pass a placeholder address in the browser.",
+    vue: 'Vue 3. Import Sent.vue and render `<Sent :email="email" />`. SSR is supported. A placeholder address is enough for hydration.',
     django:
-      "Pass `email` in your template context. Leave autoescaping enabled. This version works without static file configuration.",
-    laravel: "Install the package in a Laravel project with Vite.",
-    laravelImport:
-      "Add the import to your Vite entry point. Load it once in the layout using `@vite('resources/js/app.js')`. ",
-    laravelView: "Pass `$email` to the view. Blade escapes the attribute.",
-    laravelBuild: "Build the frontend for production.",
+      "Append the app after defining INSTALLED_APPS. Enable django.contrib.staticfiles. Pass email to the template. The tag uses Django’s active language. Configure STATIC_ROOT and collect assets for production.",
+    laravel:
+      "Run Composer from the app root. Put the stylesheet in your Blade layout. Only output the trusted helper results unescaped. Keep user strings outside these blocks.",
     copy: "Copy",
     terminal: "Terminal",
     builder: "Customize widget",
