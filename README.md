@@ -1,10 +1,13 @@
 # OneTapInbox
 
-[![npm](https://img.shields.io/npm/v/onetapinbox)](https://www.npmjs.com/package/onetapinbox) [![ISC](https://img.shields.io/npm/l/onetapinbox)](https://github.com/Poliklot/OneTapInbox/blob/main/LICENSE) [![Zero dependencies](https://img.shields.io/badge/dependencies-0-168158)](https://github.com/Poliklot/OneTapInbox/blob/main/package.json) [![41 providers](https://img.shields.io/badge/providers-41-2555eb)](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js)
+[![npm](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/npm.svg)](https://www.npmjs.com/package/onetapinbox)
+[![PyPI](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/pypi.svg)](https://pypi.org/project/onetapinbox/)
+[![Packagist](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/packagist.svg)](https://packagist.org/packages/poliklot/onetapinbox)
+[![Go Modules](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/go.svg)](https://pkg.go.dev/github.com/Poliklot/OneTapInbox)
 
 Give people an **Open Gmail** button right after they sign up with a Gmail address. OneTapInbox picks the right inbox for each address so users can find a verification email, magic link or password reset without hunting for their mail app.
 
-[Live demo](https://poliklot.github.io/OneTapInbox/?lang=en) · [Widget builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder) · [Installation guide](https://poliklot.github.io/OneTapInbox/install/?lang=en) · [npm](https://www.npmjs.com/package/onetapinbox) · [По-русски](https://github.com/Poliklot/OneTapInbox/blob/main/README.ru.md)
+[Live demo](https://poliklot.github.io/OneTapInbox/?lang=en) · [Widget builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder) · [Installation guide](https://poliklot.github.io/OneTapInbox/install/?lang=en) · [По-русски](https://github.com/Poliklot/OneTapInbox/blob/main/README.ru.md)
 
 [![Your site sends a verification email. The user taps Open Gmail and reaches their inbox.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-en.png)](https://poliklot.github.io/OneTapInbox/?lang=en)
 
@@ -15,6 +18,8 @@ OneTapInbox matches 366 domains locally. The button links directly to the mail p
 Created by [Igor Mayorov / Poliklot](https://poliklot.ru/en/).
 
 [Server-rendered PHP and Laravel buttons](https://github.com/Poliklot/OneTapInbox/blob/main/php/README.md) · No client JavaScript. The email stays on your server.
+
+[![npm](https://img.shields.io/npm/v/onetapinbox)](https://www.npmjs.com/package/onetapinbox) [![ISC](https://img.shields.io/npm/l/onetapinbox)](https://github.com/Poliklot/OneTapInbox/blob/main/LICENSE) [![Zero dependencies](https://img.shields.io/badge/dependencies-0-168158)](https://github.com/Poliklot/OneTapInbox/blob/main/package.json) [![41 providers](https://img.shields.io/badge/providers-41-2555eb)](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js)
 
 ## Quick start
 

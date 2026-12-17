@@ -83,3 +83,30 @@ test("the published pages match their prerendered sources", async () => {
     }
   }
 });
+
+test("site and READMEs share all four registry links and local badges", async () => {
+  const read = (file) =>
+    readFile(new URL("../" + file, import.meta.url), "utf8");
+  const { parseHTML } = await import("linkedom");
+  const readmes = await Promise.all(["README.md", "README.ru.md"].map(read));
+  for (const file of ["index.html", "install/index.html"]) {
+    const { document } = parseHTML(await read(file));
+    const links = [...document.querySelectorAll(".packages a")];
+    assert.deepEqual(
+      links.map((a) => new URL(a.href).hostname),
+      ["www.npmjs.com", "pypi.org", "packagist.org", "pkg.go.dev"],
+    );
+    for (const a of links) {
+      const img = a.querySelector("img");
+      const path = new URL(img.src, "https://example.org/" + file).pathname;
+      assert.match(path, /^\/docs\/packages\/\w+\.svg$/);
+      assert.match(await read(path.slice(1)), /^<svg /);
+      for (const doc of readmes)
+        assert.ok(
+          doc.includes(
+            `[![${img.alt}](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main${path})](${a.href})`,
+          ),
+        );
+    }
+  }
+});

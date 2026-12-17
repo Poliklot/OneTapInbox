@@ -47,3 +47,7 @@ Place a static SVG without scripts or external references, or a PNG, in `src/ico
 | NetEase Mail | [mail.163.com](https://mail.163.com/favicon.ico) |
 | TOM Mail | [www.tom.com (symbol from the wordmark)](https://www.tom.com/system/modules/my.opencms.news/resources/pc/pic/logotom.png) |
 | Yahoo! Japan | [s.yimg.jp](https://s.yimg.jp/c/icon/s/bsc/2.0/favicon.ico) |
+
+## Package badges
+
+The [registry badges](../../docs/packages) use marks from [Simple Icons 16.29.0](https://github.com/simple-icons/simple-icons/tree/16.29.0/icons). Each mark belongs to its respective owner.

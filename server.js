@@ -9,6 +9,7 @@ const assets = new Map([
   ["/", "text/html"],
   ["/install/", "text/html"],
   ["/docs/inboxes.json", "application/json"],
+  ...["npm", "pypi", "packagist", "go"].map(name => [`/docs/packages/${name}.svg`, "image/svg+xml"]),
   ["/install/install.css", "text/css"],
   ["/install/install.js", "text/javascript"],
   ["/demo/messages.js", "text/javascript"],

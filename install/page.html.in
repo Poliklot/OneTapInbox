@@ -15,7 +15,7 @@
     <link rel="expect" href="#site-footer" blocking="render" />
     <!-- initial preferences -->
     <link rel="stylesheet" href="../demo/fonts.css" />
-    <link rel="stylesheet" href="../demo/style.css?v=stable2" />
+    <link rel="stylesheet" href="../demo/style.css?v=packages1" />
     <link rel="stylesheet" href="./install.css?v=stable1" />
     <link rel="modulepreload" href="../demo/site.js?v=stable1" />
     <link rel="modulepreload" href="../src/element.js?v=stable1" />
@@ -26,6 +26,7 @@
     <main class="guide">
       <h1 data-t="title">Install OneTapInbox</h1>
       <p data-t="intro"></p>
+      <!-- packages -->
       <div class="workspace">
         <div id="stacks" role="navigation"></div>
         <article>

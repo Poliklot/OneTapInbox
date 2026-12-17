@@ -11,6 +11,7 @@ import { renderExamples } from "../install/build.js";
 const path = (file) => new URL(file, import.meta.url);
 const read = (file) => readFile(path(file), "utf8");
 const header = await read("header.html.in");
+const packages = await read("packages.html.in");
 const initial = await read("initial.js");
 const examples = await renderExamples();
 
@@ -89,6 +90,7 @@ async function render(docs) {
   const messages = docs ? guide : home;
   const prefix = docs ? "../" : "./";
   const source = (await read(docs ? "../install/page.html.in" : "page.html.in"))
+    .replace("<!-- packages -->", () => packages.replaceAll('="./', '="' + prefix))
     .replace("<!-- header -->", () => header.replaceAll('="./', '="' + prefix))
     .replace(
       "<!-- initial preferences -->",

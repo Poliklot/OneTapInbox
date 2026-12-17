@@ -1,10 +1,13 @@
 # OneTapInbox
 
-[![npm](https://img.shields.io/npm/v/onetapinbox)](https://www.npmjs.com/package/onetapinbox) [![ISC](https://img.shields.io/npm/l/onetapinbox)](https://github.com/Poliklot/OneTapInbox/blob/main/LICENSE) [![Zero dependencies](https://img.shields.io/badge/dependencies-0-168158)](https://github.com/Poliklot/OneTapInbox/blob/main/package.json) [![41 providers](https://img.shields.io/badge/providers-41-2555eb)](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js)
+[![npm](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/npm.svg)](https://www.npmjs.com/package/onetapinbox)
+[![PyPI](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/pypi.svg)](https://pypi.org/project/onetapinbox/)
+[![Packagist](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/packagist.svg)](https://packagist.org/packages/poliklot/onetapinbox)
+[![Go Modules](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/go.svg)](https://pkg.go.dev/github.com/Poliklot/OneTapInbox)
 
 После регистрации покажите человеку кнопку **«Открыть Gmail»**, если он указал адрес на gmail.com. Для других адресов OneTapInbox подберёт нужную почту. Так можно сразу перейти во входящие за ссылкой для входа или сброса пароля.
 
-[Попробовать](https://poliklot.github.io/OneTapInbox/?lang=ru) · [Настроить виджет](https://poliklot.github.io/OneTapInbox/?lang=ru#builder) · [Как установить](https://poliklot.github.io/OneTapInbox/install/?lang=ru) · [npm](https://www.npmjs.com/package/onetapinbox) · [English](https://github.com/Poliklot/OneTapInbox#readme)
+[Попробовать](https://poliklot.github.io/OneTapInbox/?lang=ru) · [Настроить виджет](https://poliklot.github.io/OneTapInbox/?lang=ru#builder) · [Как установить](https://poliklot.github.io/OneTapInbox/install/?lang=ru) · [English](https://github.com/Poliklot/OneTapInbox#readme)
 
 [![Сайт отправляет письмо на Gmail. Человек нажимает «Открыть Gmail» и переходит во входящие.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-ru.png)](https://poliklot.github.io/OneTapInbox/?lang=ru)
 
@@ -15,6 +18,8 @@ OneTapInbox находит почтовый сервис в локальном �
 Проект [Игоря Майорова / Poliklot](https://poliklot.ru/).
 
 [PHP и Laravel без JavaScript](https://github.com/Poliklot/OneTapInbox/blob/main/php/README.md) · Готовая кнопка в первом HTML-ответе. Адрес остаётся на сервере.
+
+[![npm](https://img.shields.io/npm/v/onetapinbox)](https://www.npmjs.com/package/onetapinbox) [![ISC](https://img.shields.io/npm/l/onetapinbox)](https://github.com/Poliklot/OneTapInbox/blob/main/LICENSE) [![Zero dependencies](https://img.shields.io/badge/dependencies-0-168158)](https://github.com/Poliklot/OneTapInbox/blob/main/package.json) [![41 providers](https://img.shields.io/badge/providers-41-2555eb)](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js)
 
 ## Быстрый старт
 

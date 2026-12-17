@@ -1,0 +1,30 @@
+<div class="packages">
+  <a
+    href="https://www.npmjs.com/package/onetapinbox"
+    target="_blank"
+    rel="noopener noreferrer"
+    ><img src="./docs/packages/npm.svg" width="78" height="34" alt="npm"
+  /></a>
+  <a
+    href="https://pypi.org/project/onetapinbox/"
+    target="_blank"
+    rel="noopener noreferrer"
+    ><img src="./docs/packages/pypi.svg" width="78" height="34" alt="PyPI"
+  /></a>
+  <a
+    href="https://packagist.org/packages/poliklot/onetapinbox"
+    target="_blank"
+    rel="noopener noreferrer"
+    ><img
+      src="./docs/packages/packagist.svg"
+      width="128"
+      height="34"
+      alt="Packagist"
+  /></a>
+  <a
+    href="https://pkg.go.dev/github.com/Poliklot/OneTapInbox"
+    target="_blank"
+    rel="noopener noreferrer"
+    ><img src="./docs/packages/go.svg" width="128" height="34" alt="Go Modules"
+  /></a>
+</div>
