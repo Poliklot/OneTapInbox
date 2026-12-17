@@ -4,10 +4,9 @@
 
 ### Установка через Composer
 
-В корне приложения подключите репозиторий и установите пакет.
+В корне приложения установите пакет из [Packagist](https://packagist.org/packages/poliklot/onetapinbox).
 
 ```sh
-composer config repositories.onetapinbox vcs https://github.com/Poliklot/OneTapInbox
 composer require 'poliklot/onetapinbox:^0.6'
 vendor/bin/onetapinbox-assets
 ```

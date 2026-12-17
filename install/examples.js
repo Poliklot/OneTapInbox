@@ -8,7 +8,7 @@ const npm = [
 const composer = [
   "Terminal",
   "bash",
-  `composer config repositories.onetapinbox vcs https://github.com/Poliklot/OneTapInbox && composer require poliklot/onetapinbox:^0.6 && vendor/bin/onetapinbox-assets`,
+  `composer require poliklot/onetapinbox:^0.6 && vendor/bin/onetapinbox-assets`,
 ];
 const react = `import { InboxButton } from "onetapinbox/react";
 import "onetapinbox/widget.css";
