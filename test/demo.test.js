@@ -84,7 +84,7 @@ test("the published pages match their prerendered sources", async () => {
   }
 });
 
-test("the demo and install guide share a large social image before scripts run", async () => {
+test("the demo and install guide share a video and a large social image before scripts run", async () => {
   const { parseHTML } = await import("linkedom");
   const base = "https://poliklot.github.io/OneTapInbox/";
   for (const dir of ["", "install/"]) {
@@ -108,6 +108,15 @@ test("the demo and install guide share a large social image before scripts run",
       new URL("../" + og("image").slice(base.length), import.meta.url),
     );
     assert.equal(jpg.readUInt16BE(), 0xffd8);
+    assert.equal(og("video"), base + "demo/onetapinbox-preview-v1.mp4");
+    assert.equal(og("video:type"), "video/mp4");
+    assert.equal(og("video:width"), "1280");
+    assert.equal(og("video:height"), "720");
+    const mp4 = await readFile(
+      new URL("../" + og("video").slice(base.length), import.meta.url),
+    );
+    assert.equal(mp4.toString("ascii", 4, 8), "ftyp");
+    assert.ok(mp4.indexOf("moov") > 0 && mp4.indexOf("moov") < mp4.indexOf("mdat"));
   }
 });
 

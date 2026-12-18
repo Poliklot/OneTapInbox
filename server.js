@@ -18,6 +18,7 @@ const assets = new Map([
   ["/src/post.js", "text/javascript"],
   ["/src/element.js", "text/javascript"],
   ["/demo/onetapinbox-social-v1.jpg", "image/jpeg"],
+  ["/demo/onetapinbox-preview-v1.mp4", "video/mp4"],
   ["/demo/author.png", "image/png"],
   ["/demo/fonts/manrope-cyrillic-wght-normal.woff2", "font/woff2"],
   ["/demo/fonts/manrope-latin-wght-normal.woff2", "font/woff2"],
@@ -73,9 +74,10 @@ createServer(async (req, res) => {
         import.meta.url,
       ),
     );
+    const type = assets.get(pathname);
     res
       .writeHead(200, {
-        "Content-Type": assets.get(pathname) + "; charset=utf-8",
+        "Content-Type": /^(image|video|font)\//.test(type) ? type : type + "; charset=utf-8",
       })
       .end(file);
   } catch {
