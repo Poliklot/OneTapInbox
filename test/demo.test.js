@@ -108,7 +108,7 @@ test("the demo and install guide share a video and a large social image before s
       new URL("../" + og("image").slice(base.length), import.meta.url),
     );
     assert.equal(jpg.readUInt16BE(), 0xffd8);
-    assert.equal(og("video"), base + "demo/onetapinbox-preview-v2.mp4");
+    assert.equal(og("video"), base + "demo/onetapinbox-preview-v3.mp4");
     assert.equal(og("video:type"), "video/mp4");
     assert.equal(og("video:width"), og("image:width"));
     assert.equal(og("video:height"), og("image:height"));
@@ -117,6 +117,9 @@ test("the demo and install guide share a video and a large social image before s
     );
     assert.equal(mp4.toString("ascii", 4, 8), "ftyp");
     assert.ok(mp4.indexOf("moov") > 0 && mp4.indexOf("moov") < mp4.indexOf("mdat"));
+    // Keep silent AAC so Telegram uses a full-width video instead of a narrow GIF.
+    const header = mp4.subarray(0, mp4.indexOf("mdat"));
+    assert.ok(header.includes("avc1") && header.includes("mp4a"));
   }
 });
 

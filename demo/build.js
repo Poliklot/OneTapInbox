@@ -105,7 +105,7 @@ function socialPreview(page, docs) {
     "og:image:width": "1200",
     "og:image:height": "630",
     "og:image:alt": alt,
-    "og:video": root + "demo/onetapinbox-preview-v2.mp4",
+    "og:video": root + "demo/onetapinbox-preview-v3.mp4",
     "og:video:type": "video/mp4",
     "og:video:width": "1200",
     "og:video:height": "630",
