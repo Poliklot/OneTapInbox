@@ -108,10 +108,10 @@ test("the demo and install guide share a video and a large social image before s
       new URL("../" + og("image").slice(base.length), import.meta.url),
     );
     assert.equal(jpg.readUInt16BE(), 0xffd8);
-    assert.equal(og("video"), base + "demo/onetapinbox-preview-v1.mp4");
+    assert.equal(og("video"), base + "demo/onetapinbox-preview-v2.mp4");
     assert.equal(og("video:type"), "video/mp4");
-    assert.equal(og("video:width"), "1280");
-    assert.equal(og("video:height"), "720");
+    assert.equal(og("video:width"), og("image:width"));
+    assert.equal(og("video:height"), og("image:height"));
     const mp4 = await readFile(
       new URL("../" + og("video").slice(base.length), import.meta.url),
     );

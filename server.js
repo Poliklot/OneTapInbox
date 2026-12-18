@@ -19,6 +19,7 @@ const assets = new Map([
   ["/src/element.js", "text/javascript"],
   ["/demo/onetapinbox-social-v1.jpg", "image/jpeg"],
   ["/demo/onetapinbox-preview-v1.mp4", "video/mp4"],
+  ["/demo/onetapinbox-preview-v2.mp4", "video/mp4"],
   ["/demo/author.png", "image/png"],
   ["/demo/fonts/manrope-cyrillic-wght-normal.woff2", "font/woff2"],
   ["/demo/fonts/manrope-latin-wght-normal.woff2", "font/woff2"],
