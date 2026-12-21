@@ -8,24 +8,25 @@
     <meta name="theme-color" content="#dceeff">
     <title>OneTapInbox — Installation</title>
     <meta name="description" content="Install OneTapInbox with HTML, npm, PHP, Go, Next.js, React, Vue, Django or Laravel.">
+    <link href="https://onetapinbox.poliklot.ru/install/" rel="canonical">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OneTapInbox">
-    <meta property="og:url" content="https://poliklot.github.io/OneTapInbox/install/">
+    <meta property="og:url" content="https://onetapinbox.poliklot.ru/install/">
     <meta property="og:title" content="OneTapInbox — Installation">
     <meta property="og:description" content="Install OneTapInbox with HTML, npm, PHP, Go, Next.js, React, Vue, Django or Laravel.">
-    <meta property="og:image" content="https://poliklot.github.io/OneTapInbox/demo/onetapinbox-social-v1.jpg">
+    <meta property="og:image" content="https://onetapinbox.poliklot.ru/demo/onetapinbox-social-v1.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="OneTapInbox shows an Open Gmail button for a Gmail address.">
-    <meta property="og:video" content="https://poliklot.github.io/OneTapInbox/demo/onetapinbox-preview-v3.mp4">
+    <meta property="og:video" content="https://onetapinbox.poliklot.ru/demo/onetapinbox-preview-v3.mp4">
     <meta property="og:video:type" content="video/mp4">
     <meta property="og:video:width" content="1200">
     <meta property="og:video:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="OneTapInbox — Installation">
     <meta name="twitter:description" content="Install OneTapInbox with HTML, npm, PHP, Go, Next.js, React, Vue, Django or Laravel.">
-    <meta name="twitter:image" content="https://poliklot.github.io/OneTapInbox/demo/onetapinbox-social-v1.jpg">
+    <meta name="twitter:image" content="https://onetapinbox.poliklot.ru/demo/onetapinbox-social-v1.jpg">
     <meta name="twitter:image:alt" content="OneTapInbox shows an Open Gmail button for a Gmail address.">
     <link rel="icon" href="../demo/mark.svg?v=0.5.0">
     <link rel="expect" href="#site-footer" blocking="render">
@@ -34,6 +35,11 @@
 {
   const root = document.documentElement;
   const url = new URL(location.href);
+  // Legacy Pages links can include a language, a stack or a builder anchor.
+  if (url.hostname === "poliklot.github.io") {
+    const target = document.querySelector('link[rel="canonical"]').href;
+    location.replace(target + url.search + url.hash);
+  }
   const lang = url.searchParams.get("lang");
   root.lang = ["en", "ru"].includes(lang)
     ? lang
@@ -58,9 +64,9 @@
     <link rel="stylesheet" href="../demo/fonts.css">
     <link rel="stylesheet" href="../demo/style.css?v=packages1">
     <link rel="stylesheet" href="./install.css?v=stable1">
-    <link rel="modulepreload" href="../demo/site.js?v=stable1">
+    <link rel="modulepreload" href="../demo/site.js?v=domain1">
     <link rel="modulepreload" href="../src/element.js?v=stable1">
-    <script type="module" src="./install.js?v=stable1"></script>
+    <script type="module" src="./install.js?v=domain1"></script>
   </head>
   <body>
         <div class="sky" aria-hidden="true">      <svg viewBox="0 0 1600 540" preserveAspectRatio="none">
@@ -520,16 +526,16 @@ p {
             <p data-t="native"><span data-copy="en">Download the JSON, review it and keep a copy in your project. Match the lowercase domain exactly in <code>domains</code> and use the listed URL in your own link with <code>rel="noopener noreferrer"</code>. For unknown domains keep the usual message. For password resets, use the submitted address whether or not an account exists. If the visitor entered only a username, omit the button.</span><span data-copy="ru">Да. Скачайте JSON, проверьте его и храните копию в проекте. В объекте <code>domains</code> найдите точное совпадение с доменом в нижнем регистре и используйте готовый URL в своей ссылке с <code>rel="noopener noreferrer"</code>. При неизвестном домене оставьте обычное сообщение. При сбросе пароля выбирайте ссылку по введённому адресу независимо от наличия аккаунта. Если человек ввёл только логин, не показывайте его почтовый сервис.</span></p>
             <a class="download" href="../docs/inboxes.json" download="inboxes.json" data-t="catalog"><span data-copy="en">Download inbox links · JSON ↓</span><span data-copy="ru">Скачать справочник ссылок · JSON ↓</span></a>
             <h3 data-t="networkTitle"><span data-copy="en">What leaves the page?</span><span data-copy="ru">Что видно при загрузке?</span></h3>
-            <p data-t="network"><span data-copy="en">The widget never reads mail or tracks clicks. In the GitHub Pages example the host sees file requests, including the provider in the logo path. These requests omit the email address. Optional MX lookup sends the domain to a DNS resolver. Gmail links can include a recipient address (<code>selectAccount</code>) or a sender search (<code>sender</code>). These options and MX lookup are off by default.</span><span data-copy="ru">Виджет не читает письма и не отслеживает клики. В примере с GitHub Pages хостинг видит запросы файлов, включая название сервиса в пути логотипа. Сам адрес в эти запросы не входит. Дополнительная проверка MX раскрывает домен DNS-серверу. В ссылку Gmail можно явно добавить адрес получателя (<code>selectAccount</code>) или отправителя для поиска (<code>sender</code>). По умолчанию эти параметры и проверка MX отключены.</span></p>
+            <p data-t="network"><span data-copy="en">The widget never reads mail or tracks clicks. In the hosted example, onetapinbox.poliklot.ru sees file requests, including the provider in the logo path. These requests omit the email address. Optional MX lookup sends the domain to a DNS resolver. Gmail links can include a recipient address (<code>selectAccount</code>) or a sender search (<code>sender</code>). These options and MX lookup are off by default.</span><span data-copy="ru">Виджет не читает письма и не отслеживает клики. В примере с внешним скриптом onetapinbox.poliklot.ru видит запросы файлов, включая название сервиса в пути логотипа. Сам адрес в эти запросы не входит. Дополнительная проверка MX раскрывает домен DNS-серверу. В ссылку Gmail можно явно добавить адрес получателя (<code>selectAccount</code>) или отправителя для поиска (<code>sender</code>). По умолчанию эти параметры и проверка MX отключены.</span></p>
             <h3 data-t="assetsTitle"><span data-copy="en">Caching and assets</span><span data-copy="ru">Кэш и статика</span></h3>
             <p data-t="hosting"><span data-copy="en">Cache CSS and icons using the version in the URL. Republish assets on upgrades. Only the matching logo loads. Keep personalized pages private (<code>Cache-Control: private, no-store</code>). Examples using public/ assume it maps to the site root.</span><span data-copy="ru">Кэшируйте стили и иконки с учётом версии в URL. После обновления пакета повторите публикацию статики. Браузер запросит логотип только выбранной почты. Персональные страницы оставляйте приватными (<code>Cache-Control: private, no-store</code>). В примерах с public/ эта папка соответствует корню сайта.</span></p>
           </section>
           <section id="html"><h2><a href="#html">HTML</a></h2><p data-t="html"><span data-copy="en">For a known domain, generate public/inbox.html at build time using Node.js 22.12+. Replace gmail.com and ru with your domain and language. The command overwrites this file.</span><span data-copy="ru">Для заранее известного домена создайте public/inbox.html при сборке с Node.js 22.12+. Замените gmail.com и ru нужными значениями. Команда перезапишет файл.</span></p><div class="codebox"><div class="filename"><span data-t="terminal"><span data-copy="en">Terminal</span><span data-copy="ru">Терминал</span></span><button type="button" data-t="copy"><span data-copy="en">Copy</span><span data-copy="ru">Скопировать</span></button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> onetapinbox@^0.6</span><span style="color:#E1E4E8"> &amp;&amp; </span><span style="color:#B392F0">npx</span><span style="color:#9ECBFF"> onetapinbox</span><span style="color:#9ECBFF"> assets</span><span style="color:#E1E4E8"> &amp;&amp; </span><span style="color:#B392F0">npx</span><span style="color:#9ECBFF"> onetapinbox</span><span style="color:#9ECBFF"> html</span><span style="color:#9ECBFF"> gmail.com</span><span style="color:#9ECBFF"> ru</span><span style="color:#F97583"> &gt;</span><span style="color:#9ECBFF"> public/inbox.html</span></span></code></pre></div>
-<p data-t="dynamic"><span data-copy="en">For dynamic addresses, load the web component once per page. This option requires JavaScript and loads the module and icon from GitHub Pages.</span><span data-copy="ru">Если адрес определяется на странице, подключите веб-компонент один раз. В этом варианте нужен JavaScript, а модуль и логотип загружаются с GitHub Pages.</span></p>
+<p data-t="dynamic"><span data-copy="en">For dynamic addresses, load the web component once per page. This option requires JavaScript and loads the module and icon from onetapinbox.poliklot.ru.</span><span data-copy="ru">Если адрес определяется на странице, подключите веб-компонент один раз. В этом варианте нужен JavaScript, а модуль и логотип загружаются с onetapinbox.poliklot.ru.</span></p>
 <div class="codebox"><div class="filename"><span>sent.html</span><button type="button" data-t="copy"><span data-copy="en">Copy</span><span data-copy="ru">Скопировать</span></button></div><pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#E1E4E8">&lt;</span><span style="color:#85E89D">script</span></span>
 <span class="line"><span style="color:#B392F0">  type</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"module"</span></span>
 <span class="line"><span style="color:#B392F0">  referrerpolicy</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"no-referrer"</span></span>
-<span class="line"><span style="color:#B392F0">  src</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"https://poliklot.github.io/OneTapInbox/src/element.js"</span></span>
+<span class="line"><span style="color:#B392F0">  src</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"https://onetapinbox.poliklot.ru/src/element.js"</span></span>
 <span class="line"><span style="color:#E1E4E8">&gt;&lt;/</span><span style="color:#85E89D">script</span><span style="color:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="color:#E1E4E8">&lt;</span><span style="color:#85E89D">one-tap-inbox</span></span>
 <span class="line"><span style="color:#B392F0">  email</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"***@gmail.com"</span></span>

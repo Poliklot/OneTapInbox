@@ -1,5 +1,5 @@
 import "../src/element.js?v=stable1";
-import { setupSite, siteText } from "../demo/site.js?v=stable1";
+import { count, setupSite, siteText } from "../demo/site.js?v=domain1";
 
 const messages = {
   en: { ...siteText.en, title: "Install OneTapInbox", stacks: "On this page" },
@@ -47,6 +47,7 @@ for (const button of document.querySelectorAll(".codebox button")) {
     const text = messages[document.documentElement.lang];
     try {
       await navigator.clipboard.writeText(code.textContent);
+      count("copy/" + button.closest("section").id);
       $(".note").textContent = text.copied;
     } catch {
       window.getSelection().selectAllChildren(code);

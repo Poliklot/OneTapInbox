@@ -33,7 +33,7 @@
     "guide": "node demo/build.js",
     "catalog": "node scripts/catalog.mjs"
   },
-  "homepage": "https://poliklot.github.io/OneTapInbox/",
+  "homepage": "https://onetapinbox.poliklot.ru/",
   "keywords": [
     "email",
     "inbox",

@@ -1,6 +1,6 @@
 import { messages } from "./messages.js";
 import { samples } from "./samples.js";
-import { setupSite } from "./site.js?v=stable1";
+import { count, setupSite } from "./site.js?v=domain1";
 import "../src/element.js";
 import { domainOf, getInbox } from "../src/index.js";
 import { providerName } from "../src/providers.js";
@@ -21,6 +21,7 @@ $("#get").onclick = () => {
     samples.some((p) => p.domains.includes(domain)) ? domain : "gmail.com",
   );
   const url = new URL(location.href);
+  count("builder");
   url.hash = "builder";
   history.replaceState(null, "", url);
 };
@@ -200,6 +201,7 @@ async function copy(code) {
   let message;
   try {
     await navigator.clipboard.writeText(code.textContent);
+    count(code.id === "snippet" ? "copy/widget" : "copy/command");
     message =
       code.id === "snippet"
         ? text.copied + " " + integrationTip()

@@ -12,7 +12,7 @@ license = "ISC"
 authors = [{name = "Igor Mayorov"}]
 
 [project.urls]
-Homepage = "https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=django"
+Homepage = "https://onetapinbox.poliklot.ru/install/?lang=en&stack=django"
 Source = "https://github.com/Poliklot/OneTapInbox"
 
 [tool.hatch.build.targets.sdist]

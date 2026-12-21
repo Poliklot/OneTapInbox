@@ -25,17 +25,17 @@
           "./src/post.js": "./src/post.js?v=0.5.0",
           "./src/logo-url.js": "./demo/logo-url.js?v=0.5.0",
           "./src/logos.js": "./src/logos.js?v=0.5.0",
-          "./demo/messages.js": "./demo/messages.js?v=061",
-          "./demo/builder.js": "./demo/builder.js?v=061"
+          "./demo/messages.js": "./demo/messages.js?v=domain1",
+          "./demo/builder.js": "./demo/builder.js?v=domain1"
         }
       }
     </script>
-    <link rel="modulepreload" href="./demo/site.js?v=stable1" />
-    <link rel="modulepreload" href="./demo/messages.js?v=061" />
+    <link rel="modulepreload" href="./demo/site.js?v=domain1" />
+    <link rel="modulepreload" href="./demo/messages.js?v=domain1" />
     <link rel="modulepreload" href="./demo/samples.js" />
     <link rel="modulepreload" href="./src/element.js?v=stable1" />
-    <link rel="modulepreload" href="./demo/builder.js?v=061" />
-    <script type="module" src="./demo/demo.js?v=061"></script>
+    <link rel="modulepreload" href="./demo/builder.js?v=domain1" />
+    <script type="module" src="./demo/demo.js?v=domain1"></script>
   </head>
   <body>
     <!-- header -->

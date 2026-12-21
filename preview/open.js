@@ -154,7 +154,14 @@ $("#link").onkeydown = (event) => {
 };
 
 const link = parsePreviewLink(location.hash);
-if (!link) {
+if (location.hostname === "poliklot.github.io") {
+  // Preserve the key as a fragment only. Never send it in a query or a request.
+  location.replace(
+    "https://onetapinbox.poliklot.ru/preview/" +
+      location.search +
+      location.hash,
+  );
+} else if (!link) {
   recover(
     "Для просмотра откройте полную ссылку из сообщения. Если она обрезалась, вставьте её ниже.",
     true,

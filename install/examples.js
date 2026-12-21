@@ -25,7 +25,7 @@ export const examples = {
     [
       "sent.html",
       "html",
-      `<script type="module" referrerpolicy="no-referrer" src="https://poliklot.github.io/OneTapInbox/src/element.js"></script>
+      `<script type="module" referrerpolicy="no-referrer" src="https://onetapinbox.poliklot.ru/src/element.js"></script>
 <one-tap-inbox email="***@gmail.com" address="hidden"></one-tap-inbox>`,
       "dynamic",
     ],

@@ -7,13 +7,13 @@
 
 Give people an **Open Gmail** button right after they sign up with a Gmail address. OneTapInbox picks the right inbox for each address so users can find a verification email, magic link or password reset without hunting for their mail app.
 
-[Live demo](https://poliklot.github.io/OneTapInbox/?lang=en) · [Widget builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder) · [Installation guide](https://poliklot.github.io/OneTapInbox/install/?lang=en) · [По-русски](https://github.com/Poliklot/OneTapInbox/blob/main/README.ru.md)
+[Live demo](https://onetapinbox.poliklot.ru/?lang=en) · [Widget builder](https://onetapinbox.poliklot.ru/?lang=en#builder) · [Installation guide](https://onetapinbox.poliklot.ru/install/?lang=en) · [По-русски](https://github.com/Poliklot/OneTapInbox/blob/main/README.ru.md)
 
-[![Your site sends a verification email. The user taps Open Gmail and reaches their inbox.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-en.png)](https://poliklot.github.io/OneTapInbox/?lang=en)
+[![Your site sends a verification email. The user taps Open Gmail and reaches their inbox.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-en.png)](https://onetapinbox.poliklot.ru/?lang=en)
 
 OneTapInbox matches 366 domains locally. The button links directly to the mail provider without reading messages or tracking clicks.
 
-**For password resets**, keep your form unchanged. Render a link on your server after sending the email. Host the CSS and icons yourself to avoid requests to OneTapInbox. You can also use [just the domain list](https://poliklot.github.io/OneTapInbox/install/?lang=en#local) without installing a library.
+**For password resets**, keep your form unchanged. Render a link on your server after sending the email. Host the CSS and icons yourself to avoid requests to OneTapInbox. You can also use [just the domain list](https://onetapinbox.poliklot.ru/install/?lang=en#local) without installing a library.
 
 Created by [Igor Mayorov / Poliklot](https://poliklot.ru/en/).
 
@@ -23,11 +23,11 @@ Created by [Igor Mayorov / Poliklot](https://poliklot.ru/en/).
 
 ## Quick start
 
-Add the widget to the page users see after you send the email. This example loads files from GitHub Pages. A placeholder such as `***@gmail.com` is enough to select the provider.
+Add the widget to the page users see after you send the email. This example loads files from onetapinbox.poliklot.ru. A placeholder such as `***@gmail.com` is enough to select the provider.
 
 ```html
 <script type="module" referrerpolicy="no-referrer"
-  src="https://poliklot.github.io/OneTapInbox/src/element.js"></script>
+  src="https://onetapinbox.poliklot.ru/src/element.js"></script>
 <one-tap-inbox email="***@gmail.com" address="hidden" lang="en"></one-tap-inbox>
 ```
 
@@ -43,7 +43,7 @@ import 'onetapinbox/element'
 
 **Ready-to-copy examples for your stack**
 
-[HTML](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=html) · [PHP](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=php) · [Go](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=go) · [Next.js](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=next) · [JavaScript](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=npm) · [React](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=react) · [Vue 3](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=vue) · [Django](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=django) · [Laravel](https://poliklot.github.io/OneTapInbox/install/?lang=en&stack=laravel)
+[HTML](https://onetapinbox.poliklot.ru/install/?lang=en&stack=html) · [PHP](https://onetapinbox.poliklot.ru/install/?lang=en&stack=php) · [Go](https://onetapinbox.poliklot.ru/install/?lang=en&stack=go) · [Next.js](https://onetapinbox.poliklot.ru/install/?lang=en&stack=next) · [JavaScript](https://onetapinbox.poliklot.ru/install/?lang=en&stack=npm) · [React](https://onetapinbox.poliklot.ru/install/?lang=en&stack=react) · [Vue 3](https://onetapinbox.poliklot.ru/install/?lang=en&stack=vue) · [Django](https://onetapinbox.poliklot.ru/install/?lang=en&stack=django) · [Laravel](https://onetapinbox.poliklot.ru/install/?lang=en&stack=laravel)
 
 ## Server rendering and static HTML
 
@@ -65,9 +65,9 @@ Generate a static fragment with `npx onetapinbox html gmail.com en`. Import `Inb
 
 ## Customize your widget
 
-Open the [builder](https://poliklot.github.io/OneTapInbox/?lang=en#builder), choose a card or just the buttons, then pick one of six styles. You can also fine-tune colors and corners or edit the text. Try the result with another provider. Use **Copy HTML** from any settings tab, or open **Code & files** to review the snippet, save the configured page or get the source ZIP. The source ZIP contains the default widget files. To use your design offline, keep your generated markup and point its script to the local module.
+Open the [builder](https://onetapinbox.poliklot.ru/?lang=en#builder), choose a card or just the buttons, then pick one of six styles. You can also fine-tune colors and corners or edit the text. Try the result with another provider. Use **Copy HTML** from any settings tab, or open **Code & files** to review the snippet, save the configured page or get the source ZIP. The source ZIP contains the default widget files. To use your design offline, keep your generated markup and point its script to the local module.
 
-The demo follows the browser language and system theme. To share a particular view, use `?lang=ru` or `?lang=en` and `theme=light` or `theme=dark`, for example [English in dark mode](https://poliklot.github.io/OneTapInbox/?lang=en&theme=dark#builder).
+The demo follows the browser language and system theme. To share a particular view, use `?lang=ru` or `?lang=en` and `theme=light` or `theme=dark`, for example [English in dark mode](https://onetapinbox.poliklot.ru/?lang=en&theme=dark#builder).
 
 - **Style** includes a light and a dark palette for every preset. Edit them separately and switch back to Auto to export both. The automatic colors use CSS `light-dark()`.
 - **Layout** switches between an illustrated card, a plain card and buttons only. The envelope flaps its wings on illustrated cards unless reduced motion is enabled. The provider logo appears by default. Hide it with `no-logo` or pass `logo: false` to `createInboxWidget`.
@@ -97,9 +97,11 @@ These settings control the display. A full email in HTML remains readable in the
 
 ### Logo requests
 
-The embedded widget requests only the selected [service mark](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) from the script host (GitHub Pages in this example). The image path identifies the service but contains no address. Unknown providers and `no-logo` make no icon request. Only the demo uses the shared sheet. Marks belong to their respective owners.
+The embedded widget requests only the selected [service mark](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) from the script host (onetapinbox.poliklot.ru in this example). The image path identifies the service but contains no address. Unknown providers and `no-logo` make no icon request. Only the demo uses the shared sheet. Marks belong to their respective owners.
 
 To self-host, serve the contents of src/ including `icons/` and point the script at your own element.js. You can omit the demo file `logos.svg`. The main entry point remains safe to import on the server.
+
+The public demo and installation guide use self-hosted GoatCounter for page views and actions such as copying example code. The counter receives no email addresses, code, URL queries or fragments. The widget and private previews contain no analytics. [Exclude this browser](https://onetapinbox.poliklot.ru/#analytics-off) · [Count visits again](https://onetapinbox.poliklot.ru/#analytics-on).
 
 ## Try it locally
 
@@ -174,7 +176,7 @@ docker run --rm -p 127.0.0.1:3000:3000 onetapinbox
 
 ## Contribute
 
-The site is prerendered for GitHub Pages. Edit the templates and messages under `demo/` and `install/`, then run `npm run guide` and commit both generated HTML pages. Run the same command after changing the default widget, artwork or provider list. `npm test` checks that the output is current.
+The site is prerendered for onetapinbox.poliklot.ru. GitHub Pages keeps old links and embeds working. Edit the templates and messages under `demo/` and `install/`, then run `npm run guide` and commit both generated HTML pages. Run the same command after changing the default widget, artwork or provider list. `npm test` checks that the output is current.
 
 Add public aliases and inbox links in [providers.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/providers.js), a local [service logo](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) with its source, regenerate the sheet with `npm run icons`, then add MX rules in [mx.js](https://github.com/Poliklot/OneTapInbox/blob/main/src/mx.js) and regression tests in test/. Run npm test. For app links please include the OS and mail app version you tested. Never include real mailbox data or keys.
 

@@ -7,13 +7,13 @@
 
 После регистрации покажите человеку кнопку **«Открыть Gmail»**, если он указал адрес на gmail.com. Для других адресов OneTapInbox подберёт нужную почту. Так можно сразу перейти во входящие за ссылкой для входа или сброса пароля.
 
-[Попробовать](https://poliklot.github.io/OneTapInbox/?lang=ru) · [Настроить виджет](https://poliklot.github.io/OneTapInbox/?lang=ru#builder) · [Как установить](https://poliklot.github.io/OneTapInbox/install/?lang=ru) · [English](https://github.com/Poliklot/OneTapInbox#readme)
+[Попробовать](https://onetapinbox.poliklot.ru/?lang=ru) · [Настроить виджет](https://onetapinbox.poliklot.ru/?lang=ru#builder) · [Как установить](https://onetapinbox.poliklot.ru/install/?lang=ru) · [English](https://github.com/Poliklot/OneTapInbox#readme)
 
-[![Сайт отправляет письмо на Gmail. Человек нажимает «Открыть Gmail» и переходит во входящие.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-ru.png)](https://poliklot.github.io/OneTapInbox/?lang=ru)
+[![Сайт отправляет письмо на Gmail. Человек нажимает «Открыть Gmail» и переходит во входящие.](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/flow-ru.png)](https://onetapinbox.poliklot.ru/?lang=ru)
 
 OneTapInbox находит почтовый сервис в локальном справочнике из 366 доменов. Кнопка ведёт прямо в почту. Она не читает письма и не отслеживает клики.
 
-**Для страницы восстановления пароля** можно оставить форму без изменений. После отправки письма покажите готовую ссылку с вашего сервера. При локальном размещении стилей и логотипов запросов к OneTapInbox нет. Можно взять [только справочник ссылок](https://poliklot.github.io/OneTapInbox/install/?lang=ru#local) и обойтись без библиотеки.
+**Для страницы восстановления пароля** можно оставить форму без изменений. После отправки письма покажите готовую ссылку с вашего сервера. При локальном размещении стилей и логотипов запросов к OneTapInbox нет. Можно взять [только справочник ссылок](https://onetapinbox.poliklot.ru/install/?lang=ru#local) и обойтись без библиотеки.
 
 Проект [Игоря Майорова / Poliklot](https://poliklot.ru/).
 
@@ -23,11 +23,11 @@ OneTapInbox находит почтовый сервис в локальном �
 
 ## Быстрый старт
 
-Добавьте виджет на страницу, которую человек видит после отправки письма. Пример загружает файлы с GitHub Pages. Для кнопки достаточно передать домен в виде `***@gmail.com`.
+Добавьте виджет на страницу, которую человек видит после отправки письма. Пример загружает файлы с onetapinbox.poliklot.ru. Для кнопки достаточно передать домен в виде `***@gmail.com`.
 
 ```html
 <script type="module" referrerpolicy="no-referrer"
-  src="https://poliklot.github.io/OneTapInbox/src/element.js"></script>
+  src="https://onetapinbox.poliklot.ru/src/element.js"></script>
 <one-tap-inbox email="***@gmail.com" address="hidden" lang="ru"></one-tap-inbox>
 ```
 
@@ -43,7 +43,7 @@ import 'onetapinbox/element'
 
 **Примеры с готовым кодом для вашего проекта**
 
-[HTML](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=html) · [PHP](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=php) · [Go](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=go) · [Next.js](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=next) · [JavaScript](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=npm) · [React](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=react) · [Vue 3](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=vue) · [Django](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=django) · [Laravel](https://poliklot.github.io/OneTapInbox/install/?lang=ru&stack=laravel)
+[HTML](https://onetapinbox.poliklot.ru/install/?lang=ru&stack=html) · [PHP](https://onetapinbox.poliklot.ru/install/?lang=ru&stack=php) · [Go](https://onetapinbox.poliklot.ru/install/?lang=ru&stack=go) · [Next.js](https://onetapinbox.poliklot.ru/install/?lang=ru&stack=next) · [JavaScript](https://onetapinbox.poliklot.ru/install/?lang=ru&stack=npm) · [React](https://onetapinbox.poliklot.ru/install/?lang=ru&stack=react) · [Vue 3](https://onetapinbox.poliklot.ru/install/?lang=ru&stack=vue) · [Django](https://onetapinbox.poliklot.ru/install/?lang=ru&stack=django) · [Laravel](https://onetapinbox.poliklot.ru/install/?lang=ru&stack=laravel)
 
 ## Серверный рендеринг и статический HTML
 
@@ -65,9 +65,9 @@ export function renderSent(email) {
 
 ## Настроить под свой сайт
 
-В [конструкторе](https://poliklot.github.io/OneTapInbox/?lang=ru#builder) выберите карточку или только кнопки и примените один из шести готовых стилей. Цвета, скругления и надписи можно изменить вручную. Проверьте результат на примере разных сервисов. Кнопка «Скопировать HTML» доступна в любой вкладке. В разделе «Код и файлы» можно проверить код, скачать страницу или забрать исходники. В ZIP лежат исходники без персональных настроек. Чтобы сохранить оформление на своём хостинге, используйте HTML из конструктора и укажите в нём локальный путь к скрипту.
+В [конструкторе](https://onetapinbox.poliklot.ru/?lang=ru#builder) выберите карточку или только кнопки и примените один из шести готовых стилей. Цвета, скругления и надписи можно изменить вручную. Проверьте результат на примере разных сервисов. Кнопка «Скопировать HTML» доступна в любой вкладке. В разделе «Код и файлы» можно проверить код, скачать страницу или забрать исходники. В ZIP лежат исходники без персональных настроек. Чтобы сохранить оформление на своём хостинге, используйте HTML из конструктора и укажите в нём локальный путь к скрипту.
 
-Демо учитывает язык браузера и системную тему. Для ссылки на конкретный вариант используйте `?lang=ru` или `?lang=en` и `theme=light` или `theme=dark`. Например, [русская версия в тёмной теме](https://poliklot.github.io/OneTapInbox/?lang=ru&theme=dark#builder).
+Демо учитывает язык браузера и системную тему. Для ссылки на конкретный вариант используйте `?lang=ru` или `?lang=en` и `theme=light` или `theme=dark`. Например, [русская версия в тёмной теме](https://onetapinbox.poliklot.ru/?lang=ru&theme=dark#builder).
 
 - В разделе **«Стиль»** у каждого варианта есть светлая и тёмная палитры. Настройте их по отдельности и вернитесь в «Авто», чтобы сохранить обе в HTML. Для цветов используется CSS-функция `light-dark()`.
 - В разделе **«Макет»** выберите карточку с иллюстрацией, простую карточку или только кнопки. Конверт на карточке машет крыльями, если в системе разрешена анимация. Логотип почтового сервиса можно скрыть атрибутом `no-logo` или параметром `logo: false` в `createInboxWidget`.
@@ -97,9 +97,11 @@ export function renderSent(email) {
 
 ### Загрузка логотипов
 
-Встроенный виджет запрашивает только [логотип выбранного сервиса](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) с хостинга скрипта. В примере это GitHub Pages. В пути к изображению виден сервис, адрес в запрос не попадает. Для неизвестного домена или при `no-logo` запросов за картинками нет. Общий файл используется только на демо. Знаки принадлежат их владельцам.
+Встроенный виджет запрашивает только [логотип выбранного сервиса](https://github.com/Poliklot/OneTapInbox/tree/main/demo/icons) с хостинга скрипта. В примере это onetapinbox.poliklot.ru. В пути к изображению виден сервис, адрес в запрос не попадает. Для неизвестного домена или при `no-logo` запросов за картинками нет. Общий файл используется только на демо. Знаки принадлежат их владельцам.
 
 Для автономной установки скопируйте папку src вместе с `icons/` на свой сервер и укажите путь к element.js. Файл демо `logos.svg` можно пропустить.
+
+На публичном демо и в инструкции собственный счётчик GoatCounter учитывает просмотры и действия, например копирование примера. Он не получает адреса почты, код, параметры URL и фрагменты ссылок. В виджете и закрытых демо счётчика нет. [Исключить этот браузер](https://onetapinbox.poliklot.ru/?lang=ru#analytics-off) · [Вернуть учёт](https://onetapinbox.poliklot.ru/?lang=ru#analytics-on).
 
 ## Попробовать
 

@@ -1,4 +1,4 @@
-import { siteText } from "../demo/site.js?v=stable1";
+import { siteText } from "../demo/site.js?v=domain1";
 export const messages = {
   ru: {
     ...siteText.ru,
@@ -31,13 +31,13 @@ export const messages = {
     catalog: "Скачать справочник ссылок · JSON ↓",
     networkTitle: "Что видно при загрузке?",
     network:
-      "Виджет не читает письма и не отслеживает клики. В примере с GitHub Pages хостинг видит запросы файлов, включая название сервиса в пути логотипа. Сам адрес в эти запросы не входит. Дополнительная проверка MX раскрывает домен DNS-серверу. В ссылку Gmail можно явно добавить адрес получателя (`selectAccount`) или отправителя для поиска (`sender`). По умолчанию эти параметры и проверка MX отключены.",
+      "Виджет не читает письма и не отслеживает клики. В примере с внешним скриптом onetapinbox.poliklot.ru видит запросы файлов, включая название сервиса в пути логотипа. Сам адрес в эти запросы не входит. Дополнительная проверка MX раскрывает домен DNS-серверу. В ссылку Gmail можно явно добавить адрес получателя (`selectAccount`) или отправителя для поиска (`sender`). По умолчанию эти параметры и проверка MX отключены.",
     assetsTitle: "Кэш и статика",
     hosting:
       "Кэшируйте стили и иконки с учётом версии в URL. После обновления пакета повторите публикацию статики. Браузер запросит логотип только выбранной почты. Персональные страницы оставляйте приватными (`Cache-Control: private, no-store`). В примерах с public/ эта папка соответствует корню сайта.",
     html: "Для заранее известного домена создайте public/inbox.html при сборке с Node.js 22.12+. Замените gmail.com и ru нужными значениями. Команда перезапишет файл.",
     dynamic:
-      "Если адрес определяется на странице, подключите веб-компонент один раз. В этом варианте нужен JavaScript, а модуль и логотип загружаются с GitHub Pages.",
+      "Если адрес определяется на странице, подключите веб-компонент один раз. В этом варианте нужен JavaScript, а модуль и логотип загружаются с onetapinbox.poliklot.ru.",
     php: "PHP 8.1+. В корне приложения выполните команду Composer. Подключите стили один раз и передайте в кнопку адрес из обработчика отправки. Для кэширования каталога включите OPcache.",
     go: "Выполните команду в каталоге модуля Go 1.20+. Один раз вызовите `registerAssets(mux)` для своего ServeMux. После отправки письма вызовите `renderInbox(w, email)` и обработайте ошибку. Иконки и CSS встроены в бинарник.",
     next: "App Router, серверный компонент. После отправки письма передайте адрес в `<Sent email={email} />` на сервере. Оставьте компонент серверным, чтобы адрес не попал в клиентский код.",
@@ -86,13 +86,13 @@ export const messages = {
     catalog: "Download inbox links · JSON ↓",
     networkTitle: "What leaves the page?",
     network:
-      "The widget never reads mail or tracks clicks. In the GitHub Pages example the host sees file requests, including the provider in the logo path. These requests omit the email address. Optional MX lookup sends the domain to a DNS resolver. Gmail links can include a recipient address (`selectAccount`) or a sender search (`sender`). These options and MX lookup are off by default.",
+      "The widget never reads mail or tracks clicks. In the hosted example, onetapinbox.poliklot.ru sees file requests, including the provider in the logo path. These requests omit the email address. Optional MX lookup sends the domain to a DNS resolver. Gmail links can include a recipient address (`selectAccount`) or a sender search (`sender`). These options and MX lookup are off by default.",
     assetsTitle: "Caching and assets",
     hosting:
       "Cache CSS and icons using the version in the URL. Republish assets on upgrades. Only the matching logo loads. Keep personalized pages private (`Cache-Control: private, no-store`). Examples using public/ assume it maps to the site root.",
     html: "For a known domain, generate public/inbox.html at build time using Node.js 22.12+. Replace gmail.com and ru with your domain and language. The command overwrites this file.",
     dynamic:
-      "For dynamic addresses, load the web component once per page. This option requires JavaScript and loads the module and icon from GitHub Pages.",
+      "For dynamic addresses, load the web component once per page. This option requires JavaScript and loads the module and icon from onetapinbox.poliklot.ru.",
     php: "PHP 8.1+. Run Composer in your project root. Add the stylesheet once and supply the email from your send handler. Enable OPcache to reuse the compiled catalog.",
     go: "Go 1.20+. Run in your module directory. Call `registerAssets(mux)` once on your ServeMux. After sending, call `renderInbox(w, email)` and handle the error. The binary includes the icons and CSS.",
     next: "Use this App Router Server Component after sending email. Render `<Sent email={email} />` on the server to keep the address out of client code.",

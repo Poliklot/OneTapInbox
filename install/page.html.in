@@ -17,9 +17,9 @@
     <link rel="stylesheet" href="../demo/fonts.css" />
     <link rel="stylesheet" href="../demo/style.css?v=packages1" />
     <link rel="stylesheet" href="./install.css?v=stable1" />
-    <link rel="modulepreload" href="../demo/site.js?v=stable1" />
+    <link rel="modulepreload" href="../demo/site.js?v=domain1" />
     <link rel="modulepreload" href="../src/element.js?v=stable1" />
-    <script type="module" src="./install.js?v=stable1"></script>
+    <script type="module" src="./install.js?v=domain1"></script>
   </head>
   <body>
     <!-- header -->

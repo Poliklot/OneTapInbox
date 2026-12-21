@@ -88,8 +88,12 @@ function previewMarkup(host, docs) {
 }
 // Crawlers read the prerendered head without running the language switcher.
 function socialPreview(page, docs) {
-  const root = "https://poliklot.github.io/OneTapInbox/";
+  const root = "https://onetapinbox.poliklot.ru/";
   const url = docs ? root + "install/" : root;
+  const canonical = page.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = url;
+  page.querySelector('link[rel="icon"]').before(canonical, "\n    ");
   const image = root + "demo/onetapinbox-social-v1.jpg";
   const alt = "OneTapInbox shows an Open Gmail button for a Gmail address.";
   const title = page.title;

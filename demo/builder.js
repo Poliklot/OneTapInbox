@@ -1,3 +1,4 @@
+import { count } from "./site.js?v=domain1";
 import { getInbox, maskEmail, widgetText } from "../src/index.js";
 import { messages } from "./messages.js";
 import { providerLogo } from "../src/logos.js";
@@ -233,7 +234,7 @@ function refresh() {
   const local = $("#self-host").checked;
   const source = local
     ? "./src/element.js"
-    : "https://poliklot.github.io/OneTapInbox/src/element.js";
+    : "https://onetapinbox.poliklot.ru/src/element.js";
   const tip = $("#host-tip");
   tip.dataset.t = local ? "localHosting" : "hosting";
   tip.textContent = messages[document.documentElement.lang][tip.dataset.t];
@@ -467,6 +468,7 @@ export function setupBuilder(copyCode, openDirectory) {
     link.href = URL.createObjectURL(file);
     link.download = "onetapinbox.html";
     link.click();
+    count("download/html");
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
   reset();

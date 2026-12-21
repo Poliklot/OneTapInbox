@@ -20,7 +20,17 @@ export const siteText = {
     manual: "Скопируйте выделенный текст",
   },
 };
+// Blocking the counter must never block the builder or installation guide.
+let visits;
+export function count(action) {
+  visits?.then((send) => send?.(action));
+}
+
 export function setupSite(messages, update) {
+  const { hash } = location;
+  visits = import("./visits.js")
+    .then(({ startVisits }) => startVisits(hash))
+    .catch(() => null);
   for (const el of document.querySelectorAll(".mini.art"))
     el.insertAdjacentHTML("afterbegin", post);
   const sky = $(".sky");

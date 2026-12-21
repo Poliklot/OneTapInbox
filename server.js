@@ -14,6 +14,7 @@ const assets = new Map([
   ["/install/install.js", "text/javascript"],
   ["/demo/messages.js", "text/javascript"],
   ["/demo/samples.js", "text/javascript"],
+  ["/demo/visits.js", "text/javascript"],
   ["/demo/site.js", "text/javascript"],
   ["/src/post.js", "text/javascript"],
   ["/src/element.js", "text/javascript"],

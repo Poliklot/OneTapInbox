@@ -1,4 +1,4 @@
-import { siteText } from "../demo/site.js?v=stable1";
+import { siteText } from "../demo/site.js?v=domain1";
 export const messages = {
   en: {
     ...siteText.en,
@@ -47,7 +47,7 @@ export const messages = {
     installTitle: "Install widget",
     selfHost: "Host the widget on my site",
     hosting:
-      "This snippet loads the widget files from GitHub Pages. It picks the provider locally.",
+      "This snippet loads the widget files from onetapinbox.poliklot.ru. It picks the provider locally.",
     localHosting:
       "Copy the src folder from the ZIP next to your HTML page. The widget will load its files from your site.",
     noScript: "Without JavaScript ↗",
@@ -127,7 +127,7 @@ export const messages = {
     installTitle: "Установка виджета",
     selfHost: "Загружать виджет со своего сайта",
     hosting:
-      "Файлы виджета загружаются с GitHub Pages. Почтовый сервис определяется в браузере.",
+      "Файлы виджета загружаются с onetapinbox.poliklot.ru. Почтовый сервис определяется в браузере.",
     localHosting:
       "Положите папку src из ZIP рядом с HTML-страницей. Все файлы виджета будут загружаться с вашего сайта.",
     noScript: "Как обойтись без JavaScript ↗",

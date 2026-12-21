@@ -86,7 +86,7 @@ test("the published pages match their prerendered sources", async () => {
 
 test("the demo and install guide share a video and a large social image before scripts run", async () => {
   const { parseHTML } = await import("linkedom");
-  const base = "https://poliklot.github.io/OneTapInbox/";
+  const base = "https://onetapinbox.poliklot.ru/";
   for (const dir of ["", "install/"]) {
     const html = await readFile(
       new URL(`../${dir}index.html`, import.meta.url),
@@ -97,6 +97,8 @@ test("the demo and install guide share a video and a large social image before s
       document.head.querySelector(`meta[property="og:${key}"]`).content;
     const twitter = (key) =>
       document.head.querySelector(`meta[name="twitter:${key}"]`).content;
+    const canonical = document.head.querySelector('link[rel="canonical"]');
+    assert.equal(canonical.href, base + dir);
     assert.equal(og("url"), base + dir);
     assert.equal(og("title"), document.title);
     assert.equal(twitter("card"), "summary_large_image");
@@ -116,7 +118,9 @@ test("the demo and install guide share a video and a large social image before s
       new URL("../" + og("video").slice(base.length), import.meta.url),
     );
     assert.equal(mp4.toString("ascii", 4, 8), "ftyp");
-    assert.ok(mp4.indexOf("moov") > 0 && mp4.indexOf("moov") < mp4.indexOf("mdat"));
+    assert.ok(
+      mp4.indexOf("moov") > 0 && mp4.indexOf("moov") < mp4.indexOf("mdat"),
+    );
     // Keep silent AAC so Telegram uses a full-width video instead of a narrow GIF.
     const header = mp4.subarray(0, mp4.indexOf("mdat"));
     assert.ok(header.includes("avc1") && header.includes("mp4a"));
@@ -147,5 +151,33 @@ test("site and READMEs share all four registry links and local badges", async ()
           ),
         );
     }
+  }
+});
+
+test("old Pages links keep the language, theme, stack and anchor", async () => {
+  const { runInNewContext } = await import("node:vm");
+  const { parseHTML } = await import("linkedom");
+  for (const [dir, params] of [
+    ["", "?lang=ru&theme=dark#builder"],
+    ["install/", "?lang=en&stack=php"],
+    ["install/", "?lang=ru#local"],
+  ]) {
+    const { document } = parseHTML(
+      await readFile(new URL(`../${dir}index.html`, import.meta.url), "utf8"),
+    );
+    const redirects = [];
+    runInNewContext(document.querySelector("script").textContent, {
+      document,
+      URL,
+      location: {
+        href: "https://poliklot.github.io/OneTapInbox/" + dir + params,
+        replace: (target) => redirects.push(target),
+      },
+      history: { replaceState() {} },
+      matchMedia: () => ({ matches: false }),
+    });
+    assert.deepEqual(redirects, [
+      "https://onetapinbox.poliklot.ru/" + dir + params,
+    ]);
   }
 });
