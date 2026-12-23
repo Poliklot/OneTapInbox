@@ -1,5 +1,7 @@
 # OneTapInbox
 
+[by Poliklot](https://poliklot.ru/en/)
+
 [![npm](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/npm.svg)](https://www.npmjs.com/package/onetapinbox)
 [![PyPI](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/pypi.svg)](https://pypi.org/project/onetapinbox/)
 [![Packagist](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/packagist.svg)](https://packagist.org/packages/poliklot/onetapinbox)
@@ -14,8 +16,6 @@ Give people an **Open Gmail** button right after they sign up with a Gmail addre
 OneTapInbox matches 366 domains locally. The button links directly to the mail provider without reading messages or tracking clicks.
 
 **For password resets**, keep your form unchanged. Render a link on your server after sending the email. Host the CSS and icons yourself to avoid requests to OneTapInbox. You can also use [just the domain list](https://onetapinbox.poliklot.ru/install/?lang=en#local) without installing a library.
-
-Created by [Igor Mayorov / Poliklot](https://poliklot.ru/en/).
 
 [Server-rendered PHP and Laravel buttons](https://github.com/Poliklot/OneTapInbox/blob/main/php/README.md) · No client JavaScript. The email stays on your server.
 

@@ -1,5 +1,7 @@
 # OneTapInbox
 
+[by Poliklot](https://poliklot.ru/)
+
 [![npm](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/npm.svg)](https://www.npmjs.com/package/onetapinbox)
 [![PyPI](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/pypi.svg)](https://pypi.org/project/onetapinbox/)
 [![Packagist](https://raw.githubusercontent.com/Poliklot/OneTapInbox/main/docs/packages/packagist.svg)](https://packagist.org/packages/poliklot/onetapinbox)
@@ -14,8 +16,6 @@
 OneTapInbox находит почтовый сервис в локальном справочнике из 366 доменов. Кнопка ведёт прямо в почту. Она не читает письма и не отслеживает клики.
 
 **Для страницы восстановления пароля** можно оставить форму без изменений. После отправки письма покажите готовую ссылку с вашего сервера. При локальном размещении стилей и логотипов запросов к OneTapInbox нет. Можно взять [только справочник ссылок](https://onetapinbox.poliklot.ru/install/?lang=ru#local) и обойтись без библиотеки.
-
-Проект [Игоря Майорова / Poliklot](https://poliklot.ru/).
 
 [PHP и Laravel без JavaScript](https://github.com/Poliklot/OneTapInbox/blob/main/php/README.md) · Готовая кнопка в первом HTML-ответе. Адрес остаётся на сервере.
 

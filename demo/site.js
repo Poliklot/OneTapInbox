@@ -2,7 +2,6 @@ import { post } from "../src/post.js";
 const $ = (selector) => document.querySelector(selector);
 export const siteText = {
   en: {
-    author: "by Igor Mayorov",
     theme: "Theme",
     system: "System",
     dark: "Dark",
@@ -11,7 +10,6 @@ export const siteText = {
     manual: "Copy the selected text",
   },
   ru: {
-    author: "Игорь Майоров",
     theme: "Тема",
     system: "Системная",
     dark: "Тёмная",

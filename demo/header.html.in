@@ -34,7 +34,7 @@
           rel="noopener noreferrer"
         >
           <img src="./demo/author.png" width="29" height="29" alt="" />
-          <span data-t="author">by Igor Mayorov</span>
+          <span lang="en" translate="no">by Poliklot</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 19 19 5M6 5h13v13" />
           </svg>

@@ -1,6 +1,6 @@
 {
   "name": "onetapinbox",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "A one-tap inbox button for email verification, password resets and magic links. Detects the mail provider locally, with no runtime dependencies.",
   "type": "module",
   "license": "ISC",
@@ -52,7 +52,7 @@
     "outlook",
     "mx-lookup"
   ],
-  "author": "Igor Mayorov (https://poliklot.ru/)",
+  "author": "Poliklot (https://poliklot.ru/en/)",
   "bugs": {
     "url": "https://github.com/Poliklot/OneTapInbox/issues"
   },
